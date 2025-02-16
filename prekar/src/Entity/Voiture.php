@@ -1,60 +1,174 @@
-// src/Entity/Voiture.php
+<?php
+
 namespace App\Entity;
 
+use App\Repository\VoitureRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
-* @ORM\Entity
-* @ORM\Table(name="voiture")
-*/
+#[ORM\Entity(repositoryClass: VoitureRepository::class)]
 class Voiture
 {
-/**
-* @ORM\Id
-* @ORM\Column(type="integer")
-* @ORM\GeneratedValue(strategy="AUTO")
-*/
-private $idVoiture;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $marque;
+    #[ORM\ManyToOne(inversedBy: 'id_Voiture')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Loueur $nom_Utilisateur = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $modele;
+    #[ORM\Column(length: 255)]
+    private ?string $marque = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $immatriculation;
+    #[ORM\Column(length: 255)]
+    private ?string $modele = null;
 
-/**
-* @ORM\Column(type="integer")
-*/
-private $anneeMiseEnService;
+    #[ORM\Column(length: 255)]
+    private ?string $immatriculation = null;
 
-/**
-* @ORM\Column(type="integer")
-*/
-private $nbPlaces;
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTimeInterface $anneeMiseEnService = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $volumeCoffre;
+    #[ORM\Column]
+    private ?int $nbPlaces = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $typeEssence;
+    #[ORM\Column(nullable: true)]
+    private ?int $volumeCoffre = null;
 
-/**
-* @ORM\Column(type="string", length=50)
-*/
-private $nomUtilisateur;
+    #[ORM\Column(length: 255)]
+    private ?string $typeEssence = null;
 
-// Getters and Setters for each property...
+    #[ORM\OneToOne(mappedBy: 'id_Voiture', cascade: ['persist', 'remove'])]
+    private ?OffreDeLocation $id_OffreDeLocation = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getIdVoiture(): ?string
+    {
+        return $this->id_Voiture;
+    }
+
+    public function setIdVoiture(string $id_Voiture): static
+    {
+        $this->id_Voiture = $id_Voiture;
+
+        return $this;
+    }
+
+    public function getNomUtilisateur(): ?Loueur
+    {
+        return $this->nom_Utilisateur;
+    }
+
+    public function setNomUtilisateur(?Loueur $nom_Utilisateur): static
+    {
+        $this->nom_Utilisateur = $nom_Utilisateur;
+
+        return $this;
+    }
+
+    public function getMarque(): ?string
+    {
+        return $this->marque;
+    }
+
+    public function setMarque(string $marque): static
+    {
+        $this->marque = $marque;
+
+        return $this;
+    }
+
+    public function getModele(): ?string
+    {
+        return $this->modele;
+    }
+
+    public function setModele(string $modele): static
+    {
+        $this->modele = $modele;
+
+        return $this;
+    }
+
+    public function getImmatriculation(): ?string
+    {
+        return $this->immatriculation;
+    }
+
+    public function setImmatriculation(string $immatriculation): static
+    {
+        $this->immatriculation = $immatriculation;
+
+        return $this;
+    }
+
+    public function getAnneeMiseEnService(): ?\DateTimeInterface
+    {
+        return $this->anneeMiseEnService;
+    }
+
+    public function setAnneeMiseEnService(\DateTimeInterface $anneeMiseEnService): static
+    {
+        $this->anneeMiseEnService = $anneeMiseEnService;
+
+        return $this;
+    }
+
+    public function getNbPlaces(): ?int
+    {
+        return $this->nbPlaces;
+    }
+
+    public function setNbPlaces(int $nbPlaces): static
+    {
+        $this->nbPlaces = $nbPlaces;
+
+        return $this;
+    }
+
+    public function getVolumeCoffre(): ?int
+    {
+        return $this->volumeCoffre;
+    }
+
+    public function setVolumeCoffre(?int $volumeCoffre): static
+    {
+        $this->volumeCoffre = $volumeCoffre;
+
+        return $this;
+    }
+
+    public function getTypeEssence(): ?string
+    {
+        return $this->typeEssence;
+    }
+
+    public function setTypeEssence(string $typeEssence): static
+    {
+        $this->typeEssence = $typeEssence;
+
+        return $this;
+    }
+
+    public function getIdOffreDeLocation(): ?OffreDeLocation
+    {
+        return $this->id_OffreDeLocation;
+    }
+
+    public function setIdOffreDeLocation(OffreDeLocation $id_OffreDeLocation): static
+    {
+        // set the owning side of the relation if necessary
+        if ($id_OffreDeLocation->getIdVoiture() !== $this) {
+            $id_OffreDeLocation->setIdVoiture($this);
+        }
+
+        $this->id_OffreDeLocation = $id_OffreDeLocation;
+
+        return $this;
+    }
 }
