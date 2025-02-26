@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Emprunteur;
+use App\Entity\Loueur;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\SecurityBundle\Security;
+
+final class TableauDeBordController extends AbstractController
+{
+    #[Route('/tableau/de/bord', name: 'app_tableau_de_bord')]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    public function index(Security $security, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        if($user instanceof Emprunteur){
+            return $this->render('tableau_de_bord/index.html.twig', [
+                'user' => $user,
+                'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
+                'isLoueur' => is_a($user, 'App\Entity\Loueur'),
+                'favoris' => $user->getIdOffreDeLocation(),
+            ]);
+        } 
+        if($user instanceof Loueur){
+            return $this->render('tableau_de_bord/index.html.twig', [
+                'user' => $user,
+                'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
+                'isLoueur' => is_a($user, 'App\Entity\Loueur'),
+                'voitures' => $user->getIdVoiture(),
+            ]);
+        } 
+
+    }
+}

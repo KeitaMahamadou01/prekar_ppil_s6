@@ -20,6 +20,7 @@
         </div>
         <ul class="auth-links">
             {% if app.user %}
+                <li><a href="{{ path('app_tableau_de_bord') }}">Tableau de Bord</a></li>
                 <li><a href="{{ path('app_page_profil_utilisateur') }}">Mon Profil</a></li>
                 <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
             {% else %}
