@@ -23,15 +23,14 @@ final class VoitureController extends AbstractController
     }
 
     #[Route('/voiture/ajouter', name: 'voiture_ajouter')]
-    #[IsGranted('ROLE_LOUEUR')]
     public function ajouter(Request $request, EntityManagerInterface $entityManager): Response
     {
         // Récupérer l'utilisateur connecté
         $user = $this->getUser();
         // Vérifier si l'utilisateur est bien connecté et est un Loueur
-        if ($user ) {
+        if (!$user ) {
             $this->addFlash('danger', 'Seuls les loueurs peuvent ajouter une voiture.');
-            return $this->redirectToRoute('app_voiture');
+            return $this->redirectToRoute('app_home_page');
         }
         $voiture = new Voiture();
         // Assigner l'utilisateur connecté à la voiture
@@ -45,7 +44,7 @@ final class VoitureController extends AbstractController
 
             $this->addFlash('success', 'Voiture ajoutée avec succès !');
 
-            return $this->redirectToRoute('voiture_ajouter'); // Redirige vers la même page
+            return $this->redirectToRoute('app_home_page'); // Redirige vers la même page
         }
 
         return $this->render('voiture/ajouter.html.twig', [
