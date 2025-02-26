@@ -30,6 +30,11 @@ class OffreDeLocationType extends AbstractType
                 'class' => Voiture::class,
                 'choice_label' => 'id',
             ])
+            ->add('nomAdministrateur', EntityType::class, [
+                'class' => Administrateur::class,
+                'choice_label' => 'nomAdministrateur', // Remplacez ce champ par le champ à afficher pour les administrateurs
+                'disabled' => true, // Désactivez le champ si vous ne souhaitez pas permettre de le modifier
+            ])
         ;
     }
 

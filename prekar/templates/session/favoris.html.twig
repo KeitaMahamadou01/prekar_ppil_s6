@@ -1,0 +1,42 @@
+{# templates/session/favoris.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Mes favoris</h1>
+
+        {% if favoris is empty %}
+            <p>Aucun favori enregistré.</p>
+        {% else %}
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Offre</th>
+                    <th>Prix minimum</th>
+                    <th>Début disponibilité</th>
+                    <th>Fin disponibilité</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for favorisItem in favoris %}
+                    <tr>
+                        <td>{{ favorisItem.id }}</td>
+                        <td>{{ favorisItem.offreDeLocation ? favorisItem.offreDeLocation.id : 'Offre non disponible' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.prixMin ?? 'Non défini' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.debutDispo ? favorisItem.offreDeLocation.debutDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.finDispo ? favorisItem.offreDeLocation.finDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>
+                            <a href="{{ path('remove_favoris', {'id': favorisItem.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élément de vos favoris ?');">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

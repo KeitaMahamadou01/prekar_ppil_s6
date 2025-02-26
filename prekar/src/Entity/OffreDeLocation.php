@@ -59,12 +59,19 @@ class OffreDeLocation
     #[ORM\ManyToOne(inversedBy: 'id_OffreDeLocation')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Administrateur $nom_Administrateur = null;
-
+    #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'OffreDeLocation')]
+    private Collection $favoris;
     public function __construct()
     {
         $this->nom_Utilisateur = new ArrayCollection();
         $this->id_Photo = new ArrayCollection();
         $this->id_Location = new ArrayCollection();
+        $this->favoris = new ArrayCollection();
+    }
+
+    public function getFavoris(): Collection
+    {
+        return $this->favoris;
     }
 
     public function getId(): ?int

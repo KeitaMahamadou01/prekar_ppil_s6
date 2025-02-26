@@ -23,9 +23,20 @@ class Loueur extends Utilisateur
     #[ORM\OneToMany(targetEntity: Voiture::class, mappedBy: 'nom_Utilisateur')]
     private Collection $id_Voiture;
 
+    /**
+     * @var Collection<int, Favoris>
+     */
+    #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'loueur')]
+    private Collection $favoris;
+
+    /**
+     * @var Collection<int, Favoris>
+     */
+
     public function __construct()
     {
         $this->id_Voiture = new ArrayCollection();
+        $this->favoris = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -81,6 +92,36 @@ class Loueur extends Utilisateur
             // set the owning side to null (unless already changed)
             if ($idVoiture->getNomUtilisateur() === $this) {
                 $idVoiture->setNomUtilisateur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Favoris>
+     */
+    public function getFavoris(): Collection
+    {
+        return $this->favoris;
+    }
+
+    public function addFavori(Favoris $favori): static
+    {
+        if (!$this->favoris->contains($favori)) {
+            $this->favoris->add($favori);
+            $favori->setLoueur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFavori(Favoris $favori): static
+    {
+        if ($this->favoris->removeElement($favori)) {
+            // set the owning side to null (unless already changed)
+            if ($favori->getLoueur() === $this) {
+                $favori->setLoueur(null);
             }
         }
 
