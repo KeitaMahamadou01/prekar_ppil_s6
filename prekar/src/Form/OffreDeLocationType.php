@@ -30,15 +30,6 @@ class OffreDeLocationType extends AbstractType
                 'class' => Voiture::class,
                 'choice_label' => 'id',
             ])
-            ->add('nom_Utilisateur', EntityType::class, [
-                'class' => Emprunteur::class,
-                'choice_label' => 'id',
-                'multiple' => true,
-            ])
-            ->add('nom_Administrateur', EntityType::class, [
-                'class' => Administrateur::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 
