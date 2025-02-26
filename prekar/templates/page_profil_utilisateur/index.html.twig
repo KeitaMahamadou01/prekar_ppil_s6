@@ -1,15 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello PageProfilUtilisateurController!{% endblock %}
+{% block title %}Profil de l'Utilisateur{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! </h1>
+<h1>Profil de {{ utilisateur.nom }}</h1>
 
-</div>
+<p><strong>Email:</strong> {{ utilisateur.email }}</p>
+<p><strong>Téléphone:</strong> {{ utilisateur.telephone }}</p>
+<p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
+<p><strong>Rôle(s):</strong> {{ utilisateur.roles|join(', ') }}</p>
+
 {% endblock %}
