@@ -49,13 +49,9 @@ final class SessionController extends AbstractController
 
     // Ajouter un favori
     #[Route('/add-favori/{id}', name: 'add_favorite')]
-    public function addToFavorites(OffreDeLocation $offre, SessionInterface $session, EntityManagerInterface $entityManager, Security $security): RedirectResponse
+    public function addToFavorites(OffreDeLocation $offre, SessionInterface $session, EntityManagerInterface $entityManager): RedirectResponse
     {
         $user = $this->getUser();
-        if (!$user) {
-            // Si l'utilisateur n'est pas connecté, rediriger vers la page de connexion
-            return $this->redirectToRoute('app_login');
-        }
 
         // Vérifier si l'offre existe
         if (!$offre) {
@@ -63,102 +59,107 @@ final class SessionController extends AbstractController
             return $this->redirectToRoute('app_offre_list');
         }
 
-        // Vérifier si l'offre n'est pas déjà dans les favoris de l'utilisateur
-        $favorisRepository = $entityManager->getRepository(Favoris::class);
-        $existingFavoris = $favorisRepository->findOneBy([
-            'loueur' => $user,
-            'offreDeLocation' => $offre,  // Remplacer 'voiture' par 'offreDeLocation'
-        ]);
+        if ($user) {
+            // Utilisateur connecté : enregistrer en base de données
+            $favorisRepository = $entityManager->getRepository(Favoris::class);
+            $existingFavoris = $favorisRepository->findOneBy([
+                'loueur' => $user,
+                'offreDeLocation' => $offre,
+            ]);
 
-        if ($existingFavoris) {
-            $this->addFlash('info', 'Cette offre est déjà dans vos favoris.');
+            if ($existingFavoris) {
+                $this->addFlash('info', 'Cette offre est déjà dans vos favoris.');
+            } else {
+                $favoris = new Favoris();
+                $favoris->setLoueur($user);
+                $favoris->setOffreDeLocation($offre);
+
+                $entityManager->persist($favoris);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'L\'offre a été ajoutée à vos favoris !');
+            }
         } else {
-            // Créer un nouveau favori
-            $favoris = new Favoris();
-            $favoris->setLoueur($user);
-            $favoris->setOffreDeLocation($offre);  // Remplacer 'voiture' par 'offreDeLocation'
+            // Utilisateur non connecté : utiliser la session
+            $favorisSession = $session->get('favoris', []);
 
-            // Sauvegarder dans la base de données
-            $entityManager->persist($favoris);
-            $entityManager->flush();
+            if (!in_array($offre->getId(), $favorisSession, true)) {
+                $favorisSession[] = $offre->getId();
+                $session->set('favoris', $favorisSession);
+                $this->addFlash('success', 'L\'offre a été ajoutée à vos favoris (session temporaire).');
+            } else {
+                $this->addFlash('info', 'Cette offre est déjà dans vos favoris.');
+            }
 
-            $this->addFlash('success', 'L\'offre a été ajoutée à vos favoris !');
+
         }
 
-        // Rediriger vers la liste des offres
         return $this->redirectToRoute('app_offre_list');
     }
 
 
 
     #[Route('/favoris', name: 'app_session_favoris')]
-    public function afficherFavoris(SessionInterface $session, FavorisRepository $favorisRepository): Response
+    public function afficherFavoris(SessionInterface $session, FavorisRepository $favorisRepository, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
         $favoris = [];
+        $sessionFavoris = [];
 
-        // Si l'utilisateur est connecté
         if ($user) {
-            // Récupérer les favoris depuis la base de données
+            // Si l'utilisateur est connecté, récupérer ses favoris en base de données
             $favoris = $favorisRepository->findBy(['loueur' => $user]);
-        } else {
-            // Sinon, récupérer les favoris depuis la session
-            $favorisIds = $session->get('favoris', []);
-            if (!empty($favorisIds)) {
-                // Vous pouvez récupérer les détails des offres à partir des IDs de la session
-                $favoris = $favorisRepository->findBy(['id' => $favorisIds]);
-            }
         }
 
-        // Passer les favoris à la vue
+        // Récupérer les favoris stockés en session (IDs des offres)
+        $favorisIds = $session->get('favoris', []);
+
+        if (!empty($favorisIds)) {
+            // Récupérer les offres de location correspondant aux IDs en session
+            $sessionFavoris = $entityManager->getRepository(OffreDeLocation::class)->findBy(['id' => $favorisIds]);
+        }
+
         return $this->render('session/favoris.html.twig', [
-            'favoris' => $favoris,
+            'favoris' => $favoris,           // Favoris enregistrés en base
+            'sessionFavoris' => $sessionFavoris, // Favoris enregistrés en session
         ]);
     }
 
-
-
-
-
-
-
-
-
-// Supprimer un favori spécifique
+    // Supprimer un favori spécifique
     #[Route('/remove-favori/{id}', name: 'remove_favoris')]
     public function removeFavorite(int $id, SessionInterface $session, FavorisRepository $favorisRepository, EntityManagerInterface $em): RedirectResponse
     {
-        // Supprimer du tableau des favoris dans la session
-        $favorites = $session->get('favoris', []);
+        $user = $this->getUser();
 
-        if (($key = array_search($id, $favorites)) !== false) {
-            unset($favorites[$key]); // Supprimer l'ID du tableau
-            $session->set('favoris', array_values($favorites)); // Réindexer les favoris
-        }
+        if ($user) {
+            // Utilisateur connecté : supprimer de la base de données
+            $favori = $favorisRepository->findOneBy(['offreDeLocation' => $id, 'loueur' => $user]);
 
-        // Supprimer l'entrée dans la table Favoris en base de données
-        $favori = $favorisRepository->findOneBy(['offreDeLocation' => $id, 'loueur' => $this->getUser()]);
-
-        if ($favori) {
-            $em->remove($favori); // Supprimer l'entrée de la base de données
-            $em->flush(); // Appliquer les changements
-            $this->addFlash('success', 'Le favori a été supprimé.');
+            if ($favori) {
+                $em->remove($favori);
+                $em->flush();
+                $this->addFlash('success', 'Le favori a été supprimé.');
+            } else {
+                $this->addFlash('error', 'Le favori n\'existe pas.');
+            }
         } else {
-            $this->addFlash('error', 'Le favori n\'existe pas.');
+            // Utilisateur non connecté : supprimer de la session
+            $favorites = $session->get('favoris', []);
+
+            if (($key = array_search($id, $favorites)) !== false) {
+                unset($favorites[$key]);
+                $session->set('favoris', array_values($favorites)); // Réindexation
+                $this->addFlash('success', 'Le favori a été supprimé de la session.');
+            } else {
+                $this->addFlash('error', 'Le favori n\'existe pas dans la session.');
+            }
         }
 
-        // Redirection vers la page des favoris ou une autre page appropriée
         return $this->redirectToRoute('app_session_favoris');
     }
 
 
-    // Vider la liste des favoris
-    #[Route('/clear-favorites', name: 'clear_favorites')]
-    public function clearFavorites(SessionInterface $session): Response
-    {
-        $session->remove('favorites');
-        return new Response('Tous les favoris ont été supprimés !');
-    }
+
 
 
 
