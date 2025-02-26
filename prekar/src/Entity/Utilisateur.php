@@ -100,7 +100,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return (string) $this->nom_Utilisateur;
+        return (string) $this->email; // Utiliser l'email comme identifiant
     }
 
     /**
