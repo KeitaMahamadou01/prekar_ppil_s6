@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des offres de location{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Liste des offres de location</h1>
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Voiture</th>
+                <th>Début disponibilité</th>
+                <th>Fin disponibilité</th>
+                <th>Prix minimum</th>
+                <th>Suspension</th>
+                <th>Garage</th>
+                <th>Livraison</th>
+                <th>Administrateur</th>
+                <th>Actions</th> <!-- Ajouter une colonne pour les actions -->
+            </tr>
+            </thead>
+            <tbody>
+            {% for offre in offres %}
+                <tr>
+                    <td>{{ offre.id }}</td>
+                    <td>{{ offre.idVoiture ? offre.idVoiture.id : '' }}</td>
+                    <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
+                    <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
+                    <td>{{ offre.prixMin }}</td>
+                    <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
+                    <td>{{ offre.garage }}</td>
+                    <td>{{ offre.livraison }}</td>
+                    <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                    <td>
+                        <!-- Lien vers la page de modification -->
+                        <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
+                        <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
+                        <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
+
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="10">Aucune offre disponible.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

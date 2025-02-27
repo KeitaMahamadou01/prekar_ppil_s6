@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation d'Email</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px; text-align: center;">
+<div style="max-width: 500px; background: white; padding: 20px; border-radius: 10px; margin: auto;">
+    <h2>Bienvenue sur Prekar!</h2>
+    <p>Merci de vous être inscrit. Veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous :</p>
+    <a href="{{ signedUrl|raw }}" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+        Confirmer mon email
+    </a>
+    <p>Ce lien expirera dans {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.</p>
+    <p>À bientôt sur Prekar !</p>
+</div>
+</body>
+</html>
