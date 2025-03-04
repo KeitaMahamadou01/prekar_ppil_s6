@@ -33,9 +33,6 @@
                     <td>{{ offre.livraison }}</td>
                     <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
                     <td>
-                        <!-- Lien vers la page de modification -->
-                        <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
-                        <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
                         <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
 
                     </td>
