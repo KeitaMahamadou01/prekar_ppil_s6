@@ -34,6 +34,7 @@
                     <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
                     <td>
                         <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
+                        <a href="{{ path('app_offre_details', {'id': offre.id}) }}" class="btn btn-success">Détails</a>
 
                     </td>
                 </tr>

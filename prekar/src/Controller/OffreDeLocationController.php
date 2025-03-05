@@ -28,6 +28,14 @@ final class OffreDeLocationController extends AbstractController
     }
 
 
+    #[Route('/offre/{id}/details', name: 'app_offre_details')]
+    public function details(Request $request, EntityManagerInterface $entityManager, OffreDeLocation $offre): Response
+    {
+        return $this->render('offre/details.html.twig', [
+            'offre' => $offre,
+            'voiture' => $offre->getIdVoiture(),
+        ]);
+    }
 
 
     #[Route('/offre/new', name: 'app_offre_create')]
