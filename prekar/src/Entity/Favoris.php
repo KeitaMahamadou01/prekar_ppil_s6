@@ -14,26 +14,24 @@ class Favoris
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'favoris')]
-    private ?Loueur $loueur = null;
+    private ?Emprunteur $emprunteur = null;
 
     #[ORM\ManyToOne(inversedBy: 'favoris')]
-    private ?OffreDeLocation $offreDeLocation = null; // Remplacer Voiture par OffreDeLocation
-
-
+    private ?OffreDeLocation $offreDeLocation = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getLoueur(): ?Loueur
+    public function getEmprunteur(): ?Emprunteur
     {
-        return $this->loueur;
+        return $this->emprunteur;
     }
 
-    public function setLoueur(?Loueur $loueur): static
+    public function setEmprunteur(?Emprunteur $emprunteur): static
     {
-        $this->loueur = $loueur;
+        $this->emprunteur = $emprunteur;
 
         return $this;
     }
@@ -49,4 +47,5 @@ class Favoris
 
         return $this;
     }
+
 }

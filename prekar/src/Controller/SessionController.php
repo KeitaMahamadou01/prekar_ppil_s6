@@ -7,7 +7,6 @@ use App\Entity\OffreDeLocation;
 use App\Repository\FavorisRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -63,7 +62,7 @@ final class SessionController extends AbstractController
             // Utilisateur connecté : enregistrer en base de données
             $favorisRepository = $entityManager->getRepository(Favoris::class);
             $existingFavoris = $favorisRepository->findOneBy([
-                'loueur' => $user,
+                'emprunteur' => $user,
                 'offreDeLocation' => $offre,
             ]);
 
@@ -71,7 +70,7 @@ final class SessionController extends AbstractController
                 $this->addFlash('info', 'Cette offre est déjà dans vos favoris.');
             } else {
                 $favoris = new Favoris();
-                $favoris->setLoueur($user);
+                $favoris->setEmprunteur($user);
                 $favoris->setOffreDeLocation($offre);
 
                 $entityManager->persist($favoris);
@@ -108,7 +107,7 @@ final class SessionController extends AbstractController
 
         if ($user) {
             // Si l'utilisateur est connecté, récupérer ses favoris en base de données
-            $favoris = $favorisRepository->findBy(['loueur' => $user]);
+            $favoris = $favorisRepository->findBy(['emprunteur' => $user]);
         }
 
         // Récupérer les favoris stockés en session (IDs des offres)
