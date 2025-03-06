@@ -23,10 +23,17 @@ class Emprunteur extends Utilisateur
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'nom_Utilisateur')]
     private Collection $id_Location;
 
+    /**
+     * @var Collection<int, Favoris>
+     */
+    #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'emprunteur')]
+    private Collection $favoris;
+
     public function __construct()
     {
         $this->id_OffreDeLocation = new ArrayCollection();
         $this->id_Location = new ArrayCollection();
+        $this->favoris = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -90,4 +97,35 @@ class Emprunteur extends Utilisateur
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Favoris>
+     */
+    public function getFavoris(): Collection
+    {
+        return $this->favoris;
+    }
+
+    public function addFavori(Favoris $favori): static
+    {
+        if (!$this->favoris->contains($favori)) {
+            $this->favoris->add($favori);
+            $favori->setEmprunteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFavori(Favoris $favori): static
+    {
+        if ($this->favoris->removeElement($favori)) {
+            // set the owning side to null (unless already changed)
+            if ($favori->getEmprunteur() === $this) {
+                $favori->setEmprunteur(null);
+            }
+        }
+
+        return $this;
+    }
+
 }
