@@ -19,12 +19,23 @@ final class OffreDeLocationController extends AbstractController
     {
         $offres = $entityManager->getRepository(OffreDeLocation::class)->findAll();
 
+        $user = $this->getUser();
         return $this->render('offre/index.html.twig', [
             'offres' => $offres,
+            'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
+            'isLoueur' => is_a($user, 'App\Entity\Loueur'),
         ]);
     }
 
 
+    #[Route('/offre/{id}/details', name: 'app_offre_details')]
+    public function details(Request $request, EntityManagerInterface $entityManager, OffreDeLocation $offre): Response
+    {
+        return $this->render('offre/details.html.twig', [
+            'offre' => $offre,
+            'voiture' => $offre->getIdVoiture(),
+        ]);
+    }
 
 
     #[Route('/offre/new', name: 'app_offre_create')]

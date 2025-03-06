@@ -13,12 +13,14 @@
     <br>
     <h2>Le site est en cours de construction</h2>
     <!-- Ajouter un bouton pour rediriger vers la page d'ajout d'une voiture -->
-    <div>
-        <a href="{{ path('voiture_ajouter') }}" class="btn btn-primary">Ajouter une voiture</a>
-    </div>
-    <div>
-        <a href="{{ path('app_offre_create') }}" class="btn btn-primary">Ajouter une offre de location</a>
-    </div>
+    {% if isLoueur %}
+        <div>
+            <a href="{{ path('voiture_ajouter') }}" class="btn btn-primary">Ajouter une voiture</a>
+        </div>
+        <div>
+            <a href="{{ path('app_offre_create') }}" class="btn btn-primary">Ajouter une offre de location</a>
+        </div>
+    {% endif %}
     <div>
         <a href="{{ path('app_offre_list') }}" class="btn btn-primary">Afficher la liste des offres</a>
     </div>
