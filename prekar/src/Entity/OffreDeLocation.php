@@ -59,19 +59,19 @@ class OffreDeLocation
     #[ORM\ManyToOne(inversedBy: 'id_OffreDeLocation')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Administrateur $nom_Administrateur = null;
-    #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'OffreDeLocation')]
+
+    /**
+     * @var Collection<int, Favoris>
+     */
+    #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'offreDeLocation')]
     private Collection $favoris;
+
     public function __construct()
     {
         $this->nom_Utilisateur = new ArrayCollection();
         $this->id_Photo = new ArrayCollection();
         $this->id_Location = new ArrayCollection();
         $this->favoris = new ArrayCollection();
-    }
-
-    public function getFavoris(): Collection
-    {
-        return $this->favoris;
     }
 
     public function getId(): ?int
@@ -267,6 +267,36 @@ class OffreDeLocation
     public function setNomAdministrateur(?Administrateur $nom_Administrateur): static
     {
         $this->nom_Administrateur = $nom_Administrateur;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Favoris>
+     */
+    public function getFavoris(): Collection
+    {
+        return $this->favoris;
+    }
+
+    public function addFavori(Favoris $favori): static
+    {
+        if (!$this->favoris->contains($favori)) {
+            $this->favoris->add($favori);
+            $favori->setOffreDeLocation($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFavori(Favoris $favori): static
+    {
+        if ($this->favoris->removeElement($favori)) {
+            // set the owning side to null (unless already changed)
+            if ($favori->getOffreDeLocation() === $this) {
+                $favori->setOffreDeLocation(null);
+            }
+        }
 
         return $this;
     }
