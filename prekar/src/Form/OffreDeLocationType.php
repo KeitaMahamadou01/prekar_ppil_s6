@@ -35,6 +35,7 @@ class OffreDeLocationType extends AbstractType
                 'choice_label' => 'nomAdministrateur', // Remplacez ce champ par le champ à afficher pour les administrateurs
                 'disabled' => true, // Désactivez le champ si vous ne souhaitez pas permettre de le modifier
             ])
+
         ;
     }
 
