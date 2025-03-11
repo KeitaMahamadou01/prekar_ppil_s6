@@ -5,6 +5,52 @@
 {% block body %}
     <div class="container">
         <h1>Liste des offres de location</h1>
+
+        <form method="get" class="mb-4">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="dateDebut">Date de début</label>
+                    <input type="date" name="dateDebut" id="dateDebut" class="form-control" 
+                           value="{{ app.request.query.get('dateDebut') }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="dateFin">Date de fin</label>
+                    <input type="date" name="dateFin" id="dateFin" class="form-control" 
+                           value="{{ app.request.query.get('dateFin') }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="prixMin">Prix minimum</label>
+                    <input type="number" name="prixMin" id="prixMin" class="form-control" 
+                           value="{{ app.request.query.get('prixMin') }}" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="prixMax">Prix maximum</label>
+                    <input type="number" name="prixMax" id="prixMax" class="form-control" 
+                           value="{{ app.request.query.get('prixMax') }}" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="tri">Trier par</label>
+                    <select name="tri" id="tri" class="form-control">
+                        <option value="">Sélectionner...</option>
+                        <option value="prix_asc" {{ app.request.query.get('tri') == 'prix_asc' ? 'selected' : '' }}>
+                            Prix croissant
+                        </option>
+                        <option value="prix_desc" {{ app.request.query.get('tri') == 'prix_desc' ? 'selected' : '' }}>
+                            Prix décroissant
+                        </option>
+                        <option value="date_asc" {{ app.request.query.get('tri') == 'date_asc' ? 'selected' : '' }}>
+                            Date début croissante
+                        </option>
+                        <option value="date_desc" {{ app.request.query.get('tri') == 'date_desc' ? 'selected' : '' }}>
+                            Date début décroissante
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Rechercher</button>
+            <a href="{{ path('app_offre_list') }}" class="btn btn-secondary mt-3">Réinitialiser</a>
+        </form>
+
         <table class="table">
             <thead>
             <tr>
