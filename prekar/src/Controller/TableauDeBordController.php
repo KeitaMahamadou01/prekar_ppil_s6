@@ -15,7 +15,7 @@ final class TableauDeBordController extends AbstractController
 {
     #[Route('/tableau/de/bord', name: 'app_tableau_de_bord')]
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
-    public function index(Security $security, EntityManagerInterface $entityManager): Response
+    public function index(Security $security, EntityManagerInterface $entityManage): Response
     {
         $user = $this->getUser();
         if($user instanceof Emprunteur){
@@ -24,6 +24,7 @@ final class TableauDeBordController extends AbstractController
                 'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
                 'isLoueur' => is_a($user, 'App\Entity\Loueur'),
                 'favoris' => $user->getIdOffreDeLocation(),
+                'reservations' => $user->getIdLocation(),
             ]);
         } 
         if($user instanceof Loueur){
