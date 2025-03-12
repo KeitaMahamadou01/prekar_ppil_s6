@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\Mysqli;
 
 use Doctrine\DBAL\Driver\AbstractMySQLDriver;
@@ -17,6 +22,7 @@ final class Driver extends AbstractMySQLDriver
 {
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      *
      * @return Connection
      */
@@ -24,6 +30,13 @@ final class Driver extends AbstractMySQLDriver
         #[SensitiveParameter]
         array $params
     ) {
+=======
+     */
+    public function connect(
+        #[SensitiveParameter]
+        array $params,
+    ): Connection {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (! empty($params['persistent'])) {
             if (! isset($params['host'])) {
                 throw HostRequired::forPersistentConnection();
@@ -31,7 +44,11 @@ final class Driver extends AbstractMySQLDriver
 
             $host = 'p:' . $params['host'];
         } else {
+<<<<<<< HEAD
             $host = $params['host'] ?? null;
+=======
+            $host = $params['host'] ?? '';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $connection = new mysqli();
@@ -43,11 +60,19 @@ final class Driver extends AbstractMySQLDriver
         try {
             $success = @$connection->real_connect(
                 $host,
+<<<<<<< HEAD
                 $params['user'] ?? null,
                 $params['password'] ?? null,
                 $params['dbname'] ?? null,
                 $params['port'] ?? null,
                 $params['unix_socket'] ?? null,
+=======
+                $params['user'] ?? '',
+                $params['password'] ?? '',
+                $params['dbname'] ?? '',
+                $params['port'] ?? 0,
+                $params['unix_socket'] ?? '',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $params['driverOptions'][Connection::OPTION_FLAGS] ?? 0,
             );
         } catch (mysqli_sql_exception $e) {
@@ -72,7 +97,11 @@ final class Driver extends AbstractMySQLDriver
      */
     private function compilePreInitializers(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
+=======
+        array $params,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): Generator {
         unset($params['driverOptions'][Connection::OPTION_FLAGS]);
 
@@ -106,7 +135,11 @@ final class Driver extends AbstractMySQLDriver
      */
     private function compilePostInitializers(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
+=======
+        array $params,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): Generator {
         if (! isset($params['charset'])) {
             return;

@@ -91,6 +91,7 @@ class __TwigTemplate_b11564bb0261baaac17b8ec609ee1b86 extends Template
     <h1>Prekar</h1>
     <br>
     <h2>Le site est en cours de construction</h2>
+<<<<<<< HEAD
     <!-- Ajouter un bouton pour rediriger vers la page d'ajout d'une voiture -->
     ";
         // line 16
@@ -139,6 +140,13 @@ class __TwigTemplate_b11564bb0261baaac17b8ec609ee1b86 extends Template
         yield "
 
 </div>
+=======
+    <h2>Votre session ID est : ";
+        // line 15
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((isset($context["session_id"]) || array_key_exists("session_id", $context) ? $context["session_id"] : (function () { throw new RuntimeError('Variable "session_id" does not exist.', 15, $this->source); })()), "html", null, true);
+        yield "</h2>
+    </div>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -167,7 +175,11 @@ class __TwigTemplate_b11564bb0261baaac17b8ec609ee1b86 extends Template
      */
     public function getDebugInfo(): array
     {
+<<<<<<< HEAD
         return array (  139 => 35,  133 => 32,  127 => 29,  124 => 28,  122 => 27,  117 => 25,  114 => 24,  108 => 21,  102 => 18,  99 => 17,  97 => 16,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+=======
+        return array (  96 => 15,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getSourceContext(): Source
@@ -186,6 +198,7 @@ class __TwigTemplate_b11564bb0261baaac17b8ec609ee1b86 extends Template
     <h1>Prekar</h1>
     <br>
     <h2>Le site est en cours de construction</h2>
+<<<<<<< HEAD
     <!-- Ajouter un bouton pour rediriger vers la page d'ajout d'une voiture -->
     {% if isLoueur %}
         <div>
@@ -211,5 +224,11 @@ class __TwigTemplate_b11564bb0261baaac17b8ec609ee1b86 extends Template
 </div>
 {% endblock %}
 ", "home_page/index.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates/home_page/index.html.twig");
+=======
+    <h2>Votre session ID est : {{ session_id }}</h2>
+    </div>
+{% endblock %}
+", "home_page/index.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates/home_page/index.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

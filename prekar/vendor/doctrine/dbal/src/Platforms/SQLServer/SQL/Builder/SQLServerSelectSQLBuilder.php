@@ -14,12 +14,19 @@ use function implode;
 
 final class SQLServerSelectSQLBuilder implements SelectSQLBuilder
 {
+<<<<<<< HEAD
     private SQLServerPlatform $platform;
 
     /** @internal The SQL builder should be instantiated only by database platforms. */
     public function __construct(SQLServerPlatform $platform)
     {
         $this->platform = $platform;
+=======
+    /** @internal The SQL builder should be instantiated only by database platforms. */
+    public function __construct(
+        private readonly SQLServerPlatform $platform,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function buildSQL(SelectQuery $query): string

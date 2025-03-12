@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL;
 
 class ConnectionException extends Exception
@@ -27,4 +28,12 @@ class ConnectionException extends Exception
     {
         return new self('May not alter the nested transaction with savepoints behavior while a transaction is open.');
     }
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL;
+
+class ConnectionException extends \Exception implements Exception
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

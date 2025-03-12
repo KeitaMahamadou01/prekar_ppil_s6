@@ -468,6 +468,10 @@ col-sm-10
         </div>{#--#}
     </div>
 {%- endblock checkbox_row %}
+<<<<<<< HEAD
 ", "bootstrap_3_horizontal_layout.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_3_horizontal_layout.html.twig");
+=======
+", "bootstrap_3_horizontal_layout.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_3_horizontal_layout.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

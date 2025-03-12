@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Doctrine\DBAL\Driver\PDO;
 
 use Doctrine\DBAL\Driver\Result as ResultInterface;
+<<<<<<< HEAD
 use PDO;
 use PDOException;
 use PDOStatement;
@@ -23,22 +24,46 @@ final class Result implements ResultInterface
      * {@inheritDoc}
      */
     public function fetchNumeric()
+=======
+use Doctrine\DBAL\Exception\InvalidColumnIndex;
+use PDO;
+use PDOException;
+use PDOStatement;
+use ValueError;
+
+final class Result implements ResultInterface
+{
+    /** @internal The result can be only instantiated by its driver connection or statement. */
+    public function __construct(private readonly PDOStatement $statement)
+    {
+    }
+
+    public function fetchNumeric(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->fetch(PDO::FETCH_NUM);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function fetchAssociative()
+=======
+    public function fetchAssociative(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->fetch(PDO::FETCH_ASSOC);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function fetchOne()
+=======
+    public function fetchOne(): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->fetch(PDO::FETCH_COLUMN);
     }
@@ -85,6 +110,26 @@ final class Result implements ResultInterface
         }
     }
 
+<<<<<<< HEAD
+=======
+    public function getColumnName(int $index): string
+    {
+        try {
+            $meta = $this->statement->getColumnMeta($index);
+        } catch (ValueError $exception) {
+            throw InvalidColumnIndex::new($index, $exception);
+        } catch (PDOException $exception) {
+            throw Exception::new($exception);
+        }
+
+        if ($meta === false) {
+            throw InvalidColumnIndex::new($index);
+        }
+
+        return $meta['name'];
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function free(): void
     {
         $this->statement->closeCursor();
@@ -93,11 +138,17 @@ final class Result implements ResultInterface
     /**
      * @phpstan-param PDO::FETCH_* $mode
      *
+<<<<<<< HEAD
      * @return mixed
      *
      * @throws Exception
      */
     private function fetch(int $mode)
+=======
+     * @throws Exception
+     */
+    private function fetch(int $mode): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             return $this->statement->fetch($mode);

@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\OCI8;
 
 use Doctrine\DBAL\Driver\AbstractOracleDriver;
@@ -20,6 +25,7 @@ final class Driver extends AbstractOracleDriver
 {
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      *
      * @return Connection
      */
@@ -27,6 +33,13 @@ final class Driver extends AbstractOracleDriver
         #[SensitiveParameter]
         array $params
     ) {
+=======
+     */
+    public function connect(
+        #[SensitiveParameter]
+        array $params,
+    ): Connection {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $username    = $params['user'] ?? '';
         $password    = $params['password'] ?? '';
         $charset     = $params['charset'] ?? '';

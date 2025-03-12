@@ -1,14 +1,24 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Platforms\Keywords\MySQL84Keywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Provides the behavior, features and SQL dialect of the MySQL 8.4 database platform.
  */
 class MySQL84Platform extends MySQL80Platform
 {
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -24,5 +34,10 @@ class MySQL84Platform extends MySQL80Platform
         );
 
         return Keywords\MySQL84Keywords::class;
+=======
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new MySQL84Keywords();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

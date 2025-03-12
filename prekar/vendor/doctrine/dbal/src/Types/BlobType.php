@@ -1,9 +1,18 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function assert;
 use function fopen;
@@ -20,15 +29,23 @@ class BlobType extends Type
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSQLDeclaration(array $column, AbstractPlatform $platform)
+=======
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $platform->getBlobTypeDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function convertToPHPValue($value, AbstractPlatform $platform)
+=======
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return null;
@@ -43,12 +60,17 @@ class BlobType extends Type
         }
 
         if (! is_resource($value)) {
+<<<<<<< HEAD
             throw ConversionException::conversionFailed($value, Types::BLOB);
+=======
+            throw ValueNotConvertible::new($value, Types::BLOB);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $value;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -61,6 +83,9 @@ class BlobType extends Type
      * {@inheritDoc}
      */
     public function getBindingType()
+=======
+    public function getBindingType(): ParameterType
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return ParameterType::LARGE_OBJECT;
     }

@@ -64,7 +64,11 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
+<<<<<<< HEAD
         yield "Inscription";
+=======
+        yield "Register";
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -82,6 +86,7 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
         // line 6
+<<<<<<< HEAD
         yield "    <div class=\"register-container\">
         ";
         // line 7
@@ -93,10 +98,22 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["flash_error"], "html", null, true);
             yield "</div>
         ";
+=======
+        yield "    ";
+        $context['_parent'] = $context;
+        $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 6, $this->source); })()), "flashes", ["verify_email_error"], "method", false, false, false, 6));
+        foreach ($context['_seq'] as $context["_key"] => $context["flash_error"]) {
+            // line 7
+            yield "        <div class=\"alert alert-danger\" role=\"alert\">";
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["flash_error"], "html", null, true);
+            yield "</div>
+    ";
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['flash_error'], $context['_parent']);
         $context = array_intersect_key($context, $_parent) + $_parent;
+<<<<<<< HEAD
         // line 10
         yield "
         <h1>Inscription</h1>
@@ -234,6 +251,40 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
         yield "
         </div>
     </div>
+=======
+        // line 9
+        yield "
+    <h1>Register</h1>
+
+    ";
+        // line 12
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock((isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 12, $this->source); })()), 'errors');
+        yield "
+
+    ";
+        // line 14
+        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 14, $this->source); })()), 'form_start');
+        yield "
+        ";
+        // line 15
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 15, $this->source); })()), "email", [], "any", false, false, false, 15), 'row');
+        yield "
+        ";
+        // line 16
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 16, $this->source); })()), "plainPassword", [], "any", false, false, false, 16), 'row', ["label" => "Password"]);
+        // line 18
+        yield "
+        ";
+        // line 19
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 19, $this->source); })()), "agreeTerms", [], "any", false, false, false, 19), 'row');
+        yield "
+
+        <button type=\"submit\" class=\"btn\">Register</button>
+    ";
+        // line 22
+        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["registrationForm"]) || array_key_exists("registrationForm", $context) ? $context["registrationForm"] : (function () { throw new RuntimeError('Variable "registrationForm" does not exist.', 22, $this->source); })()), 'form_end');
+        yield "
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -262,13 +313,18 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
      */
     public function getDebugInfo(): array
     {
+<<<<<<< HEAD
         return array (  233 => 83,  224 => 77,  220 => 76,  211 => 70,  200 => 62,  189 => 54,  185 => 53,  179 => 50,  175 => 49,  165 => 42,  161 => 41,  155 => 38,  151 => 37,  141 => 30,  137 => 29,  131 => 26,  127 => 25,  118 => 19,  114 => 18,  107 => 14,  101 => 10,  92 => 8,  88 => 7,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+=======
+        return array (  128 => 22,  122 => 19,  119 => 18,  117 => 16,  113 => 15,  109 => 14,  104 => 12,  99 => 9,  90 => 7,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'base.html.twig' %}
 
+<<<<<<< HEAD
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
@@ -353,5 +409,29 @@ class __TwigTemplate_699bccf774911b1b95b654aaca62a538 extends Template
         </div>
     </div>
 {% endblock %}", "registration/register.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates/registration/register.html.twig");
+=======
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    {% for flash_error in app.flashes('verify_email_error') %}
+        <div class=\"alert alert-danger\" role=\"alert\">{{ flash_error }}</div>
+    {% endfor %}
+
+    <h1>Register</h1>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword, {
+            label: 'Password'
+        }) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+
+        <button type=\"submit\" class=\"btn\">Register</button>
+    {{ form_end(registrationForm) }}
+{% endblock %}
+", "registration/register.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates/registration/register.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

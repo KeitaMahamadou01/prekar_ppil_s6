@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL;
 
 use Closure;
@@ -15,11 +16,33 @@ use Doctrine\DBAL\Driver\Statement as DriverStatement;
 use Doctrine\DBAL\Event\TransactionBeginEventArgs;
 use Doctrine\DBAL\Event\TransactionCommitEventArgs;
 use Doctrine\DBAL\Event\TransactionRollBackEventArgs;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL;
+
+use Closure;
+use Doctrine\DBAL\Cache\ArrayResult;
+use Doctrine\DBAL\Cache\CacheException;
+use Doctrine\DBAL\Cache\Exception\NoResultDriverConfigured;
+use Doctrine\DBAL\Cache\QueryCacheProfile;
+use Doctrine\DBAL\Connection\StaticServerVersionProvider;
+use Doctrine\DBAL\Driver\API\ExceptionConverter;
+use Doctrine\DBAL\Driver\Connection as DriverConnection;
+use Doctrine\DBAL\Driver\Exception as TheDriverException;
+use Doctrine\DBAL\Driver\Statement as DriverStatement;
+use Doctrine\DBAL\Exception\CommitFailedRollbackOnly;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
+<<<<<<< HEAD
 use Doctrine\DBAL\Exception\InvalidArgumentException;
+=======
+use Doctrine\DBAL\Exception\NoActiveTransaction;
+use Doctrine\DBAL\Exception\SavepointsNotSupported;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Exception\TransactionRolledBack;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -27,25 +50,39 @@ use Doctrine\DBAL\Query\Expression\ExpressionBuilder;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\LegacySchemaManagerFactory;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\SchemaManagerFactory;
 use Doctrine\DBAL\SQL\Parser;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\Deprecations\Deprecation;
+<<<<<<< HEAD
 use LogicException;
+=======
+use InvalidArgumentException;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use SensitiveParameter;
 use Throwable;
 use Traversable;
 
 use function array_key_exists;
+<<<<<<< HEAD
 use function assert;
 use function count;
 use function get_class;
+=======
+use function array_merge;
+use function assert;
+use function count;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function implode;
 use function is_array;
 use function is_int;
 use function is_string;
 use function key;
+<<<<<<< HEAD
 use function method_exists;
 use function sprintf;
 
@@ -109,6 +146,30 @@ class Connection
      * @var ExpressionBuilder
      */
     protected $_expr;
+=======
+use function sprintf;
+
+/**
+ * A database abstraction-level connection that implements features like transaction isolation levels,
+ * configuration, emulated transaction nesting, lazy connecting and more.
+ *
+ * @phpstan-import-type Params from DriverManager
+ * @phpstan-type WrapperParameterType = string|Type|ParameterType|ArrayParameterType
+ * @phpstan-type WrapperParameterTypeArray = array<
+ *    int<0, max>,
+ *    WrapperParameterType>|array<string, WrapperParameterType
+ *  >
+ * @phpstan-consistent-constructor
+ */
+class Connection implements ServerVersionProvider
+{
+    /**
+     * The wrapped driver connection.
+     */
+    protected ?DriverConnection $_conn = null;
+
+    protected Configuration $_config;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * The current auto-commit mode of this connection.
@@ -122,6 +183,7 @@ class Connection
 
     /**
      * The currently active transaction isolation level or NULL before it has been determined.
+<<<<<<< HEAD
      *
      * @var TransactionIsolationLevel::*|null
      */
@@ -131,6 +193,10 @@ class Connection
      * If nested transactions should use savepoints.
      */
     private bool $nestTransactionsWithSavepoints = false;
+=======
+     */
+    private ?TransactionIsolationLevel $transactionIsolationLevel = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * The parameters used during creation of the Connection instance.
@@ -149,6 +215,7 @@ class Connection
     private ?Parser $parser                         = null;
 
     /**
+<<<<<<< HEAD
      * The schema manager.
      *
      * @deprecated Use {@see createSchemaManager()} instead.
@@ -165,6 +232,8 @@ class Connection
     protected $_driver;
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Flag that indicates whether the current transaction is marked for rollback only.
      */
     private bool $isRollbackOnly = false;
@@ -176,6 +245,7 @@ class Connection
      *
      * @internal The connection can be only instantiated by the driver manager.
      *
+<<<<<<< HEAD
      * @param array<string,mixed> $params       The connection parameters.
      * @param Driver              $driver       The driver to use.
      * @param Configuration|null  $config       The configuration, optional.
@@ -183,10 +253,17 @@ class Connection
      * @phpstan-param Params $params
      *
      * @throws Exception
+=======
+     * @param array<string, mixed> $params The connection parameters.
+     * @param Driver               $driver The driver to use.
+     * @param Configuration|null   $config The configuration, optional.
+     * @phpstan-param Params $params
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function __construct(
         #[SensitiveParameter]
         array $params,
+<<<<<<< HEAD
         Driver $driver,
         ?Configuration $config = null,
         ?EventManager $eventManager = null
@@ -236,6 +313,17 @@ class Connection
         }
 
         $this->schemaManagerFactory = $schemaManagerFactory;
+=======
+        protected Driver $driver,
+        ?Configuration $config = null,
+    ) {
+        $this->_config    = $config ?? new Configuration();
+        $this->params     = $params;
+        $this->autoCommit = $this->_config->getAutoCommit();
+
+        $this->schemaManagerFactory = $this->_config->getSchemaManagerFactory()
+            ?? new DefaultSchemaManagerFactory();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -246,7 +334,11 @@ class Connection
      * @return array<string,mixed>
      * @phpstan-return Params
      */
+<<<<<<< HEAD
     public function getParams()
+=======
+    public function getParams(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->params;
     }
@@ -260,7 +352,11 @@ class Connection
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function getDatabase()
+=======
+    public function getDatabase(): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $platform = $this->getDatabasePlatform();
         $query    = $platform->getDummySelectSQL($platform->getCurrentDatabaseExpression());
@@ -273,25 +369,38 @@ class Connection
 
     /**
      * Gets the DBAL driver instance.
+<<<<<<< HEAD
      *
      * @return Driver
      */
     public function getDriver()
     {
         return $this->_driver;
+=======
+     */
+    public function getDriver(): Driver
+    {
+        return $this->driver;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets the Configuration used by the Connection.
+<<<<<<< HEAD
      *
      * @return Configuration
      */
     public function getConfiguration()
+=======
+     */
+    public function getConfiguration(): Configuration
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->_config;
     }
 
     /**
+<<<<<<< HEAD
      * Gets the EventManager used by the Connection.
      *
      * @deprecated
@@ -323,6 +432,24 @@ class Connection
             $this->platform = $this->detectDatabasePlatform();
             $this->platform->setEventManager($this->_eventManager);
             $this->platform->setDisableTypeComments($this->_config->getDisableTypeComments());
+=======
+     * Gets the DatabasePlatform for the connection.
+     *
+     * @throws Exception
+     */
+    public function getDatabasePlatform(): AbstractPlatform
+    {
+        if ($this->platform === null) {
+            $versionProvider = $this;
+
+            if (isset($this->params['serverVersion'])) {
+                $versionProvider = new StaticServerVersionProvider($this->params['serverVersion']);
+            } elseif (isset($this->params['primary']['serverVersion'])) {
+                $versionProvider = new StaticServerVersionProvider($this->params['primary']['serverVersion']);
+            }
+
+            $this->platform = $this->driver->getDatabasePlatform($versionProvider);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->platform;
@@ -337,6 +464,7 @@ class Connection
     }
 
     /**
+<<<<<<< HEAD
      * Gets the ExpressionBuilder for the connection.
      *
      * @deprecated Use {@see createExpressionBuilder()} instead.
@@ -381,6 +509,20 @@ class Connection
 
         try {
             $this->_conn = $this->_driver->connect($this->params);
+=======
+     * Establishes the connection with the database and returns the underlying connection.
+     *
+     * @throws Exception
+     */
+    protected function connect(): DriverConnection
+    {
+        if ($this->_conn !== null) {
+            return $this->_conn;
+        }
+
+        try {
+            $connection = $this->_conn = $this->driver->connect($this->params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } catch (Driver\Exception $e) {
             throw $this->convertException($e);
         }
@@ -389,6 +531,7 @@ class Connection
             $this->beginTransaction();
         }
 
+<<<<<<< HEAD
         if ($this->_eventManager->hasListeners(Events::postConnect)) {
             Deprecation::trigger(
                 'doctrine/dbal',
@@ -527,6 +670,19 @@ class Connection
 
         // Unable to detect platform version.
         return null;
+=======
+        return $connection;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws Exception
+     */
+    public function getServerVersion(): string
+    {
+        return $this->connect()->getServerVersion();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -536,9 +692,15 @@ class Connection
      *
      * @return bool True if auto-commit mode is currently enabled for this connection, false otherwise.
      */
+<<<<<<< HEAD
     public function isAutoCommit()
     {
         return $this->autoCommit === true;
+=======
+    public function isAutoCommit(): bool
+    {
+        return $this->autoCommit;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -551,6 +713,7 @@ class Connection
      * NOTE: If this method is called during a transaction and the auto-commit mode is changed, the transaction is
      * committed. If this method is called and the auto-commit mode is not changed, the call is a no-op.
      *
+<<<<<<< HEAD
      * @see   isAutoCommit
      *
      * @param bool $autoCommit True to enable auto-commit mode; false to disable it.
@@ -561,6 +724,15 @@ class Connection
     {
         $autoCommit = (bool) $autoCommit;
 
+=======
+     * @see isAutoCommit
+     *
+     * @throws ConnectionException
+     * @throws DriverException
+     */
+    public function setAutoCommit(bool $autoCommit): void
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         // Mode not changed, no-op.
         if ($autoCommit === $this->autoCommit) {
             return;
@@ -580,15 +752,24 @@ class Connection
      * Prepares and executes an SQL query and returns the first row of the result
      * as an associative array.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return array<string, mixed>|false False is returned if no rows are found.
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchAssociative(string $query, array $params = [], array $types = [])
+=======
+    public function fetchAssociative(string $query, array $params = [], array $types = []): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery($query, $params, $types)->fetchAssociative();
     }
@@ -597,15 +778,24 @@ class Connection
      * Prepares and executes an SQL query and returns the first row of the result
      * as a numerically indexed array.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return list<mixed>|false False is returned if no rows are found.
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchNumeric(string $query, array $params = [], array $types = [])
+=======
+    public function fetchNumeric(string $query, array $params = [], array $types = []): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery($query, $params, $types)->fetchNumeric();
     }
@@ -614,15 +804,24 @@ class Connection
      * Prepares and executes an SQL query and returns the value of a single column
      * of the first row of the result.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return mixed|false False is returned if no rows are found.
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchOne(string $query, array $params = [], array $types = [])
+=======
+    public function fetchOne(string $query, array $params = [], array $types = []): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery($query, $params, $types)->fetchOne();
     }
@@ -630,9 +829,15 @@ class Connection
     /**
      * Whether an actual connection to the database is established.
      *
+<<<<<<< HEAD
      * @return bool
      */
     public function isConnected()
+=======
+     * @phpstan-assert-if-true !null $this->_conn
+     */
+    public function isConnected(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->_conn !== null;
     }
@@ -642,7 +847,11 @@ class Connection
      *
      * @return bool TRUE if a transaction is currently active, FALSE otherwise.
      */
+<<<<<<< HEAD
     public function isTransactionActive()
+=======
+    public function isTransactionActive(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->transactionNestingLevel > 0;
     }
@@ -650,6 +859,7 @@ class Connection
     /**
      * Adds condition based on the criteria to the query components
      *
+<<<<<<< HEAD
      * @param array<string,mixed> $criteria   Map of key columns to their values
      * @param string[]            $columns    Column names
      * @param mixed[]             $values     Column values
@@ -668,6 +878,19 @@ class Connection
         foreach ($criteria as $columnName => $value) {
             if ($value === null) {
                 $conditions[] = $platform->getIsNullExpression($columnName);
+=======
+     * @param array<string, mixed> $criteria Map of key columns to their values
+     *
+     * @return array{list<string>, list<mixed>, list<string>}
+     */
+    private function getCriteriaCondition(array $criteria): array
+    {
+        $columns = $values = $conditions = [];
+
+        foreach ($criteria as $columnName => $value) {
+            if ($value === null) {
+                $conditions[] = $columnName . ' IS NULL';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -675,6 +898,11 @@ class Connection
             $values[]     = $value;
             $conditions[] = $columnName . ' = ?';
         }
+<<<<<<< HEAD
+=======
+
+        return [$columns, $values, $conditions];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -682,6 +910,7 @@ class Connection
      *
      * Table expression and columns are not escaped and are not safe for user-input.
      *
+<<<<<<< HEAD
      * @param string                                                               $table    Table name
      * @param array<string, mixed>                                                 $criteria Deletion criteria
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types    Parameter types
@@ -702,6 +931,27 @@ class Connection
 
         return $this->executeStatement(
             'DELETE FROM ' . $table . ' WHERE ' . implode(' AND ', $conditions),
+=======
+     * @param array<string, mixed>                                                                  $criteria
+     * @param array<int<0,max>, string|ParameterType|Type>|array<string, string|ParameterType|Type> $types
+     *
+     * @return int|numeric-string The number of affected rows.
+     *
+     * @throws Exception
+     */
+    public function delete(string $table, array $criteria = [], array $types = []): int|string
+    {
+        [$columns, $values, $conditions] = $this->getCriteriaCondition($criteria);
+
+        $sql = 'DELETE FROM ' . $table;
+
+        if ($conditions !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+
+        return $this->executeStatement(
+            $sql,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $values,
             is_string(key($types)) ? $this->extractTypeValues($columns, $types) : $types,
         );
@@ -709,10 +959,15 @@ class Connection
 
     /**
      * Closes the connection.
+<<<<<<< HEAD
      *
      * @return void
      */
     public function close()
+=======
+     */
+    public function close(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->_conn                   = null;
         $this->transactionNestingLevel = 0;
@@ -721,6 +976,7 @@ class Connection
     /**
      * Sets the transaction isolation level.
      *
+<<<<<<< HEAD
      * @param TransactionIsolationLevel::* $level The level to set.
      *
      * @return int|string
@@ -732,16 +988,35 @@ class Connection
         $this->transactionIsolationLevel = $level;
 
         return $this->executeStatement($this->getDatabasePlatform()->getSetTransactionIsolationSQL($level));
+=======
+     * @param TransactionIsolationLevel $level The level to set.
+     *
+     * @throws Exception
+     */
+    public function setTransactionIsolation(TransactionIsolationLevel $level): void
+    {
+        $this->transactionIsolationLevel = $level;
+
+        $this->executeStatement($this->getDatabasePlatform()->getSetTransactionIsolationSQL($level));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets the currently active transaction isolation level.
      *
+<<<<<<< HEAD
      * @return TransactionIsolationLevel::* The current transaction isolation level.
      *
      * @throws Exception
      */
     public function getTransactionIsolation()
+=======
+     * @return TransactionIsolationLevel The current transaction isolation level.
+     *
+     * @throws Exception
+     */
+    public function getTransactionIsolation(): TransactionIsolationLevel
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->transactionIsolationLevel ??= $this->getDatabasePlatform()->getDefaultTransactionIsolationLevel();
     }
@@ -751,6 +1026,7 @@ class Connection
      *
      * Table expression and columns are not escaped and are not safe for user-input.
      *
+<<<<<<< HEAD
      * @param string                                                               $table    Table name
      * @param array<string, mixed>                                                 $data     Column-value pairs
      * @param array<string, mixed>                                                 $criteria Update criteria
@@ -761,6 +1037,17 @@ class Connection
      * @throws Exception
      */
     public function update($table, array $data, array $criteria, array $types = [])
+=======
+     * @param array<string, mixed>                                                                  $data
+     * @param array<string, mixed>                                                                  $criteria
+     * @param array<int<0,max>, string|ParameterType|Type>|array<string, string|ParameterType|Type> $types
+     *
+     * @return int|numeric-string The number of affected rows.
+     *
+     * @throws Exception
+     */
+    public function update(string $table, array $data, array $criteria = [], array $types = []): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $columns = $values = $conditions = $set = [];
 
@@ -770,14 +1057,30 @@ class Connection
             $set[]     = $columnName . ' = ?';
         }
 
+<<<<<<< HEAD
         $this->addCriteriaCondition($criteria, $columns, $values, $conditions);
+=======
+        [$criteriaColumns, $criteriaValues, $criteriaConditions] = $this->getCriteriaCondition($criteria);
+
+        $columns    = array_merge($columns, $criteriaColumns);
+        $values     = array_merge($values, $criteriaValues);
+        $conditions = array_merge($conditions, $criteriaConditions);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if (is_string(key($types))) {
             $types = $this->extractTypeValues($columns, $types);
         }
 
+<<<<<<< HEAD
         $sql = 'UPDATE ' . $table . ' SET ' . implode(', ', $set)
                 . ' WHERE ' . implode(' AND ', $conditions);
+=======
+        $sql = 'UPDATE ' . $table . ' SET ' . implode(', ', $set);
+
+        if ($conditions !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this->executeStatement($sql, $values, $types);
     }
@@ -787,6 +1090,7 @@ class Connection
      *
      * Table expression and columns are not escaped and are not safe for user-input.
      *
+<<<<<<< HEAD
      * @param string                                                               $table Table name
      * @param array<string, mixed>                                                 $data  Column-value pairs
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types Parameter types
@@ -796,6 +1100,16 @@ class Connection
      * @throws Exception
      */
     public function insert($table, array $data, array $types = [])
+=======
+     * @param array<string, mixed>                                                                  $data
+     * @param array<int<0,max>, string|ParameterType|Type>|array<string, string|ParameterType|Type> $types
+     *
+     * @return int|numeric-string The number of affected rows.
+     *
+     * @throws Exception
+     */
+    public function insert(string $table, array $data, array $types = []): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (count($data) === 0) {
             return $this->executeStatement('INSERT INTO ' . $table . ' () VALUES ()');
@@ -822,6 +1136,7 @@ class Connection
     /**
      * Extract ordered type list from an ordered column list and type map.
      *
+<<<<<<< HEAD
      * @param array<int, string>                                                   $columnList
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -832,6 +1147,18 @@ class Connection
         $typeValues = [];
 
         foreach ($columnList as $columnName) {
+=======
+     * @param array<int, string>                                                             $columns
+     * @param array<int, string|ParameterType|Type>|array<string, string|ParameterType|Type> $types
+     *
+     * @return array<int<0, max>, string|ParameterType|Type>
+     */
+    private function extractTypeValues(array $columns, array $types): array
+    {
+        $typeValues = [];
+
+        foreach ($columns as $columnName) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $typeValues[] = $types[$columnName] ?? ParameterType::STRING;
         }
 
@@ -848,6 +1175,7 @@ class Connection
      * you SHOULD use them. In general, they end up causing way more
      * problems than they solve.
      *
+<<<<<<< HEAD
      * @param string $str The name to be quoted.
      *
      * @return string The quoted name.
@@ -855,11 +1183,21 @@ class Connection
     public function quoteIdentifier($str)
     {
         return $this->getDatabasePlatform()->quoteIdentifier($str);
+=======
+     * @param string $identifier The identifier to be quoted.
+     *
+     * @return string The quoted identifier.
+     */
+    public function quoteIdentifier(string $identifier): string
+    {
+        return $this->getDatabasePlatform()->quoteIdentifier($identifier);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * The usage of this method is discouraged. Use prepared statements
      * or {@see AbstractPlatform::quoteStringLiteral()} instead.
+<<<<<<< HEAD
      *
      * @param mixed                $value
      * @param int|string|Type|null $type
@@ -873,14 +1211,25 @@ class Connection
         [$value, $bindingType] = $this->getBindingInfo($value, $type);
 
         return $connection->quote($value, $bindingType);
+=======
+     */
+    public function quote(string $value): string
+    {
+        return $this->connect()->quote($value);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Prepares and executes an SQL query and returns the result as an array of numeric arrays.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return list<list<mixed>>
      *
@@ -894,9 +1243,14 @@ class Connection
     /**
      * Prepares and executes an SQL query and returns the result as an array of associative arrays.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return list<array<string,mixed>>
      *
@@ -911,9 +1265,14 @@ class Connection
      * Prepares and executes an SQL query and returns the result as an associative array with the keys
      * mapped to the first column and the values mapped to the second column.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return array<mixed,mixed>
      *
@@ -929,9 +1288,14 @@ class Connection
      * to the first column and the values being an associative array representing the rest of the columns
      * and their values.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return array<mixed,array<string,mixed>>
      *
@@ -945,9 +1309,14 @@ class Connection
     /**
      * Prepares and executes an SQL query and returns the result as an array of the first column values.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return list<mixed>
      *
@@ -961,9 +1330,14 @@ class Connection
     /**
      * Prepares and executes an SQL query and returns the result as an iterator over rows represented as numeric arrays.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return Traversable<int,list<mixed>>
      *
@@ -978,9 +1352,14 @@ class Connection
      * Prepares and executes an SQL query and returns the result as an iterator over rows represented
      * as associative arrays.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return Traversable<int,array<string,mixed>>
      *
@@ -995,9 +1374,14 @@ class Connection
      * Prepares and executes an SQL query and returns the result as an iterator with the keys
      * mapped to the first column and the values mapped to the second column.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return Traversable<mixed,mixed>
      *
@@ -1013,9 +1397,14 @@ class Connection
      * to the first column and the values being an associative array representing the rest of the columns
      * and their values.
      *
+<<<<<<< HEAD
      * @param string                                           $query  SQL query
      * @param list<mixed>|array<string, mixed>                 $params Query parameters
      * @param array<int, int|string>|array<string, int|string> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return Traversable<mixed,array<string,mixed>>
      *
@@ -1029,9 +1418,14 @@ class Connection
     /**
      * Prepares and executes an SQL query and returns the result as an iterator over the first column values.
      *
+<<<<<<< HEAD
      * @param string                                                               $query  SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return Traversable<int,mixed>
      *
@@ -1051,7 +1445,11 @@ class Connection
      */
     public function prepare(string $sql): Statement
     {
+<<<<<<< HEAD
         $connection = $this->getWrappedConnection();
+=======
+        $connection = $this->connect();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         try {
             $statement = $connection->prepare($sql);
@@ -1066,24 +1464,36 @@ class Connection
      * Executes an, optionally parameterized, SQL query.
      *
      * If the query is parametrized, a prepared statement is used.
+<<<<<<< HEAD
      * If an SQLLogger is configured, the execution is logged.
      *
      * @param string                                                               $sql    SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     *
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws Exception
      */
     public function executeQuery(
         string $sql,
         array $params = [],
+<<<<<<< HEAD
         $types = [],
         ?QueryCacheProfile $qcp = null
+=======
+        array $types = [],
+        ?QueryCacheProfile $qcp = null,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): Result {
         if ($qcp !== null) {
             return $this->executeCacheQuery($sql, $params, $types, $qcp);
         }
 
+<<<<<<< HEAD
         $connection = $this->getWrappedConnection();
 
         $logger = $this->_config->getSQLLogger();
@@ -1096,6 +1506,13 @@ class Connection
                 if ($this->needsArrayParameterConversion($params, $types)) {
                     [$sql, $params, $types] = $this->expandArrayParameters($sql, $params, $types);
                 }
+=======
+        $connection = $this->connect();
+
+        try {
+            if (count($params) > 0) {
+                [$sql, $params, $types] = $this->expandArrayParameters($sql, $params, $types);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
                 $stmt = $connection->prepare($sql);
 
@@ -1109,33 +1526,53 @@ class Connection
             return new Result($result, $this);
         } catch (Driver\Exception $e) {
             throw $this->convertExceptionDuringQuery($e, $sql, $params, $types);
+<<<<<<< HEAD
         } finally {
             if ($logger !== null) {
                 $logger->stopQuery();
             }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
     }
 
     /**
      * Executes a caching query.
      *
+<<<<<<< HEAD
      * @param string                                                               $sql    SQL query
      * @param list<mixed>|array<string, mixed>                                     $params Query parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws CacheException
      * @throws Exception
      */
+<<<<<<< HEAD
     public function executeCacheQuery($sql, $params, $types, QueryCacheProfile $qcp): Result
+=======
+    public function executeCacheQuery(string $sql, array $params, array $types, QueryCacheProfile $qcp): Result
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $resultCache = $qcp->getResultCache() ?? $this->_config->getResultCache();
 
         if ($resultCache === null) {
+<<<<<<< HEAD
             throw CacheException::noResultDriverConfigured();
         }
 
         $connectionParams = $this->params;
         unset($connectionParams['platform'], $connectionParams['password'], $connectionParams['url']);
+=======
+            throw NoResultDriverConfigured::new();
+        }
+
+        $connectionParams = $this->params;
+        unset($connectionParams['password']);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         [$cacheKey, $realKey] = $qcp->generateCacheKeys($sql, $params, $types, $connectionParams);
 
@@ -1147,16 +1584,34 @@ class Connection
                 $value = [];
             }
 
+<<<<<<< HEAD
             if (isset($value[$realKey])) {
                 return new Result(new ArrayResult($value[$realKey]), $this);
+=======
+            if (isset($value[$realKey]) && $value[$realKey] instanceof ArrayResult) {
+                return new Result(clone $value[$realKey], $this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         } else {
             $value = [];
         }
 
+<<<<<<< HEAD
         $data = $this->fetchAllAssociative($sql, $params, $types);
 
         $value[$realKey] = $data;
+=======
+        $result = $this->executeQuery($sql, $params, $types);
+
+        $columnNames = [];
+        for ($i = 0; $i < $result->columnCount(); $i++) {
+            $columnNames[] = $result->getColumnName($i);
+        }
+
+        $rows = $result->fetchAllNumeric();
+
+        $value[$realKey] = new ArrayResult($columnNames, $rows);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $item->set($value);
 
@@ -1167,7 +1622,11 @@ class Connection
 
         $resultCache->save($item);
 
+<<<<<<< HEAD
         return new Result(new ArrayResult($data), $this);
+=======
+        return new Result(clone $value[$realKey], $this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1182,6 +1641,7 @@ class Connection
      *
      * This method supports PDO binding types as well as DBAL mapping types.
      *
+<<<<<<< HEAD
      * @param string                                                               $sql    SQL statement
      * @param list<mixed>|array<string, mixed>                                     $params Statement parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
@@ -1204,6 +1664,22 @@ class Connection
                 if ($this->needsArrayParameterConversion($params, $types)) {
                     [$sql, $params, $types] = $this->expandArrayParameters($sql, $params, $types);
                 }
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+     *
+     * @return int|numeric-string
+     *
+     * @throws Exception
+     */
+    public function executeStatement(string $sql, array $params = [], array $types = []): int|string
+    {
+        $connection = $this->connect();
+
+        try {
+            if (count($params) > 0) {
+                [$sql, $params, $types] = $this->expandArrayParameters($sql, $params, $types);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
                 $stmt = $connection->prepare($sql);
 
@@ -1216,10 +1692,13 @@ class Connection
             return $connection->exec($sql);
         } catch (Driver\Exception $e) {
             throw $this->convertExceptionDuringQuery($e, $sql, $params, $types);
+<<<<<<< HEAD
         } finally {
             if ($logger !== null) {
                 $logger->stopQuery();
             }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
     }
 
@@ -1228,12 +1707,17 @@ class Connection
      *
      * @return int The nesting level. A value of 0 means there's no active transaction.
      */
+<<<<<<< HEAD
     public function getTransactionNestingLevel()
+=======
+    public function getTransactionNestingLevel(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->transactionNestingLevel;
     }
 
     /**
+<<<<<<< HEAD
      * Returns the ID of the last inserted row, or the last value from a sequence object,
      * depending on the underlying driver.
      *
@@ -1259,6 +1743,18 @@ class Connection
 
         try {
             return $this->getWrappedConnection()->lastInsertId($name);
+=======
+     * Returns the ID of the last inserted row.
+     *
+     * If the underlying driver does not support identity columns, an exception is thrown.
+     *
+     * @throws Exception
+     */
+    public function lastInsertId(): int|string
+    {
+        try {
+            return $this->connect()->lastInsertId();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } catch (Driver\Exception $e) {
             throw $this->convertException($e);
         }
@@ -1280,7 +1776,11 @@ class Connection
      *
      * @template T
      */
+<<<<<<< HEAD
     public function transactional(Closure $func)
+=======
+    public function transactional(Closure $func): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->beginTransaction();
 
@@ -1302,12 +1802,20 @@ class Connection
 
             $shouldRollback = false;
         } catch (TheDriverException $t) {
+<<<<<<< HEAD
             $convertedException = $this->handleDriverException($t, null);
             $shouldRollback     = ! (
                 $convertedException instanceof TransactionRolledBack
                 || $convertedException instanceof UniqueConstraintViolationException
                 || $convertedException instanceof ForeignKeyConstraintViolationException
                 || $convertedException instanceof DeadlockException
+=======
+            $shouldRollback = ! (
+                $t instanceof TransactionRolledBack
+                || $t instanceof UniqueConstraintViolationException
+                || $t instanceof ForeignKeyConstraintViolationException
+                || $t instanceof DeadlockException
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             );
 
             throw $t;
@@ -1323,6 +1831,7 @@ class Connection
     /**
      * Sets if nested transactions should use savepoints.
      *
+<<<<<<< HEAD
      * @param bool $nestTransactionsWithSavepoints
      *
      * @return void
@@ -1348,11 +1857,33 @@ class Connection
         }
 
         $this->nestTransactionsWithSavepoints = (bool) $nestTransactionsWithSavepoints;
+=======
+     * @deprecated No replacement planned
+     *
+     * @throws Exception
+     */
+    public function setNestTransactionsWithSavepoints(bool $nestTransactionsWithSavepoints): void
+    {
+        if (! $nestTransactionsWithSavepoints) {
+            throw new InvalidArgumentException(sprintf(
+                'Calling %s with false to enable nesting transactions without savepoints is no longer supported.',
+                __METHOD__,
+            ));
+        }
+
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/5383',
+            '%s is deprecated and will be removed in 5.0',
+            __METHOD__,
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets if nested transactions should use savepoints.
      *
+<<<<<<< HEAD
      * @return bool
      */
     public function getNestTransactionsWithSavepoints()
@@ -1426,11 +1957,24 @@ class Connection
 
             $eventManager->dispatchEvent(Events::onTransactionBegin, new TransactionBeginEventArgs($this));
         }
+=======
+     * @deprecated No replacement planned
+     */
+    public function getNestTransactionsWithSavepoints(): bool
+    {
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/5383',
+            '%s is deprecated and will be removed in 5.0',
+            __METHOD__,
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return true;
     }
 
     /**
+<<<<<<< HEAD
      * @return bool
      *
      * @throws Exception
@@ -1453,17 +1997,65 @@ class Connection
             if ($this->transactionNestingLevel === 1) {
                 $result = $this->doCommit($connection);
             } elseif ($this->nestTransactionsWithSavepoints) {
+=======
+     * Returns the savepoint name to use for nested transactions.
+     */
+    protected function _getNestedTransactionSavePointName(): string
+    {
+        return 'DOCTRINE_' . $this->transactionNestingLevel;
+    }
+
+    /** @throws Exception */
+    public function beginTransaction(): void
+    {
+        $connection = $this->connect();
+
+        ++$this->transactionNestingLevel;
+
+        if ($this->transactionNestingLevel === 1) {
+            $connection->beginTransaction();
+        } else {
+            $this->createSavepoint($this->_getNestedTransactionSavePointName());
+        }
+    }
+
+    /** @throws Exception */
+    public function commit(): void
+    {
+        if ($this->transactionNestingLevel === 0) {
+            throw NoActiveTransaction::new();
+        }
+
+        if ($this->isRollbackOnly) {
+            throw CommitFailedRollbackOnly::new();
+        }
+
+        $connection = $this->connect();
+
+        try {
+            if ($this->transactionNestingLevel === 1) {
+                try {
+                    $connection->commit();
+                } catch (Driver\Exception $e) {
+                    throw $this->convertException($e);
+                }
+            } else {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $this->releaseSavepoint($this->_getNestedTransactionSavePointName());
             }
         } finally {
             $this->updateTransactionStateAfterCommit();
         }
+<<<<<<< HEAD
 
         return $result;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     private function updateTransactionStateAfterCommit(): void
     {
+<<<<<<< HEAD
         --$this->transactionNestingLevel;
 
         $eventManager = $this->getEventManager();
@@ -1477,6 +2069,10 @@ class Connection
             );
 
             $eventManager->dispatchEvent(Events::onTransactionCommit, new TransactionCommitEventArgs($this));
+=======
+        if ($this->transactionNestingLevel !== 0) {
+            --$this->transactionNestingLevel;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if ($this->autoCommit !== false || $this->transactionNestingLevel !== 0) {
@@ -1487,6 +2083,7 @@ class Connection
     }
 
     /**
+<<<<<<< HEAD
      * @return bool
      *
      * @throws DriverException
@@ -1509,6 +2106,8 @@ class Connection
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Commits all current nesting transactions.
      *
      * @throws Exception
@@ -1528,6 +2127,7 @@ class Connection
         }
     }
 
+<<<<<<< HEAD
     /**
      * Cancels any database changes done during the current transaction.
      *
@@ -1589,6 +2189,35 @@ class Connection
         }
 
         return true;
+=======
+    /** @throws Exception */
+    public function rollBack(): void
+    {
+        if ($this->transactionNestingLevel === 0) {
+            throw NoActiveTransaction::new();
+        }
+
+        $connection = $this->connect();
+
+        if ($this->transactionNestingLevel === 1) {
+            $this->transactionNestingLevel = 0;
+
+            try {
+                $connection->rollBack();
+            } catch (Driver\Exception $e) {
+                throw $this->convertException($e);
+            } finally {
+                $this->isRollbackOnly = false;
+
+                if ($this->autoCommit === false) {
+                    $this->beginTransaction();
+                }
+            }
+        } else {
+            $this->rollbackSavepoint($this->_getNestedTransactionSavePointName());
+            --$this->transactionNestingLevel;
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1596,16 +2225,26 @@ class Connection
      *
      * @param string $savepoint The name of the savepoint to create.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
      */
     public function createSavepoint($savepoint)
+=======
+     * @throws Exception
+     */
+    public function createSavepoint(string $savepoint): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $platform = $this->getDatabasePlatform();
 
         if (! $platform->supportsSavepoints()) {
+<<<<<<< HEAD
             throw ConnectionException::savepointsNotSupported();
+=======
+            throw SavepointsNotSupported::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $this->executeStatement($platform->createSavePoint($savepoint));
@@ -1616,6 +2255,7 @@ class Connection
      *
      * @param string $savepoint The name of the savepoint to release.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
@@ -1649,6 +2289,23 @@ class Connection
         }
 
         $logger->stopQuery();
+=======
+     * @throws Exception
+     */
+    public function releaseSavepoint(string $savepoint): void
+    {
+        $platform = $this->getDatabasePlatform();
+
+        if (! $platform->supportsSavepoints()) {
+            throw SavepointsNotSupported::new();
+        }
+
+        if (! $platform->supportsReleaseSavepoints()) {
+            return;
+        }
+
+        $this->executeStatement($platform->releaseSavePoint($savepoint));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1656,22 +2313,33 @@ class Connection
      *
      * @param string $savepoint The name of the savepoint to rollback to.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
      */
     public function rollbackSavepoint($savepoint)
+=======
+     * @throws Exception
+     */
+    public function rollbackSavepoint(string $savepoint): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $platform = $this->getDatabasePlatform();
 
         if (! $platform->supportsSavepoints()) {
+<<<<<<< HEAD
             throw ConnectionException::savepointsNotSupported();
+=======
+            throw SavepointsNotSupported::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $this->executeStatement($platform->rollbackSavePoint($savepoint));
     }
 
     /**
+<<<<<<< HEAD
      * Gets the wrapped driver connection.
      *
      * @deprecated Use {@link getNativeConnection()} to access the native connection.
@@ -1707,6 +2375,17 @@ class Connection
         }
 
         return $this->_conn->getNativeConnection();
+=======
+     * Provides access to the native database connection.
+     *
+     * @return resource|object
+     *
+     * @throws Exception
+     */
+    public function getNativeConnection()
+    {
+        return $this->connect()->getNativeConnection();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1721,6 +2400,7 @@ class Connection
     }
 
     /**
+<<<<<<< HEAD
      * Gets the SchemaManager that can be used to inspect or change the
      * database schema through the connection.
      *
@@ -1753,6 +2433,17 @@ class Connection
     {
         if ($this->transactionNestingLevel === 0) {
             throw ConnectionException::noActiveTransaction();
+=======
+     * Marks the current transaction so that the only possible
+     * outcome for the transaction to be rolled back.
+     *
+     * @throws ConnectionException If no transaction is active.
+     */
+    public function setRollbackOnly(): void
+    {
+        if ($this->transactionNestingLevel === 0) {
+            throw NoActiveTransaction::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $this->isRollbackOnly = true;
@@ -1761,6 +2452,7 @@ class Connection
     /**
      * Checks whether the current transaction is marked for rollback only.
      *
+<<<<<<< HEAD
      * @return bool
      *
      * @throws ConnectionException If no transaction is active.
@@ -1769,6 +2461,14 @@ class Connection
     {
         if ($this->transactionNestingLevel === 0) {
             throw ConnectionException::noActiveTransaction();
+=======
+     * @throws ConnectionException If no transaction is active.
+     */
+    public function isRollbackOnly(): bool
+    {
+        if ($this->transactionNestingLevel === 0) {
+            throw NoActiveTransaction::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->isRollbackOnly;
@@ -1785,7 +2485,11 @@ class Connection
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function convertToDatabaseValue($value, $type)
+=======
+    public function convertToDatabaseValue(mixed $value, string $type): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return Type::getType($type)->convertToDatabaseValue($value, $this->getDatabasePlatform());
     }
@@ -1801,7 +2505,11 @@ class Connection
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function convertToPHPValue($value, $type)
+=======
+    public function convertToPHPValue(mixed $value, string $type): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return Type::getType($type)->convertToPHPValue($value, $this->getDatabasePlatform());
     }
@@ -1810,9 +2518,14 @@ class Connection
      * Binds a set of parameters, some or all of which are typed with a PDO binding type
      * or DBAL mapping type, to a given statement.
      *
+<<<<<<< HEAD
      * @param DriverStatement                                                      $stmt   Prepared statement
      * @param list<mixed>|array<string, mixed>                                     $params Statement parameters
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
+=======
+     * @param list<mixed>|array<string, mixed>                                               $params
+     * @param array<int, string|ParameterType|Type>|array<string, string|ParameterType|Type> $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws Exception
      */
@@ -1823,6 +2536,7 @@ class Connection
             $bindIndex = 1;
 
             foreach ($params as $key => $value) {
+<<<<<<< HEAD
                 if (isset($types[$key])) {
                     $type                  = $types[$key];
                     [$value, $bindingType] = $this->getBindingInfo($value, $type);
@@ -1836,6 +2550,12 @@ class Connection
                         );
                     }
 
+=======
+                if (array_key_exists($key, $types)) {
+                    $type                  = $types[$key];
+                    [$value, $bindingType] = $this->getBindingInfo($value, $type);
+                } else {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     $bindingType = ParameterType::STRING;
                 }
 
@@ -1846,6 +2566,7 @@ class Connection
         } else {
             // Named parameters
             foreach ($params as $name => $value) {
+<<<<<<< HEAD
                 if (isset($types[$name])) {
                     $type                  = $types[$name];
                     [$value, $bindingType] = $this->getBindingInfo($value, $type);
@@ -1859,6 +2580,12 @@ class Connection
                         );
                     }
 
+=======
+                if (array_key_exists($name, $types)) {
+                    $type                  = $types[$name];
+                    [$value, $bindingType] = $this->getBindingInfo($value, $type);
+                } else {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     $bindingType = ParameterType::STRING;
                 }
 
@@ -1870,6 +2597,7 @@ class Connection
     /**
      * Gets the binding type of a given type.
      *
+<<<<<<< HEAD
      * @param mixed                $value The value to bind.
      * @param int|string|Type|null $type  The type to bind (PDO or DBAL).
      *
@@ -1878,6 +2606,16 @@ class Connection
      * @throws Exception
      */
     private function getBindingInfo($value, $type): array
+=======
+     * @param mixed                     $value The value to bind.
+     * @param string|ParameterType|Type $type  The type to bind.
+     *
+     * @return array{mixed, ParameterType} [0] => the (escaped) value, [1] => the binding type.
+     *
+     * @throws Exception
+     */
+    private function getBindingInfo(mixed $value, string|ParameterType|Type $type): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (is_string($type)) {
             $type = Type::getType($type);
@@ -1887,7 +2625,11 @@ class Connection
             $value       = $type->convertToDatabaseValue($value, $this->getDatabasePlatform());
             $bindingType = $type->getBindingType();
         } else {
+<<<<<<< HEAD
             $bindingType = $type ?? ParameterType::STRING;
+=======
+            $bindingType = $type;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return [$value, $bindingType];
@@ -1895,10 +2637,15 @@ class Connection
 
     /**
      * Creates a new instance of a SQL query builder.
+<<<<<<< HEAD
      *
      * @return QueryBuilder
      */
     public function createQueryBuilder()
+=======
+     */
+    public function createQueryBuilder(): QueryBuilder
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new Query\QueryBuilder($this);
     }
@@ -1906,14 +2653,23 @@ class Connection
     /**
      * @internal
      *
+<<<<<<< HEAD
      * @param list<mixed>|array<string, mixed>                                     $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
+=======
+     * @param list<mixed>|array<string,mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     final public function convertExceptionDuringQuery(
         Driver\Exception $e,
         string $sql,
         array $params = [],
+<<<<<<< HEAD
         array $types = []
+=======
+        array $types = [],
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): DriverException {
         return $this->handleDriverException($e, new Query($sql, $params, $types));
     }
@@ -1925,6 +2681,7 @@ class Connection
     }
 
     /**
+<<<<<<< HEAD
      * @param array<int, mixed>|array<string, mixed>                               $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -1932,6 +2689,39 @@ class Connection
      */
     private function expandArrayParameters(string $sql, array $params, array $types): array
     {
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+     *
+     * @return array{
+     *     string,
+     *     list<mixed>|array<string, mixed>,
+     *     array<int<0, max>, string|ParameterType|Type>|array<string, string|ParameterType|Type>
+     * }
+     */
+    private function expandArrayParameters(string $sql, array $params, array $types): array
+    {
+        $needsConversion = false;
+        $nonArrayTypes   = [];
+
+        if (is_string(key($params))) {
+            $needsConversion = true;
+        } else {
+            foreach ($types as $key => $type) {
+                if ($type instanceof ArrayParameterType) {
+                    $needsConversion = true;
+                    break;
+                }
+
+                $nonArrayTypes[$key] = $type;
+            }
+        }
+
+        if (! $needsConversion) {
+            return [$sql, $params, $nonArrayTypes];
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $this->parser ??= $this->getDatabasePlatform()->createSQLParser();
         $visitor        = new ExpandArrayParameters($params, $types);
 
@@ -1944,6 +2734,7 @@ class Connection
         ];
     }
 
+<<<<<<< HEAD
     /**
      * @param array<int, mixed>|array<string, mixed>                               $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
@@ -1973,6 +2764,13 @@ class Connection
         ?Query $query
     ): DriverException {
         $this->exceptionConverter ??= $this->_driver->getExceptionConverter();
+=======
+    private function handleDriverException(
+        Driver\Exception $driverException,
+        ?Query $query,
+    ): DriverException {
+        $this->exceptionConverter ??= $this->driver->getExceptionConverter();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $exception                  = $this->exceptionConverter->convert($driverException, $query);
 
         if ($exception instanceof ConnectionLost) {
@@ -1981,6 +2779,7 @@ class Connection
 
         return $exception;
     }
+<<<<<<< HEAD
 
     /**
      * BC layer for a wide-spread use-case of old DBAL APIs
@@ -2035,4 +2834,6 @@ class Connection
 
         return $this->executeStatement($sql);
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

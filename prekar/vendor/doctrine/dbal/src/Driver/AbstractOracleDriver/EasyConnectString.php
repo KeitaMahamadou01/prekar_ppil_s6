@@ -15,11 +15,16 @@ use function sprintf;
  */
 final class EasyConnectString
 {
+<<<<<<< HEAD
     private string $string;
 
     private function __construct(string $string)
     {
         $this->string = $string;
+=======
+    private function __construct(private readonly string $string)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function __toString(): string
@@ -77,7 +82,11 @@ final class EasyConnectString
         return self::fromArray([
             'DESCRIPTION' => [
                 'ADDRESS' => [
+<<<<<<< HEAD
                     'PROTOCOL' => 'TCP',
+=======
+                    'PROTOCOL' => $params['driverOptions']['protocol'] ?? 'TCP',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     'HOST' => $params['host'],
                     'PORT' => $params['port'] ?? 1521,
                 ],
@@ -104,8 +113,12 @@ final class EasyConnectString
         return implode('', $chunks);
     }
 
+<<<<<<< HEAD
     /** @param mixed $value */
     private static function renderValue($value): string
+=======
+    private static function renderValue(mixed $value): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (is_array($value)) {
             return self::renderParams($value);

@@ -1,8 +1,14 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms\Keywords;
 
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms\Keywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * MySQL Keywordlist.
@@ -12,6 +18,7 @@ class MySQLKeywords extends KeywordList
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * @deprecated
      */
     public function getName()
@@ -29,6 +36,11 @@ class MySQLKeywords extends KeywordList
      * {@inheritDoc}
      */
     protected function getKeywords()
+=======
+     * @link https://dev.mysql.com/doc/mysqld-version-reference/en/keywords-5-7.html
+     */
+    protected function getKeywords(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return [
             'ACCESSIBLE',
@@ -57,7 +69,10 @@ class MySQLKeywords extends KeywordList
             'COLLATE',
             'COLUMN',
             'CONDITION',
+<<<<<<< HEAD
             'CONNECTION',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'CONSTRAINT',
             'CONTINUE',
             'CONVERT',
@@ -107,8 +122,13 @@ class MySQLKeywords extends KeywordList
             'FOREIGN',
             'FROM',
             'FULLTEXT',
+<<<<<<< HEAD
             'GENERAL',
             'GOTO',
+=======
+            'GENERATED',
+            'GET',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'GRANT',
             'GROUP',
             'HAVING',
@@ -118,7 +138,10 @@ class MySQLKeywords extends KeywordList
             'HOUR_SECOND',
             'IF',
             'IGNORE',
+<<<<<<< HEAD
             'IGNORE_SERVER_IDS',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'IN',
             'INDEX',
             'INFILE',
@@ -135,13 +158,21 @@ class MySQLKeywords extends KeywordList
             'INTEGER',
             'INTERVAL',
             'INTO',
+<<<<<<< HEAD
+=======
+            'IO_AFTER_GTIDS',
+            'IO_BEFORE_GTIDS',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'IS',
             'ITERATE',
             'JOIN',
             'KEY',
             'KEYS',
             'KILL',
+<<<<<<< HEAD
             'LABEL',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'LEADING',
             'LEAVE',
             'LEFT',
@@ -158,7 +189,11 @@ class MySQLKeywords extends KeywordList
             'LONGTEXT',
             'LOOP',
             'LOW_PRIORITY',
+<<<<<<< HEAD
             'MASTER_HEARTBEAT_PERIOD',
+=======
+            'MASTER_BIND',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'MASTER_SSL_VERIFY_SERVER_CERT',
             'MATCH',
             'MAXVALUE',
@@ -177,6 +212,10 @@ class MySQLKeywords extends KeywordList
             'NUMERIC',
             'ON',
             'OPTIMIZE',
+<<<<<<< HEAD
+=======
+            'OPTIMIZER_COSTS',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'OPTION',
             'OPTIONALLY',
             'OR',
@@ -189,13 +228,19 @@ class MySQLKeywords extends KeywordList
             'PRIMARY',
             'PROCEDURE',
             'PURGE',
+<<<<<<< HEAD
             'RAID0',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'RANGE',
             'READ',
             'READ_WRITE',
             'READS',
             'REAL',
+<<<<<<< HEAD
             'RECURSIVE',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'REFERENCES',
             'REGEXP',
             'RELEASE',
@@ -209,7 +254,10 @@ class MySQLKeywords extends KeywordList
             'REVOKE',
             'RIGHT',
             'RLIKE',
+<<<<<<< HEAD
             'ROWS',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'SCHEMA',
             'SCHEMAS',
             'SECOND_MICROSECOND',
@@ -219,9 +267,13 @@ class MySQLKeywords extends KeywordList
             'SET',
             'SHOW',
             'SIGNAL',
+<<<<<<< HEAD
             'SLOW',
             'SMALLINT',
             'SONAME',
+=======
+            'SMALLINT',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'SPATIAL',
             'SPECIFIC',
             'SQL',
@@ -233,6 +285,10 @@ class MySQLKeywords extends KeywordList
             'SQLWARNING',
             'SSL',
             'STARTING',
+<<<<<<< HEAD
+=======
+            'STORED',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'STRAIGHT_JOIN',
             'TABLE',
             'TERMINATED',
@@ -261,12 +317,19 @@ class MySQLKeywords extends KeywordList
             'VARCHAR',
             'VARCHARACTER',
             'VARYING',
+<<<<<<< HEAD
+=======
+            'VIRTUAL',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'WHEN',
             'WHERE',
             'WHILE',
             'WITH',
             'WRITE',
+<<<<<<< HEAD
             'X509',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'XOR',
             'YEAR_MONTH',
             'ZEROFILL',

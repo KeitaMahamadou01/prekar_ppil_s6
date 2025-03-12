@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver;
 
 use Doctrine\DBAL\Connection;
@@ -22,6 +23,27 @@ use Doctrine\DBAL\VersionAwarePlatformDriver;
 use Doctrine\Deprecations\Deprecation;
 
 use function assert;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver;
+
+use Doctrine\DBAL\Driver;
+use Doctrine\DBAL\Driver\API\ExceptionConverter as ExceptionConverterInterface;
+use Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
+use Doctrine\DBAL\Platforms\Exception\InvalidPlatformVersion;
+use Doctrine\DBAL\Platforms\MariaDB1010Platform;
+use Doctrine\DBAL\Platforms\MariaDB1052Platform;
+use Doctrine\DBAL\Platforms\MariaDB1060Platform;
+use Doctrine\DBAL\Platforms\MariaDBPlatform;
+use Doctrine\DBAL\Platforms\MySQL80Platform;
+use Doctrine\DBAL\Platforms\MySQL84Platform;
+use Doctrine\DBAL\Platforms\MySQLPlatform;
+use Doctrine\DBAL\ServerVersionProvider;
+use Doctrine\Deprecations\Deprecation;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function preg_match;
 use function stripos;
 use function version_compare;
@@ -29,11 +51,16 @@ use function version_compare;
 /**
  * Abstract base implementation of the {@see Driver} interface for MySQL based drivers.
  */
+<<<<<<< HEAD
 abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
+=======
+abstract class AbstractMySQLDriver implements Driver
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 {
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * @throws Exception
      */
     public function createDatabasePlatformForVersion($version)
@@ -56,10 +83,30 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
 
             if (version_compare($mariaDbVersion, '10.4.3', '>=')) {
                 return new MariaDb1043Platform();
+=======
+     * @throws InvalidPlatformVersion
+     */
+    public function getDatabasePlatform(ServerVersionProvider $versionProvider): AbstractMySQLPlatform
+    {
+        $version = $versionProvider->getServerVersion();
+        if (stripos($version, 'mariadb') !== false) {
+            $mariaDbVersion = $this->getMariaDbMysqlVersionNumber($version);
+            if (version_compare($mariaDbVersion, '10.10.0', '>=')) {
+                return new MariaDB1010Platform();
+            }
+
+            if (version_compare($mariaDbVersion, '10.6.0', '>=')) {
+                return new MariaDB1060Platform();
+            }
+
+            if (version_compare($mariaDbVersion, '10.5.2', '>=')) {
+                return new MariaDB1052Platform();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             Deprecation::trigger(
                 'doctrine/dbal',
+<<<<<<< HEAD
                 'https://github.com/doctrine/dbal/pull/6110',
                 'Support for MariaDB < 10.4 is deprecated and will be removed in DBAL 4.'
                 . ' Consider upgrading to a more recent version of MariaDB.',
@@ -155,6 +202,35 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
         }
 
         return $majorVersion . '.' . $minorVersion . '.' . $patchVersion;
+=======
+                'https://github.com/doctrine/dbal/pull/6343',
+                'Support for MariaDB < 10.5.2 is deprecated and will be removed in DBAL 5',
+            );
+
+            return new MariaDBPlatform();
+        }
+
+        if (version_compare($version, '8.4.0', '>=')) {
+            return new MySQL84Platform();
+        }
+
+        if (version_compare($version, '8.0.0', '>=')) {
+            return new MySQL80Platform();
+        }
+
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/6343',
+            'Support for MySQL < 8 is deprecated and will be removed in DBAL 5',
+        );
+
+        return new MySQLPlatform();
+    }
+
+    public function getExceptionConverter(): ExceptionConverterInterface
+    {
+        return new ExceptionConverter();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -163,6 +239,7 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
      *
      * @param string $versionString Version string as returned by mariadb server, i.e. '5.5.5-Mariadb-10.0.8-xenial'
      *
+<<<<<<< HEAD
      * @throws Exception
      */
     private function getMariaDbMysqlVersionNumber(string $versionString): string
@@ -177,6 +254,12 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
             );
         }
 
+=======
+     * @throws InvalidPlatformVersion
+     */
+    private function getMariaDbMysqlVersionNumber(string $versionString): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (
             preg_match(
                 '/^(?:5\.5\.5-)?(mariadb-)?(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)/i',
@@ -184,7 +267,11 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
                 $versionParts,
             ) !== 1
         ) {
+<<<<<<< HEAD
             throw Exception::invalidPlatformVersionSpecified(
+=======
+            throw InvalidPlatformVersion::new(
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $versionString,
                 '^(?:5\.5\.5-)?(mariadb-)?<major_version>.<minor_version>.<patch_version>',
             );
@@ -192,6 +279,7 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
 
         return $versionParts['major'] . '.' . $versionParts['minor'] . '.' . $versionParts['patch'];
     }
+<<<<<<< HEAD
 
     /**
      * {@inheritDoc}
@@ -228,4 +316,6 @@ abstract class AbstractMySQLDriver implements VersionAwarePlatformDriver
     {
         return new MySQL\ExceptionConverter();
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

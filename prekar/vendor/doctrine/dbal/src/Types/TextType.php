@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -15,11 +20,16 @@ class TextType extends Type
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSQLDeclaration(array $column, AbstractPlatform $platform)
+=======
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $platform->getClobTypeDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -35,4 +45,10 @@ class TextType extends Type
     {
         return Types::TEXT;
     }
+=======
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
+    {
+        return is_resource($value) ? stream_get_contents($value) : $value;
+    }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

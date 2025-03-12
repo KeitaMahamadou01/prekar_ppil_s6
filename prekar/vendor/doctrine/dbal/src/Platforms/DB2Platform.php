@@ -1,9 +1,20 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\Exception\NotSupported;
+use Doctrine\DBAL\Platforms\Keywords\DB2Keywords;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\ColumnDiff;
 use Doctrine\DBAL\Schema\DB2SchemaManager;
 use Doctrine\DBAL\Schema\Identifier;
@@ -11,25 +22,38 @@ use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\SQL\Builder\DefaultSelectSQLBuilder;
 use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
+<<<<<<< HEAD
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Deprecations\Deprecation;
+=======
+use Doctrine\DBAL\TransactionIsolationLevel;
+use Doctrine\DBAL\Types\DateTimeType;
+use Doctrine\DBAL\Types\Types;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function array_merge;
 use function count;
 use function current;
 use function explode;
+<<<<<<< HEAD
 use function func_get_arg;
 use function func_num_args;
 use function implode;
 use function sprintf;
 use function strpos;
+=======
+use function implode;
+use function sprintf;
+use function str_contains;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Provides the behavior, features and SQL dialect of the IBM DB2 database platform of the oldest supported version.
  */
 class DB2Platform extends AbstractPlatform
 {
+<<<<<<< HEAD
     /** @see https://www.ibm.com/docs/en/db2/11.5?topic=views-syscatcolumns */
     private const SYSCAT_COLUMNS_GENERATED_DEFAULT = 'D';
 
@@ -116,15 +140,25 @@ class DB2Platform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getBlobTypeDeclarationSQL(array $column)
+=======
+    /**
+     * {@inheritDoc}
+     */
+    public function getBlobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         // todo blob(n) with $column['length'];
         return 'BLOB(1M)';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     protected function initializeDoctrineTypeMappings()
+=======
+    protected function initializeDoctrineTypeMappings(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->doctrineTypeMapping = [
             'bigint'    => Types::BIGINT,
@@ -136,7 +170,11 @@ class DB2Platform extends AbstractPlatform
             'decimal'   => Types::DECIMAL,
             'double'    => Types::FLOAT,
             'integer'   => Types::INTEGER,
+<<<<<<< HEAD
             'real'      => Types::FLOAT,
+=======
+            'real'      => Types::SMALLFLOAT,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'smallint'  => Types::SMALLINT,
             'time'      => Types::TIME_MUTABLE,
             'timestamp' => Types::DATETIME_MUTABLE,
@@ -145,6 +183,7 @@ class DB2Platform extends AbstractPlatform
         ];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -164,11 +203,22 @@ class DB2Platform extends AbstractPlatform
         }
 
         return parent::isCommentedDoctrineType($doctrineType);
+=======
+    protected function getBinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        return $this->getCharTypeDeclarationSQLSnippet($length) . ' FOR BIT DATA';
+    }
+
+    protected function getVarbinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        return $this->getVarcharTypeDeclarationSQLSnippet($length) . ' FOR BIT DATA';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getVarcharTypeDeclarationSQLSnippet($length, $fixed/*, $lengthOmitted = false*/)
     {
         if ($length <= 0 || (func_num_args() > 2 && func_get_arg(2))) {
@@ -205,6 +255,9 @@ class DB2Platform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getClobTypeDeclarationSQL(array $column)
+=======
+    public function getClobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         // todo clob(n) with $column['length'];
         return 'CLOB(1M)';
@@ -213,6 +266,7 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getName()
     {
         Deprecation::triggerIfCalledFromOutside(
@@ -229,6 +283,9 @@ class DB2Platform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getBooleanTypeDeclarationSQL(array $column)
+=======
+    public function getBooleanTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SMALLINT';
     }
@@ -236,7 +293,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getIntegerTypeDeclarationSQL(array $column)
+=======
+    public function getIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INTEGER' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -244,7 +305,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBigIntTypeDeclarationSQL(array $column)
+=======
+    public function getBigIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BIGINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -252,7 +317,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSmallIntTypeDeclarationSQL(array $column)
+=======
+    public function getSmallIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SMALLINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -260,7 +329,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCommonIntegerTypeDeclarationSQL(array $column)
+=======
+    protected function _getCommonIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $autoinc = '';
         if (! empty($column['autoincrement'])) {
@@ -270,22 +343,31 @@ class DB2Platform extends AbstractPlatform
         return $autoinc;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getBitAndComparisonExpression($value1, $value2)
+=======
+    public function getBitAndComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BITAND(' . $value1 . ', ' . $value2 . ')';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getBitOrComparisonExpression($value1, $value2)
+=======
+    public function getBitOrComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BITOR(' . $value1 . ', ' . $value2 . ')';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -294,15 +376,31 @@ class DB2Platform extends AbstractPlatform
         switch ($unit) {
             case DateIntervalUnit::WEEK:
                 $interval = $this->multiplyInterval((string) $interval, 7);
+=======
+    protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string {
+        switch ($unit) {
+            case DateIntervalUnit::WEEK:
+                $interval = $this->multiplyInterval($interval, 7);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $unit     = DateIntervalUnit::DAY;
                 break;
 
             case DateIntervalUnit::QUARTER:
+<<<<<<< HEAD
                 $interval = $this->multiplyInterval((string) $interval, 3);
+=======
+                $interval = $this->multiplyInterval($interval, 3);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $unit     = DateIntervalUnit::MONTH;
                 break;
         }
 
+<<<<<<< HEAD
         return $date . ' ' . $operator . ' ' . $interval . ' ' . $unit;
     }
 
@@ -310,6 +408,12 @@ class DB2Platform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getDateDiffExpression($date1, $date2)
+=======
+        return $date . ' ' . $operator . ' ' . $interval . ' ' . $unit->value;
+    }
+
+    public function getDateDiffExpression(string $date1, string $date2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DAYS(' . $date1 . ') - DAYS(' . $date2 . ')';
     }
@@ -317,7 +421,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (isset($column['version']) && $column['version'] === true) {
             return 'TIMESTAMP(0) WITH DEFAULT';
@@ -329,7 +437,11 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTypeDeclarationSQL(array $column)
+=======
+    public function getDateTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -337,21 +449,30 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getTimeTypeDeclarationSQL(array $column)
+=======
+    public function getTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIME';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTruncateTableSQL($tableName, $cascade = false)
+=======
+    public function getTruncateTableSQL(string $tableName, bool $cascade = false): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier = new Identifier($tableName);
 
         return 'TRUNCATE ' . $tableIdentifier->getQuotedName($this) . ' IMMEDIATE';
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -428,10 +549,20 @@ class DB2Platform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListViewsSQL($database)
+=======
+    public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string
+    {
+        throw NotSupported::new(__METHOD__);
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListViewsSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT NAME, TEXT FROM SYSIBM.SYSVIEWS';
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -519,34 +650,51 @@ class DB2Platform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsCommentOnStatement()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsCommentOnStatement(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCurrentDateSQL()
+=======
+    public function getCurrentDateSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT DATE';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCurrentTimeSQL()
+=======
+    public function getCurrentTimeSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT TIME';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCurrentTimestampSQL()
+=======
+    public function getCurrentTimestampSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT TIMESTAMP';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -556,12 +704,23 @@ class DB2Platform extends AbstractPlatform
     {
         // Index declaration in statements like CREATE TABLE is not supported.
         throw Exception::notSupported(__METHOD__);
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getIndexDeclarationSQL(Index $index): string
+    {
+        // Index declaration in statements like CREATE TABLE is not supported.
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $indexes = [];
         if (isset($options['indexes'])) {
@@ -582,6 +741,7 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getAlterTableSQL(TableDiff $diff)
     {
         $sql         = [];
@@ -596,6 +756,17 @@ class DB2Platform extends AbstractPlatform
                 continue;
             }
 
+=======
+    public function getAlterTableSQL(TableDiff $diff): array
+    {
+        $sql         = [];
+        $commentsSQL = [];
+
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+
+        $queryParts = [];
+        foreach ($diff->getAddedColumns() as $column) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $columnDef = $column->toArray();
             $queryPart = 'ADD COLUMN ' . $this->getColumnDeclarationSQL($column->getQuotedName($this), $columnDef);
 
@@ -610,9 +781,15 @@ class DB2Platform extends AbstractPlatform
 
             $queryParts[] = $queryPart;
 
+<<<<<<< HEAD
             $comment = $this->getColumnComment($column);
 
             if ($comment === null || $comment === '') {
+=======
+            $comment = $column->getComment();
+
+            if ($comment === '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -623,6 +800,7 @@ class DB2Platform extends AbstractPlatform
             );
         }
 
+<<<<<<< HEAD
         foreach ($diff->getDroppedColumns() as $column) {
             if ($this->onSchemaAlterTableRemoveColumn($column, $diff, $columnSql)) {
                 continue;
@@ -641,6 +819,21 @@ class DB2Platform extends AbstractPlatform
                     $tableNameSQL,
                     $columnDiff->getNewColumn()->getQuotedName($this),
                     $this->getColumnComment($columnDiff->getNewColumn()),
+=======
+        $needsReorg = false;
+        foreach ($diff->getDroppedColumns() as $column) {
+            $queryParts[] =  'DROP COLUMN ' . $column->getQuotedName($this);
+            $needsReorg   = true;
+        }
+
+        foreach ($diff->getChangedColumns() as $columnDiff) {
+            if ($columnDiff->hasCommentChanged()) {
+                $newColumn     = $columnDiff->getNewColumn();
+                $commentsSQL[] = $this->getCommentOnColumnSQL(
+                    $tableNameSQL,
+                    $newColumn->getQuotedName($this),
+                    $newColumn->getComment(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 );
             }
 
@@ -649,6 +842,7 @@ class DB2Platform extends AbstractPlatform
                 $columnDiff,
                 $sql,
                 $queryParts,
+<<<<<<< HEAD
             );
         }
 
@@ -712,25 +906,67 @@ class DB2Platform extends AbstractPlatform
         return [
             sprintf('RENAME TABLE %s TO %s', $oldName, $newName),
         ];
+=======
+                $needsReorg,
+            );
+        }
+
+        if (count($queryParts) > 0) {
+            $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . implode(' ', $queryParts);
+        }
+
+        // Some table alteration operations require a table reorganization.
+        if ($needsReorg) {
+            $sql[] = "CALL SYSPROC.ADMIN_CMD ('REORG TABLE " . $tableNameSQL . "')";
+        }
+
+        return array_merge(
+            $this->getPreAlterTableIndexForeignKeySQL($diff),
+            $sql,
+            $commentsSQL,
+            $this->getPostAlterTableIndexForeignKeySQL($diff),
+        );
+    }
+
+    public function getRenameTableSQL(string $oldName, string $newName): string
+    {
+        return sprintf('RENAME TABLE %s TO %s', $oldName, $newName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gathers the table alteration SQL for a given column diff.
      *
+<<<<<<< HEAD
      * @param string     $table      The table to gather the SQL for.
      * @param ColumnDiff $columnDiff The column diff to evaluate.
      * @param string[]   $sql        The sequence of table alteration statements to fill.
      * @param mixed[]    $queryParts The sequence of column alteration clauses to fill.
+=======
+     * @param string       $table      The table to gather the SQL for.
+     * @param ColumnDiff   $columnDiff The column diff to evaluate.
+     * @param list<string> $sql        The sequence of table alteration statements to fill.
+     * @param list<string> $queryParts The sequence of column alteration clauses to fill.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     private function gatherAlterColumnSQL(
         string $table,
         ColumnDiff $columnDiff,
         array &$sql,
+<<<<<<< HEAD
         array &$queryParts
     ): void {
         $alterColumnClauses = $this->getAlterColumnClausesSQL($columnDiff);
 
         if (empty($alterColumnClauses)) {
+=======
+        array &$queryParts,
+        bool &$needsReorg,
+    ): void {
+        $alterColumnClauses = $this->getAlterColumnClausesSQL($columnDiff, $needsReorg);
+
+        if (count($alterColumnClauses) < 1) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return;
         }
 
@@ -754,6 +990,7 @@ class DB2Platform extends AbstractPlatform
      *
      * @return string[]
      */
+<<<<<<< HEAD
     private function getAlterColumnClausesSQL(ColumnDiff $columnDiff): array
     {
         $newColumn = $columnDiff->getNewColumn()->toArray();
@@ -762,10 +999,33 @@ class DB2Platform extends AbstractPlatform
 
         if ($newColumn['columnDefinition'] !== null) {
             return [$alterClause . ' ' . $newColumn['columnDefinition']];
+=======
+    private function getAlterColumnClausesSQL(ColumnDiff $columnDiff, bool &$needsReorg): array
+    {
+        $newColumn   = $columnDiff->getNewColumn();
+        $columnArray = $newColumn->toArray();
+
+        $newName = $columnDiff->getNewColumn()->getQuotedName($this);
+        $oldName = $columnDiff->getOldColumn()->getQuotedName($this);
+
+        $alterClause = 'ALTER COLUMN ' . $newName;
+
+        if ($newColumn->getColumnDefinition() !== null) {
+            $needsReorg = true;
+
+            return [$alterClause . ' ' . $newColumn->getColumnDefinition()];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $clauses = [];
 
+<<<<<<< HEAD
+=======
+        if ($columnDiff->hasNameChanged()) {
+            $clauses[] = 'RENAME COLUMN ' . $oldName . ' TO ' . $newName;
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (
             $columnDiff->hasTypeChanged() ||
             $columnDiff->hasLengthChanged() ||
@@ -773,6 +1033,7 @@ class DB2Platform extends AbstractPlatform
             $columnDiff->hasScaleChanged() ||
             $columnDiff->hasFixedChanged()
         ) {
+<<<<<<< HEAD
             $clauses[] = $alterClause . ' SET DATA TYPE ' . $newColumn['type']->getSQLDeclaration($newColumn, $this);
         }
 
@@ -789,6 +1050,29 @@ class DB2Platform extends AbstractPlatform
                 }
             } else {
                 $clauses[] = $alterClause . ' DROP DEFAULT';
+=======
+            $needsReorg = true;
+            $clauses[]  = $alterClause . ' SET DATA TYPE ' . $newColumn->getType()
+                    ->getSQLDeclaration($columnArray, $this);
+        }
+
+        if ($columnDiff->hasNotNullChanged()) {
+            $needsReorg = true;
+            $clauses[]  = $newColumn->getNotnull() ? $alterClause . ' SET NOT NULL' : $alterClause . ' DROP NOT NULL';
+        }
+
+        if ($columnDiff->hasDefaultChanged()) {
+            if ($newColumn->getDefault() !== null) {
+                $defaultClause = $this->getDefaultValueDeclarationSQL($columnArray);
+
+                if ($defaultClause !== '') {
+                    $needsReorg = true;
+                    $clauses[]  = $alterClause . ' SET' . $defaultClause;
+                }
+            } else {
+                $needsReorg = true;
+                $clauses[]  = $alterClause . ' DROP DEFAULT';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -798,11 +1082,19 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getPreAlterTableIndexForeignKeySQL(TableDiff $diff)
     {
         $sql = [];
 
         $tableNameSQL = ($diff->getOldTable() ?? $diff->getName($this))->getQuotedName($this);
+=======
+    protected function getPreAlterTableIndexForeignKeySQL(TableDiff $diff): array
+    {
+        $sql = [];
+
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         foreach ($diff->getDroppedIndexes() as $droppedIndex) {
             foreach ($diff->getAddedIndexes() as $addedIndex) {
@@ -815,7 +1107,11 @@ class DB2Platform extends AbstractPlatform
                 } elseif ($droppedIndex->isUnique()) {
                     $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' DROP UNIQUE ' . $droppedIndex->getQuotedName($this);
                 } else {
+<<<<<<< HEAD
                     $sql[] = $this->getDropIndexSQL($droppedIndex, $tableNameSQL);
+=======
+                    $sql[] = $this->getDropIndexSQL($droppedIndex->getQuotedName($this), $tableNameSQL);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 }
 
                 $sql[] = $this->getCreateIndexSQL($addedIndex, $tableNameSQL);
@@ -833,9 +1129,15 @@ class DB2Platform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getRenameIndexSQL($oldIndexName, Index $index, $tableName)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+    protected function getRenameIndexSQL(string $oldIndexName, Index $index, string $tableName): array
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schema]     = explode('.', $tableName);
             $oldIndexName = $schema . '.' . $oldIndexName;
         }
@@ -848,6 +1150,7 @@ class DB2Platform extends AbstractPlatform
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
+<<<<<<< HEAD
     public function getDefaultValueDeclarationSQL($column)
     {
         if (! empty($column['autoincrement'])) {
@@ -856,6 +1159,16 @@ class DB2Platform extends AbstractPlatform
 
         if (! empty($column['version'])) {
             if ((string) $column['type'] !== 'DateTime') {
+=======
+    public function getDefaultValueDeclarationSQL(array $column): string
+    {
+        if (isset($column['autoincrement']) && $column['autoincrement'] === true) {
+            return '';
+        }
+
+        if (isset($column['version']) && $column['version'] === true) {
+            if ($column['type'] instanceof DateTimeType) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $column['default'] = '1';
             }
         }
@@ -863,30 +1176,43 @@ class DB2Platform extends AbstractPlatform
         return parent::getDefaultValueDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getEmptyIdentityInsertSQL($quotedTableName, $quotedIdentifierColumnName)
+=======
+    public function getEmptyIdentityInsertSQL(string $quotedTableName, string $quotedIdentifierColumnName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INSERT INTO ' . $quotedTableName . ' (' . $quotedIdentifierColumnName . ') VALUES (DEFAULT)';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCreateTemporaryTableSnippetSQL()
+=======
+    public function getCreateTemporaryTableSnippetSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DECLARE GLOBAL TEMPORARY TABLE';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTemporaryTableName($tableName)
+=======
+    public function getTemporaryTableName(string $tableName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SESSION.' . $tableName;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -944,6 +1270,42 @@ class DB2Platform extends AbstractPlatform
     public function getLengthExpression($column)
     {
         return 'LENGTH(' . $column . ', CODEUNITS32)';
+=======
+    protected function doModifyLimitQuery(string $query, ?int $limit, int $offset): string
+    {
+        if ($offset > 0) {
+            $query .= sprintf(' OFFSET %d ROWS', $offset);
+        }
+
+        if ($limit !== null) {
+            $query .= sprintf(' FETCH NEXT %d ROWS ONLY', $limit);
+        }
+
+        return $query;
+    }
+
+    public function getLocateExpression(string $string, string $substring, ?string $start = null): string
+    {
+        if ($start === null) {
+            return sprintf('LOCATE(%s, %s)', $substring, $string);
+        }
+
+        return sprintf('LOCATE(%s, %s, %s)', $substring, $string, $start);
+    }
+
+    public function getSubstringExpression(string $string, string $start, ?string $length = null): string
+    {
+        if ($length === null) {
+            return sprintf('SUBSTR(%s, %s)', $string, $start);
+        }
+
+        return sprintf('SUBSTR(%s, %s, %s)', $string, $start, $length);
+    }
+
+    public function getLengthExpression(string $string): string
+    {
+        return 'LENGTH(' . $string . ', CODEUNITS32)';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getCurrentDatabaseExpression(): string
@@ -951,14 +1313,19 @@ class DB2Platform extends AbstractPlatform
         return 'CURRENT_USER';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsIdentityColumns()
+=======
+    public function supportsIdentityColumns(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -976,11 +1343,14 @@ class DB2Platform extends AbstractPlatform
         return true;
     }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function createSelectSQLBuilder(): SelectSQLBuilder
     {
         return new DefaultSelectSQLBuilder($this, 'WITH RR USE AND KEEP UPDATE LOCKS', null);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -998,6 +1368,10 @@ class DB2Platform extends AbstractPlatform
     {
         $expression = func_num_args() > 0 ? func_get_arg(0) : '1';
 
+=======
+    public function getDummySelectSQL(string $expression = '1'): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return sprintf('SELECT %s FROM sysibm.sysdummy1', $expression);
     }
 
@@ -1008,11 +1382,16 @@ class DB2Platform extends AbstractPlatform
      *
      * TODO: We have to investigate how to get DB2 up and running with savepoints.
      */
+<<<<<<< HEAD
     public function supportsSavepoints()
+=======
+    public function supportsSavepoints(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1044,6 +1423,11 @@ SQL
             ,
             $this->quoteStringLiteral($table),
         );
+=======
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new DB2Keywords();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function createSchemaManager(Connection $connection): DB2SchemaManager

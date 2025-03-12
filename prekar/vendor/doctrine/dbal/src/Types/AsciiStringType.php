@@ -17,6 +17,7 @@ final class AsciiStringType extends StringType
         return $platform->getAsciiStringTypeDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     public function getBindingType(): int
     {
         return ParameterType::ASCII;
@@ -26,4 +27,10 @@ final class AsciiStringType extends StringType
     {
         return Types::ASCII_STRING;
     }
+=======
+    public function getBindingType(): ParameterType
+    {
+        return ParameterType::ASCII;
+    }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

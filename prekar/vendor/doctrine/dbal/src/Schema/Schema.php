@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\Visitor\NamespaceVisitor;
 use Doctrine\DBAL\Schema\Visitor\Visitor;
 use Doctrine\DBAL\SQL\Builder\CreateSchemaObjectsSQLBuilder;
@@ -12,6 +18,18 @@ use Doctrine\Deprecations\Deprecation;
 
 use function array_keys;
 use function strpos;
+=======
+use Doctrine\DBAL\Schema\Exception\NamespaceAlreadyExists;
+use Doctrine\DBAL\Schema\Exception\SequenceAlreadyExists;
+use Doctrine\DBAL\Schema\Exception\SequenceDoesNotExist;
+use Doctrine\DBAL\Schema\Exception\TableAlreadyExists;
+use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
+use Doctrine\DBAL\SQL\Builder\CreateSchemaObjectsSQLBuilder;
+use Doctrine\DBAL\SQL\Builder\DropSchemaObjectsSQLBuilder;
+
+use function array_values;
+use function str_contains;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtolower;
 
 /**
@@ -43,6 +61,7 @@ class Schema extends AbstractAsset
     /**
      * The namespaces in this schema.
      *
+<<<<<<< HEAD
      * @var string[]
      */
     private array $namespaces = [];
@@ -62,17 +81,48 @@ class Schema extends AbstractAsset
      * @param string[]   $namespaces
      *
      * @throws SchemaException
+=======
+     * @var array<string, string>
+     */
+    private array $namespaces = [];
+
+    /** @var array<string, Table> */
+    protected array $_tables = [];
+
+    /** @var array<string, Sequence> */
+    protected array $_sequences = [];
+
+    protected SchemaConfig $_schemaConfig;
+
+    /**
+     * @param array<Table>    $tables
+     * @param array<Sequence> $sequences
+     * @param array<string>   $namespaces
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function __construct(
         array $tables = [],
         array $sequences = [],
         ?SchemaConfig $schemaConfig = null,
+<<<<<<< HEAD
         array $namespaces = []
+=======
+        array $namespaces = [],
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ) {
         $schemaConfig ??= new SchemaConfig();
 
         $this->_schemaConfig = $schemaConfig;
+<<<<<<< HEAD
         $this->_setName($schemaConfig->getName() ?? 'public');
+=======
+
+        $name = $schemaConfig->getName();
+
+        if ($name !== null) {
+            $this->_setName($name);
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         foreach ($namespaces as $namespace) {
             $this->createNamespace($namespace);
@@ -87,6 +137,7 @@ class Schema extends AbstractAsset
         }
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated
      *
@@ -109,12 +160,19 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     protected function _addTable(Table $table)
+=======
+    protected function _addTable(Table $table): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $namespaceName = $table->getNamespaceName();
         $tableName     = $this->normalizeName($table);
 
         if (isset($this->_tables[$tableName])) {
+<<<<<<< HEAD
             throw SchemaException::tableAlreadyExists($tableName);
+=======
+            throw TableAlreadyExists::new($tableName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if (
@@ -129,18 +187,26 @@ class Schema extends AbstractAsset
         $table->setSchemaConfig($this->_schemaConfig);
     }
 
+<<<<<<< HEAD
     /**
      * @return void
      *
      * @throws SchemaException
      */
     protected function _addSequence(Sequence $sequence)
+=======
+    protected function _addSequence(Sequence $sequence): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $namespaceName = $sequence->getNamespaceName();
         $seqName       = $this->normalizeName($sequence);
 
         if (isset($this->_sequences[$seqName])) {
+<<<<<<< HEAD
             throw SchemaException::sequenceAlreadyExists($seqName);
+=======
+            throw SequenceAlreadyExists::new($seqName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if (
@@ -157,16 +223,25 @@ class Schema extends AbstractAsset
     /**
      * Returns the namespaces of this schema.
      *
+<<<<<<< HEAD
      * @return string[] A list of namespace names.
      */
     public function getNamespaces()
     {
         return $this->namespaces;
+=======
+     * @return list<string> A list of namespace names.
+     */
+    public function getNamespaces(): array
+    {
+        return array_values($this->namespaces);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets all tables of this schema.
      *
+<<<<<<< HEAD
      * @return Table[]
      */
     public function getTables()
@@ -186,34 +261,81 @@ class Schema extends AbstractAsset
         $name = $this->getFullQualifiedAssetName($name);
         if (! isset($this->_tables[$name])) {
             throw SchemaException::tableDoesNotExist($name);
+=======
+     * @return list<Table>
+     */
+    public function getTables(): array
+    {
+        return array_values($this->_tables);
+    }
+
+    public function getTable(string $name): Table
+    {
+        $name = $this->getFullQualifiedAssetName($name);
+        if (! isset($this->_tables[$name])) {
+            throw TableDoesNotExist::new($name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->_tables[$name];
     }
 
+<<<<<<< HEAD
     /** @param string $name */
     private function getFullQualifiedAssetName($name): string
     {
         $name = $this->getUnquotedAssetName($name);
 
         if (strpos($name, '.') === false) {
+=======
+    private function getFullQualifiedAssetName(string $name): string
+    {
+        $name = $this->getUnquotedAssetName($name);
+
+        if (! str_contains($name, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $name = $this->getName() . '.' . $name;
         }
 
         return strtolower($name);
     }
 
+<<<<<<< HEAD
     private function normalizeName(AbstractAsset $asset): string
     {
         return $asset->getFullQualifiedName($this->getName());
+=======
+    /**
+     * The normalized name is qualified and lower-cased. Lower-casing is
+     * actually wrong, but we have to do it to keep our sanity. If you are
+     * using database objects that only differentiate in the casing (FOO vs
+     * Foo) then you will NOT be able to use Doctrine Schema abstraction.
+     *
+     * Every non-namespaced element is prefixed with this schema name.
+     */
+    private function normalizeName(AbstractAsset $asset): string
+    {
+        $name = $asset->getName();
+
+        if ($asset->getNamespaceName() === null) {
+            $name = $this->getName() . '.' . $name;
+        }
+
+        return strtolower($name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the unquoted representation of a given asset name.
+<<<<<<< HEAD
      *
      * @param string $assetName Quoted or unquoted representation of an asset name.
      */
     private function getUnquotedAssetName($assetName): string
+=======
+     */
+    private function getUnquotedAssetName(string $assetName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->isIdentifierQuoted($assetName)) {
             return $this->trimQuotes($assetName);
@@ -224,12 +346,17 @@ class Schema extends AbstractAsset
 
     /**
      * Does this schema have a namespace with the given name?
+<<<<<<< HEAD
      *
      * @param string $name
      *
      * @return bool
      */
     public function hasNamespace($name)
+=======
+     */
+    public function hasNamespace(string $name): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name = strtolower($this->getUnquotedAssetName($name));
 
@@ -238,18 +365,24 @@ class Schema extends AbstractAsset
 
     /**
      * Does this schema have a table with the given name?
+<<<<<<< HEAD
      *
      * @param string $name
      *
      * @return bool
      */
     public function hasTable($name)
+=======
+     */
+    public function hasTable(string $name): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name = $this->getFullQualifiedAssetName($name);
 
         return isset($this->_tables[$name]);
     }
 
+<<<<<<< HEAD
     /**
      * Gets all table names, prefixed with a schema name, even the default one if present.
      *
@@ -276,12 +409,16 @@ class Schema extends AbstractAsset
      * @return bool
      */
     public function hasSequence($name)
+=======
+    public function hasSequence(string $name): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name = $this->getFullQualifiedAssetName($name);
 
         return isset($this->_sequences[$name]);
     }
 
+<<<<<<< HEAD
     /**
      * @param string $name
      *
@@ -294,20 +431,35 @@ class Schema extends AbstractAsset
         $name = $this->getFullQualifiedAssetName($name);
         if (! $this->hasSequence($name)) {
             throw SchemaException::sequenceDoesNotExist($name);
+=======
+    public function getSequence(string $name): Sequence
+    {
+        $name = $this->getFullQualifiedAssetName($name);
+        if (! $this->hasSequence($name)) {
+            throw SequenceDoesNotExist::new($name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->_sequences[$name];
     }
 
+<<<<<<< HEAD
     /** @return Sequence[] */
     public function getSequences()
     {
         return $this->_sequences;
+=======
+    /** @return list<Sequence> */
+    public function getSequences(): array
+    {
+        return array_values($this->_sequences);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates a new namespace.
      *
+<<<<<<< HEAD
      * @param string $name The name of the namespace to create.
      *
      * @return Schema This schema instance.
@@ -315,11 +467,20 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     public function createNamespace($name)
+=======
+     * @return $this
+     */
+    public function createNamespace(string $name): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $unquotedName = strtolower($this->getUnquotedAssetName($name));
 
         if (isset($this->namespaces[$unquotedName])) {
+<<<<<<< HEAD
             throw SchemaException::namespaceAlreadyExists($unquotedName);
+=======
+            throw NamespaceAlreadyExists::new($unquotedName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $this->namespaces[$unquotedName] = $name;
@@ -329,6 +490,7 @@ class Schema extends AbstractAsset
 
     /**
      * Creates a new table.
+<<<<<<< HEAD
      *
      * @param string $name
      *
@@ -337,6 +499,10 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     public function createTable($name)
+=======
+     */
+    public function createTable(string $name): Table
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table = new Table($name);
         $this->_addTable($table);
@@ -351,6 +517,7 @@ class Schema extends AbstractAsset
     /**
      * Renames a table.
      *
+<<<<<<< HEAD
      * @param string $oldName
      * @param string $newName
      *
@@ -359,6 +526,11 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     public function renameTable($oldName, $newName)
+=======
+     * @return $this
+     */
+    public function renameTable(string $oldName, string $newName): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table = $this->getTable($oldName);
         $table->_setName($newName);
@@ -372,6 +544,7 @@ class Schema extends AbstractAsset
     /**
      * Drops a table from the schema.
      *
+<<<<<<< HEAD
      * @param string $name
      *
      * @return Schema
@@ -379,6 +552,11 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     public function dropTable($name)
+=======
+     * @return $this
+     */
+    public function dropTable(string $name): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name = $this->getFullQualifiedAssetName($name);
         $this->getTable($name);
@@ -389,6 +567,7 @@ class Schema extends AbstractAsset
 
     /**
      * Creates a new sequence.
+<<<<<<< HEAD
      *
      * @param string $name
      * @param int    $allocationSize
@@ -399,6 +578,10 @@ class Schema extends AbstractAsset
      * @throws SchemaException
      */
     public function createSequence($name, $allocationSize = 1, $initialValue = 1)
+=======
+     */
+    public function createSequence(string $name, int $allocationSize = 1, int $initialValue = 1): Sequence
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $seq = new Sequence($name, $allocationSize, $initialValue);
         $this->_addSequence($seq);
@@ -406,12 +589,17 @@ class Schema extends AbstractAsset
         return $seq;
     }
 
+<<<<<<< HEAD
     /**
      * @param string $name
      *
      * @return Schema
      */
     public function dropSequence($name)
+=======
+    /** @return $this */
+    public function dropSequence(string $name): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name = $this->getFullQualifiedAssetName($name);
         unset($this->_sequences[$name]);
@@ -426,7 +614,11 @@ class Schema extends AbstractAsset
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function toSql(AbstractPlatform $platform)
+=======
+    public function toSql(AbstractPlatform $platform): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $builder = new CreateSchemaObjectsSQLBuilder($platform);
 
@@ -437,10 +629,15 @@ class Schema extends AbstractAsset
      * Return an array of necessary SQL queries to drop the schema on the given platform.
      *
      * @return list<string>
+<<<<<<< HEAD
      *
      * @throws Exception
      */
     public function toDropSql(AbstractPlatform $platform)
+=======
+     */
+    public function toDropSql(AbstractPlatform $platform): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $builder = new DropSchemaObjectsSQLBuilder($platform);
 
@@ -448,6 +645,7 @@ class Schema extends AbstractAsset
     }
 
     /**
+<<<<<<< HEAD
      * @deprecated
      *
      * @return string[]
@@ -509,6 +707,9 @@ class Schema extends AbstractAsset
      * Cloning a Schema triggers a deep clone of all related assets.
      *
      * @return void
+=======
+     * Cloning a Schema triggers a deep clone of all related assets.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function __clone()
     {

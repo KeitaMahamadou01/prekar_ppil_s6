@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <container xmlns="http://symfony.com/schema/dic/services" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd">
   <parameters>
+<<<<<<< HEAD
     <parameter key="kernel.project_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</parameter>
+=======
+    <parameter key="kernel.project_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="kernel.environment">dev</parameter>
     <parameter key="kernel.runtime_environment">%env(default:kernel.environment:APP_RUNTIME_ENV)%</parameter>
     <parameter key="kernel.runtime_mode">%env(query_string:default:container.runtime_mode:APP_RUNTIME_MODE)%</parameter>
@@ -9,9 +13,15 @@
     <parameter key="kernel.runtime_mode.cli">%env(not:default:kernel.runtime_mode.web:)%</parameter>
     <parameter key="kernel.runtime_mode.worker">%env(bool:default::key:worker:default:kernel.runtime_mode:)%</parameter>
     <parameter key="kernel.debug">true</parameter>
+<<<<<<< HEAD
     <parameter key="kernel.build_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev</parameter>
     <parameter key="kernel.cache_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev</parameter>
     <parameter key="kernel.logs_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/log</parameter>
+=======
+    <parameter key="kernel.build_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev</parameter>
+    <parameter key="kernel.cache_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev</parameter>
+    <parameter key="kernel.logs_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/log</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="kernel.bundles" type="collection">
       <parameter key="FrameworkBundle">Symfony\Bundle\FrameworkBundle\FrameworkBundle</parameter>
       <parameter key="MakerBundle">Symfony\Bundle\MakerBundle\MakerBundle</parameter>
@@ -23,6 +33,7 @@
     </parameter>
     <parameter key="kernel.bundles_metadata" type="collection">
       <parameter key="FrameworkBundle" type="collection">
+<<<<<<< HEAD
         <parameter key="path">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/framework-bundle</parameter>
         <parameter key="namespace">Symfony\Bundle\FrameworkBundle</parameter>
       </parameter>
@@ -48,6 +59,33 @@
       </parameter>
       <parameter key="SymfonyCastsVerifyEmailBundle" type="collection">
         <parameter key="path">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfonycasts/verify-email-bundle/src</parameter>
+=======
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/framework-bundle</parameter>
+        <parameter key="namespace">Symfony\Bundle\FrameworkBundle</parameter>
+      </parameter>
+      <parameter key="MakerBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/maker-bundle</parameter>
+        <parameter key="namespace">Symfony\Bundle\MakerBundle</parameter>
+      </parameter>
+      <parameter key="DoctrineBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-bundle</parameter>
+        <parameter key="namespace">Doctrine\Bundle\DoctrineBundle</parameter>
+      </parameter>
+      <parameter key="DoctrineMigrationsBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-migrations-bundle</parameter>
+        <parameter key="namespace">Doctrine\Bundle\MigrationsBundle</parameter>
+      </parameter>
+      <parameter key="TwigBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bundle</parameter>
+        <parameter key="namespace">Symfony\Bundle\TwigBundle</parameter>
+      </parameter>
+      <parameter key="SecurityBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/security-bundle</parameter>
+        <parameter key="namespace">Symfony\Bundle\SecurityBundle</parameter>
+      </parameter>
+      <parameter key="SymfonyCastsVerifyEmailBundle" type="collection">
+        <parameter key="path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfonycasts/verify-email-bundle/src</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <parameter key="namespace">SymfonyCasts\Bundle\VerifyEmail</parameter>
       </parameter>
     </parameter>
@@ -90,15 +128,26 @@
     <parameter key="asset.request_context.base_path">null</parameter>
     <parameter key="asset.request_context.secure">null</parameter>
     <parameter key="debug.error_handler.throw_at">-1</parameter>
+<<<<<<< HEAD
     <parameter key="debug.container.dump">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/App_KernelDevDebugContainer.xml</parameter>
+=======
+    <parameter key="debug.container.dump">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/App_KernelDevDebugContainer.xml</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="router.request_context.host">localhost</parameter>
     <parameter key="router.request_context.scheme">http</parameter>
     <parameter key="router.request_context.base_url"></parameter>
     <parameter key="router.resource">kernel::loadRoutes</parameter>
+<<<<<<< HEAD
     <parameter key="router.cache_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev</parameter>
     <parameter key="request_listener.http_port">80</parameter>
     <parameter key="request_listener.https_port">443</parameter>
     <parameter key="cache.prefix.seed">_/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar.App_KernelDevDebugContainer</parameter>
+=======
+    <parameter key="router.cache_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev</parameter>
+    <parameter key="request_listener.http_port">80</parameter>
+    <parameter key="request_listener.https_port">443</parameter>
+    <parameter key="cache.prefix.seed">_/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar.App_KernelDevDebugContainer</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="session.metadata.storage_key">_sf2_meta</parameter>
     <parameter key="session.storage.options" type="collection">
       <parameter key="cache_limiter" type="string">0</parameter>
@@ -113,7 +162,11 @@
     <parameter key="form.type_extension.csrf.field_attr" type="collection">
       <parameter key="data-controller">csrf-protection</parameter>
     </parameter>
+<<<<<<< HEAD
     <parameter key="validator.mapping.cache.file">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/validation.php</parameter>
+=======
+    <parameter key="validator.mapping.cache.file">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/validation.php</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="validator.translation_domain">validators</parameter>
     <parameter key="data_collector.templates" type="collection"/>
     <parameter key="doctrine.dbal.configuration.class">Doctrine\DBAL\Configuration</parameter>
@@ -181,14 +234,22 @@
     <parameter key="doctrine.orm.second_level_cache.regions_configuration.class">Doctrine\ORM\Cache\RegionsConfiguration</parameter>
     <parameter key="doctrine.orm.auto_generate_proxy_classes">true</parameter>
     <parameter key="doctrine.orm.enable_lazy_ghost_objects">true</parameter>
+<<<<<<< HEAD
     <parameter key="doctrine.orm.proxy_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/doctrine/orm/Proxies</parameter>
+=======
+    <parameter key="doctrine.orm.proxy_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/doctrine/orm/Proxies</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="doctrine.orm.proxy_namespace">Proxies</parameter>
     <parameter key="doctrine.migrations.preferred_em">null</parameter>
     <parameter key="doctrine.migrations.preferred_connection">null</parameter>
     <parameter key="twig.form.resources" type="collection">
       <parameter>form_div_layout.html.twig</parameter>
     </parameter>
+<<<<<<< HEAD
     <parameter key="twig.default_path">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates</parameter>
+=======
+    <parameter key="twig.default_path">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates</parameter>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <parameter key="security.role_hierarchy.roles" type="collection"/>
     <parameter key="security.access.denied_url">null</parameter>
     <parameter key="security.authentication.manager.erase_credentials">true</parameter>
@@ -210,6 +271,7 @@
     <service id="App\Entity" class="App\Entity" abstract="true">
       <tag name="container.excluded" source="in &quot;config/services.yaml&quot;"/>
     </service>
+<<<<<<< HEAD
     <service id="App\Controller\GestionOffreController" class="App\Controller\GestionOffreController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -220,10 +282,17 @@
     <service id="App\Controller\HomePageController" class="App\Controller\HomePageController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
+=======
+    <service id="App\Controller\HomePageController" class="App\Controller\HomePageController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <argument type="service" id="App\Controller\SessionController"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <call method="setContainer">
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\HomePageController"/>
       </call>
     </service>
+<<<<<<< HEAD
     <service id="App\Controller\OffreDeLocationController" class="App\Controller\OffreDeLocationController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -231,6 +300,8 @@
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\OffreDeLocationController"/>
       </call>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="App\Controller\PageProfilUtilisateurController" class="App\Controller\PageProfilUtilisateurController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -246,6 +317,7 @@
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\RegistrationController"/>
       </call>
     </service>
+<<<<<<< HEAD
     <service id="App\Controller\ReservationController" class="App\Controller\ReservationController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -253,6 +325,8 @@
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\ReservationController"/>
       </call>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="App\Controller\SecurityController" class="App\Controller\SecurityController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -267,6 +341,7 @@
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\SessionController"/>
       </call>
     </service>
+<<<<<<< HEAD
     <service id="App\Controller\TableauDeBordController" class="App\Controller\TableauDeBordController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -300,6 +375,11 @@
     <service id="App\Form\VoitureType" class="App\Form\VoitureType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
+=======
+    <service id="App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true">
+      <tag name="form.type"/>
+    </service>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="App\Repository\AbonnementRepository" class="App\Repository\AbonnementRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
@@ -312,10 +392,13 @@
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
+<<<<<<< HEAD
     <service id="App\Repository\FavorisRepository" class="App\Repository\FavorisRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="App\Repository\JuristeRepository" class="App\Repository\JuristeRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
@@ -376,7 +459,11 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag priority="-50" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">controller.argument_value_resolver</tag>
+<<<<<<< HEAD
       <argument type="service" id=".service_locator.e9HtAOm"/>
+=======
+      <argument type="service" id=".service_locator.vbSAKRo"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag priority="-100" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">controller.argument_value_resolver</tag>
@@ -459,7 +546,11 @@
       </argument>
     </service>
     <service id="http_cache.store" class="Symfony\Component\HttpKernel\HttpCache\Store">
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/http_cache</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/http_cache</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="url_helper" class="Symfony\Component\HttpFoundation\UrlHelper">
       <argument type="service" id="request_stack"/>
@@ -469,7 +560,11 @@
       <tag name="container.no_preload"/>
       <argument type="tagged_iterator" tag="kernel.cache_warmer"/>
       <argument>true</argument>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/App_KernelDevDebugContainerDeprecations.log</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/App_KernelDevDebugContainerDeprecations.log</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="cache_clearer" class="Symfony\Component\HttpKernel\CacheClearer\ChainCacheClearer">
       <argument type="tagged_iterator" tag="kernel.cache_clearer"/>
@@ -500,6 +595,11 @@
         <argument key="cache.validator" type="service" id="cache.validator" on-invalid="ignore_uninitialized"/>
         <argument key="cache.serializer" type="service" id="cache.serializer" on-invalid="ignore_uninitialized"/>
         <argument key="cache.property_info" type="service" id="cache.property_info" on-invalid="ignore_uninitialized"/>
+<<<<<<< HEAD
+=======
+        <argument key="http_client.transport" type="service" id="http_client.transport" on-invalid="ignore_uninitialized"/>
+        <argument key="http_client" type="service" id="http_client.uri_template" on-invalid="ignore_uninitialized"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="mailer.message_logger_listener" type="service" id="mailer.message_logger_listener" on-invalid="ignore_uninitialized"/>
         <argument key="debug.stopwatch" type="service" id="debug.stopwatch" on-invalid="ignore_uninitialized"/>
         <argument key="debug.event_dispatcher" type="service" id="debug.event_dispatcher" on-invalid="ignore_uninitialized"/>
@@ -541,6 +641,15 @@
         <argument key="cache.property_info" type="collection">
           <argument>reset</argument>
         </argument>
+<<<<<<< HEAD
+=======
+        <argument key="http_client.transport" type="collection">
+          <argument>?reset</argument>
+        </argument>
+        <argument key="http_client" type="collection">
+          <argument>?reset</argument>
+        </argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="mailer.message_logger_listener" type="collection">
           <argument>reset</argument>
         </argument>
@@ -686,7 +795,11 @@
       </argument>
       <argument>UTF-8</argument>
       <argument type="service" id="debug.file_link_formatter" on-invalid="null"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service">
         <service>
           <argument type="service" id="request_stack"/>
@@ -722,7 +835,11 @@
       <tag name="console.command"/>
       <tag name="container.no_preload"/>
       <argument type="service" id="filesystem"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <call method="setName">
         <argument>assets:install</argument>
       </call>
@@ -902,7 +1019,11 @@
       <tag name="console.command"/>
       <tag name="container.no_preload"/>
       <argument>dev</argument>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <call method="setName">
         <argument>debug:dotenv</argument>
       </call>
@@ -976,10 +1097,14 @@
         <argument>Symfony\Bridge\Doctrine\Form\Type</argument>
       </argument>
       <argument type="collection">
+<<<<<<< HEAD
         <argument>App\Form\LocationType</argument>
         <argument>App\Form\OffreDeLocationType</argument>
         <argument>App\Form\RegistrationFormType</argument>
         <argument>App\Form\VoitureType</argument>
+=======
+        <argument>App\Form\RegistrationFormType</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument>Symfony\Component\Form\Extension\Core\Type\FormType</argument>
         <argument>Symfony\Component\Form\Extension\Core\Type\ChoiceType</argument>
         <argument>Symfony\Component\Form\Extension\Core\Type\FileType</argument>
@@ -1105,9 +1230,15 @@
     <service id="cache.app" class="Symfony\Component\Cache\Adapter\FilesystemAdapter" public="true">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>R8H1lbolPb</argument>
       <argument>0</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/app</argument>
+=======
+      <argument>TzKhJt0Z0G</argument>
+      <argument>0</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/app</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="cache.default_marshaller" on-invalid="ignore"/>
       <call method="setLogger">
         <argument type="service" id="logger" on-invalid="ignore"/>
@@ -1120,40 +1251,68 @@
     <service id="cache.system" class="Symfony\Component\Cache\Adapter\AdapterInterface" public="true">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>1qe9Z0+1Li</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>ruHTSm6z4E</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
     <service id="cache.validator" class="Symfony\Component\Cache\Adapter\AdapterInterface">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>X64MkwXrRj</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>tBRhcSR9qN</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
     <service id="cache.serializer" class="Symfony\Component\Cache\Adapter\AdapterInterface">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>FLysIGUETm</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>gkBwojUtQ-</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
     <service id="cache.property_info" class="Symfony\Component\Cache\Adapter\AdapterInterface">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>gLH9f57fMD</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>2XDti8NxRa</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -1163,7 +1322,11 @@
       <argument></argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -1182,7 +1345,11 @@
       <tag name="monolog.logger" channel="cache"/>
       <argument></argument>
       <argument>0</argument>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/app</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/app</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="cache.default_marshaller" on-invalid="ignore"/>
       <call method="setLogger">
         <argument type="service" id="logger" on-invalid="ignore"/>
@@ -1335,7 +1502,11 @@
     <service id="assets.empty_version_strategy" class="Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy"/>
     <service id="assets.json_manifest_version_strategy" class="Symfony\Component\Asset\VersionStrategy\JsonManifestVersionStrategy" abstract="true">
       <argument type="abstract">manifest path</argument>
+<<<<<<< HEAD
       <argument type="service" id="http_client" on-invalid="null"/>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="null"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument>false</argument>
     </service>
     <service id="assets._default_package" class="Symfony\Component\Asset\PathPackage">
@@ -1343,6 +1514,54 @@
       <argument type="service" id="assets.empty_version_strategy"/>
       <argument type="service" id="assets.context"/>
     </service>
+<<<<<<< HEAD
+=======
+    <service id="http_client.transport" class="Symfony\Contracts\HttpClient\HttpClientInterface">
+      <tag name="monolog.logger" channel="http_client"/>
+      <tag name="kernel.reset" method="reset" on_invalid="ignore"/>
+      <argument type="collection"/>
+      <argument>6</argument>
+      <call method="setLogger">
+        <argument type="service" id="logger" on-invalid="ignore"/>
+      </call>
+      <factory class="Symfony\Component\HttpClient\HttpClient" method="create"/>
+    </service>
+    <service id="http_client.abstract_retry_strategy" class="Symfony\Component\HttpClient\Retry\GenericRetryStrategy" abstract="true">
+      <argument type="abstract">http codes</argument>
+      <argument type="abstract">delay ms</argument>
+      <argument type="abstract">multiplier</argument>
+      <argument type="abstract">max delay ms</argument>
+      <argument type="abstract">jitter</argument>
+    </service>
+    <service id="http_client.uri_template" class="Symfony\Component\HttpClient\UriTemplateHttpClient">
+      <tag name="http_client.client"/>
+      <tag name="kernel.reset" method="reset" on_invalid="ignore"/>
+      <tag name="container.decorator" id="http_client" inner="http_client.uri_template.inner"/>
+      <argument type="service" id="http_client.uri_template.inner"/>
+      <argument>null</argument>
+      <argument type="collection"/>
+    </service>
+    <service id="http_client.uri_template_expander.guzzle" class="Closure">
+      <argument type="collection">
+        <argument>GuzzleHttp\UriTemplate\UriTemplate</argument>
+        <argument>expand</argument>
+      </argument>
+      <factory class="Closure" method="fromCallable"/>
+    </service>
+    <service id="http_client.uri_template_expander.rize" class="Closure">
+      <argument type="collection">
+        <argument type="service">
+          <service class="Rize\UriTemplate"/>
+        </argument>
+        <argument>expand</argument>
+      </argument>
+      <factory class="Closure" method="fromCallable"/>
+    </service>
+    <service id="http_client.messenger.ping_webhook_handler" class="Symfony\Component\HttpClient\Messenger\PingWebhookMessageHandler">
+      <tag name="messenger.message_handler"/>
+      <argument type="service" id="http_client.uri_template"/>
+    </service>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="mailer.mailer" class="Symfony\Component\Mailer\Mailer">
       <argument type="service" id="mailer.transports"/>
       <argument>null</argument>
@@ -1392,31 +1611,51 @@
     <service id="mailer.transport_factory.abstract" class="Symfony\Component\Mailer\Transport\AbstractTransportFactory" abstract="true">
       <tag name="monolog.logger" channel="mailer"/>
       <argument type="service" id="debug.event_dispatcher"/>
+<<<<<<< HEAD
       <argument type="service" id="http_client" on-invalid="ignore"/>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="ignore"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
     </service>
     <service id="mailer.transport_factory.native" class="Symfony\Component\Mailer\Transport\NativeTransportFactory">
       <tag name="mailer.transport_factory"/>
       <argument type="service" id="debug.event_dispatcher"/>
+<<<<<<< HEAD
       <argument>null</argument>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="ignore"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
     </service>
     <service id="mailer.transport_factory.null" class="Symfony\Component\Mailer\Transport\NullTransportFactory">
       <tag name="mailer.transport_factory"/>
       <argument type="service" id="debug.event_dispatcher"/>
+<<<<<<< HEAD
       <argument>null</argument>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="ignore"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
     </service>
     <service id="mailer.transport_factory.sendmail" class="Symfony\Component\Mailer\Transport\SendmailTransportFactory">
       <tag name="mailer.transport_factory"/>
       <argument type="service" id="debug.event_dispatcher"/>
+<<<<<<< HEAD
       <argument>null</argument>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="ignore"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
     </service>
     <service id="mailer.transport_factory.smtp" class="Symfony\Component\Mailer\Transport\Smtp\EsmtpTransportFactory">
       <tag name="mailer.transport_factory"/>
       <argument type="service" id="debug.event_dispatcher"/>
+<<<<<<< HEAD
       <argument>null</argument>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="ignore"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
     </service>
     <service id="debug.error_handler_configurator" class="Symfony\Component\HttpKernel\Debug\ErrorHandlerConfigurator" public="true">
@@ -1833,7 +2072,11 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
+<<<<<<< HEAD
       <argument type="service" id=".service_locator.e9HtAOm"/>
+=======
+      <argument type="service" id=".service_locator.vbSAKRo"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="routing.resolver" class="Symfony\Component\Config\Loader\LoaderResolver">
       <call method="addLoader">
@@ -1928,7 +2171,11 @@
       <argument type="service" id=".service_locator.RTjHFcp.router.default"/>
       <argument>kernel::loadRoutes</argument>
       <argument type="collection">
+<<<<<<< HEAD
         <argument key="cache_dir">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev</argument>
+=======
+        <argument key="cache_dir">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="debug">true</argument>
         <argument key="generator_class">Symfony\Component\Routing\Generator\CompiledUrlGenerator</argument>
         <argument key="generator_dumper_class">Symfony\Component\Routing\Generator\Dumper\CompiledUrlGeneratorDumper</argument>
@@ -1966,7 +2213,11 @@
       <argument type="service" id="request_stack"/>
       <argument type="service" id="router.request_context" on-invalid="ignore"/>
       <argument type="service" id="logger" on-invalid="ignore"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument>true</argument>
     </service>
     <service id="Symfony\Bundle\FrameworkBundle\Controller\RedirectController" class="Symfony\Bundle\FrameworkBundle\Controller\RedirectController" public="true">
@@ -1993,7 +2244,11 @@
       <argument type="service" id="property_info.reflection_extractor" on-invalid="null"/>
     </service>
     <service id="secrets.vault" class="Symfony\Bundle\FrameworkBundle\Secrets\SodiumVault">
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/config/secrets/%env(default:kernel.environment:APP_RUNTIME_ENV)%</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/config/secrets/%env(default:kernel.environment:APP_RUNTIME_ENV)%</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="secrets.decryption_key" on-invalid="ignore"/>
       <argument>APP_SECRET</argument>
     </service>
@@ -2006,7 +2261,11 @@
       <argument>base64:default::SYMFONY_DECRYPTION_SECRET</argument>
     </service>
     <service id="secrets.local_vault" class="Symfony\Bundle\FrameworkBundle\Secrets\DotenvVault">
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/.env.dev.local</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/.env.dev.local</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="type_info.type_context_factory" class="Symfony\Component\TypeInfo\TypeContext\TypeContextFactory">
       <argument>null</argument>
@@ -2099,7 +2358,11 @@
       <argument>true</argument>
     </service>
     <service id="session.storage.factory.mock_file" class="Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorageFactory">
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/sessions</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/sessions</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument>MOCKSESSID</argument>
       <argument type="service">
         <service class="Symfony\Component\HttpFoundation\Session\Storage\MetadataBag">
@@ -2173,7 +2436,11 @@
       <argument type="service" id="form.registry"/>
     </service>
     <service id="form.extension" class="Symfony\Component\Form\Extension\DependencyInjection\DependencyInjectionExtension">
+<<<<<<< HEAD
       <argument type="service" id=".service_locator.UW1e060"/>
+=======
+      <argument type="service" id=".service_locator.wGEldOu"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="collection">
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="iterator">
           <argument type="service" id="form.type_extension.form.transformation_failure_handling"/>
@@ -2280,7 +2547,11 @@
       </call>
       <call method="addXmlMappings">
         <argument type="collection">
+<<<<<<< HEAD
           <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/form/Resources/config/validation.xml</argument>
+=======
+          <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/form/Resources/config/validation.xml</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         </argument>
       </call>
       <call method="enableAttributeMapping"/>
@@ -2303,10 +2574,17 @@
     <service id="validator.mapping.cache_warmer" class="Symfony\Bundle\FrameworkBundle\CacheWarmer\ValidatorCacheWarmer">
       <tag name="kernel.cache_warmer"/>
       <argument type="service" id="validator.builder"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/validation.php</argument>
     </service>
     <service id="validator.mapping.cache.adapter" class="Symfony\Component\Cache\Adapter\PhpArrayAdapter" constructor="create">
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/validation.php</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/validation.php</argument>
+    </service>
+    <service id="validator.mapping.cache.adapter" class="Symfony\Component\Cache\Adapter\PhpArrayAdapter" constructor="create">
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/validation.php</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="cache.validator"/>
     </service>
     <service id="validator.validator_factory" class="Symfony\Component\Validator\ContainerConstraintValidatorFactory">
@@ -2583,10 +2861,17 @@
     <service id="cache.validator_expression_language" class="Symfony\Component\Cache\Adapter\AdapterInterface" public="true">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>PptT9C3rvT</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>cFW8DcOqKY</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -2596,7 +2881,11 @@
     </service>
     <service id="validator.not_compromised_password" class="Symfony\Component\Validator\Constraints\NotCompromisedPasswordValidator">
       <tag name="validator.constraint_validator"/>
+<<<<<<< HEAD
       <argument>null</argument>
+=======
+      <argument type="service" id="http_client.uri_template" on-invalid="null"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument>UTF-8</argument>
       <argument>true</argument>
       <argument>null</argument>
@@ -2625,8 +2914,13 @@
       <argument type="service" id="filesystem"/>
       <argument type="service" id="maker.autoloader_util"/>
       <argument type="service" id="maker.file_link_formatter"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="maker.autoloader_finder" class="Symfony\Bundle\MakerBundle\Util\ComposerAutoloaderFinder">
       <argument>App</argument>
@@ -2803,7 +3097,11 @@
     </service>
     <service id="maker.maker.make_migration" class="Symfony\Bundle\MakerBundle\Maker\MakeMigration">
       <tag name="maker.command"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="maker.file_link_formatter"/>
     </service>
     <service id="maker.maker.make_stimulus_controller" class="Symfony\Bundle\MakerBundle\Maker\MakeStimulusController">
@@ -2909,10 +3207,16 @@
       <argument type="service" id="service_container"/>
     </service>
     <service id="doctrine.dbal.default_schema_manager_factory" class="Doctrine\DBAL\Schema\DefaultSchemaManagerFactory"/>
+<<<<<<< HEAD
     <service id="doctrine.dbal.legacy_schema_manager_factory" class="Doctrine\DBAL\Schema\LegacySchemaManagerFactory"/>
     <service id="doctrine.dbal.default_connection.configuration" class="Doctrine\DBAL\Configuration">
       <call method="setSchemaManagerFactory">
         <argument type="service" id="doctrine.dbal.legacy_schema_manager_factory"/>
+=======
+    <service id="doctrine.dbal.default_connection.configuration" class="Doctrine\DBAL\Configuration">
+      <call method="setSchemaManagerFactory">
+        <argument type="service" id="doctrine.dbal.default_schema_manager_factory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </call>
       <call method="setSchemaAssetsFilter">
         <argument type="service" id="doctrine.dbal.default_schema_asset_filter_manager"/>
@@ -2973,11 +3277,16 @@
         <argument key="defaultTableOptions" type="collection"/>
       </argument>
       <argument type="service" id="doctrine.dbal.default_connection.configuration"/>
+<<<<<<< HEAD
       <argument type="service" id="doctrine.dbal.default_connection.event_manager"/>
       <argument type="collection"/>
       <call method="setNestTransactionsWithSavepoints">
         <argument>true</argument>
       </call>
+=======
+      <argument>null</argument>
+      <argument type="collection"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <factory service="doctrine.dbal.connection_factory" method="createConnection"/>
     </service>
     <service id="Doctrine\Bundle\DoctrineBundle\Dbal\ManagerRegistryAwareConnectionProvider" class="Doctrine\Bundle\DoctrineBundle\Dbal\ManagerRegistryAwareConnectionProvider">
@@ -3011,7 +3320,11 @@
         <argument key="default">600</argument>
       </argument>
     </service>
+<<<<<<< HEAD
     <service id=".1_ServiceLocator~EW.bSFp" class="Symfony\Component\DependencyInjection\ServiceLocator">
+=======
+    <service id=".1_ServiceLocator~yBT.yPQ" class="Symfony\Component\DependencyInjection\ServiceLocator">
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="collection"/>
     </service>
     <service id="doctrine.orm.proxy_cache_warmer" class="Symfony\Bridge\Doctrine\CacheWarmer\ProxyCacheWarmer">
@@ -3030,7 +3343,11 @@
     <service id="doctrine.orm.configuration" class="Doctrine\ORM\Configuration" abstract="true"/>
     <service id="doctrine.orm.entity_manager.abstract" class="Doctrine\ORM\EntityManager" lazy="true" abstract="true"/>
     <service id="doctrine.orm.container_repository_factory" class="Doctrine\Bundle\DoctrineBundle\Repository\ContainerRepositoryFactory">
+<<<<<<< HEAD
       <argument type="service" id=".service_locator.VB4Q2_O"/>
+=======
+      <argument type="service" id=".service_locator.Ut.7.j9"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="doctrine.orm.manager_configurator.abstract" class="Doctrine\Bundle\DoctrineBundle\ManagerConfigurator" abstract="true">
       <argument type="collection"/>
@@ -3218,7 +3535,11 @@
         <argument type="service" id=".doctrine.orm.default_metadata_driver"/>
       </call>
       <call method="setProxyDir">
+<<<<<<< HEAD
         <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/doctrine/orm/Proxies</argument>
+=======
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/doctrine/orm/Proxies</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </call>
       <call method="setProxyNamespace">
         <argument>Proxies</argument>
@@ -3261,7 +3582,11 @@
     </service>
     <service id="doctrine.orm.default_attribute_metadata_driver" class="Doctrine\ORM\Mapping\Driver\AttributeDriver">
       <argument type="collection">
+<<<<<<< HEAD
         <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/src/Entity</argument>
+=======
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/src/Entity</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </argument>
       <argument>true</argument>
     </service>
@@ -3323,7 +3648,11 @@
     <service id="doctrine.migrations.configuration" class="Doctrine\Migrations\Configuration\Configuration">
       <call method="addMigrationsDirectory">
         <argument>DoctrineMigrations</argument>
+<<<<<<< HEAD
         <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/migrations</argument>
+=======
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/migrations</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </call>
       <call method="setAllOrNothing">
         <argument>false</argument>
@@ -3516,7 +3845,11 @@
       <tag name="kernel.reset" method="resetGlobals"/>
       <argument type="service" id="twig.loader.native_filesystem"/>
       <argument type="collection">
+<<<<<<< HEAD
         <argument key="cache">/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/twig</argument>
+=======
+        <argument key="cache">/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/twig</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="charset">UTF-8</argument>
         <argument key="debug">true</argument>
         <argument key="strict_variables">true</argument>
@@ -3593,10 +3926,17 @@
     <service id="twig.template_iterator" class="Symfony\Bundle\TwigBundle\TemplateIterator">
       <argument type="service" id="kernel"/>
       <argument type="collection">
+<<<<<<< HEAD
         <argument key="/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email">email</argument>
         <argument key="/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form">null</argument>
       </argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates</argument>
+=======
+        <argument key="/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email">email</argument>
+        <argument key="/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form">null</argument>
+      </argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="collection">
         <argument>*.twig</argument>
       </argument>
@@ -3610,6 +3950,7 @@
     <service id="twig.loader.native_filesystem" class="Twig\Loader\FilesystemLoader">
       <tag name="twig.loader"/>
       <argument type="collection"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
       <call method="addPath">
         <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/maker-bundle/templates</argument>
@@ -3656,6 +3997,54 @@
       </call>
       <call method="addPath">
         <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/maker-bundle/templates</argument>
+        <argument>Maker</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/maker-bundle/templates</argument>
+        <argument>!Maker</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-bundle/templates</argument>
+        <argument>Doctrine</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-bundle/templates</argument>
+        <argument>!Doctrine</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-migrations-bundle/templates</argument>
+        <argument>DoctrineMigrations</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-migrations-bundle/templates</argument>
+        <argument>!DoctrineMigrations</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/security-bundle/Resources/views</argument>
+        <argument>Security</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/security-bundle/Resources/views</argument>
+        <argument>!Security</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email</argument>
+        <argument>email</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email</argument>
+        <argument>!email</argument>
+      </call>
+      <call method="addPath">
+        <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </call>
     </service>
     <service id="twig.loader.chain" class="Twig\Loader\ChainLoader"/>
@@ -3759,9 +4148,15 @@
       <tag name="console.command"/>
       <tag name="container.no_preload"/>
       <argument type="service" id="twig"/>
+<<<<<<< HEAD
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar</argument>
       <argument>%kernel.bundles_metadata%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates</argument>
+=======
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar</argument>
+      <argument>%kernel.bundles_metadata%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="debug.file_link_formatter" on-invalid="null"/>
       <call method="setName">
         <argument>debug:twig</argument>
@@ -3933,10 +4328,17 @@
     <service id="cache.security_expression_language" class="Symfony\Component\Cache\Adapter\AdapterInterface">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>+7gxQIGk4S</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>UI5H4LbPqL</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -3949,26 +4351,41 @@
     <service id="cache.security_is_granted_attribute_expression_language" class="Symfony\Component\Cache\Adapter\AdapterInterface" public="true">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>7emQFeP5fD</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>hvjNYAkrQJ</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
     <service id="cache.security_is_csrf_token_valid_attribute_expression_language" class="Symfony\Component\Cache\Adapter\AdapterInterface" public="true">
       <tag name="cache.pool"/>
       <tag name="kernel.reset" method="reset"/>
+<<<<<<< HEAD
       <argument>aaZYok+DPv</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
       <argument>/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+=======
+      <argument>yy3gw8Y1IX</argument>
+      <argument>0</argument>
+      <argument>%container.build_id%</argument>
+      <argument>/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/var/cache/dev/pools/system</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="logger" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
     <service id="security.password_hasher_factory" class="Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactory">
       <argument type="collection">
         <argument key="Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface" type="collection">
+<<<<<<< HEAD
           <argument key="class">Symfony\Component\PasswordHasher\Hasher\NativePasswordHasher</argument>
           <argument key="arguments" type="collection">
             <argument>null</argument>
@@ -3976,6 +4393,18 @@
             <argument>null</argument>
             <argument>2y</argument>
           </argument>
+=======
+          <argument key="algorithm">auto</argument>
+          <argument key="migrate_from" type="collection"/>
+          <argument key="hash_algorithm">sha512</argument>
+          <argument key="key_length">40</argument>
+          <argument key="ignore_case">false</argument>
+          <argument key="encode_as_base64">true</argument>
+          <argument key="iterations">5000</argument>
+          <argument key="cost">null</argument>
+          <argument key="memory_cost">null</argument>
+          <argument key="time_cost">null</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         </argument>
       </argument>
     </service>
@@ -4009,6 +4438,7 @@
         </service>
       </argument>
     </service>
+<<<<<<< HEAD
     <service id="security.access_map" class="Symfony\Component\Security\Http\AccessMap">
       <call method="add">
         <argument type="service" id=".security.request_matcher.SVK5D2B"/>
@@ -4025,11 +4455,18 @@
         <argument>null</argument>
       </call>
     </service>
+=======
+    <service id="security.access_map" class="Symfony\Component\Security\Http\AccessMap"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="security.context_listener" class="Symfony\Component\Security\Http\Firewall\ContextListener">
       <tag name="monolog.logger" channel="security"/>
       <argument type="service" id="security.untracked_token_storage"/>
       <argument type="iterator">
+<<<<<<< HEAD
         <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+=======
+        <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </argument>
       <argument type="abstract">Provider Key</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -4155,7 +4592,11 @@
     </service>
     <service id="security.listener.user_provider" class="Symfony\Component\Security\Http\EventListener\UserProviderListener">
       <tag name="kernel.event_listener" event="Symfony\Component\Security\Http\Event\CheckPassportEvent" priority="1024" method="checkPassport"/>
+<<<<<<< HEAD
       <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+=======
+      <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="security.listener.user_provider.abstract" class="Symfony\Component\Security\Http\EventListener\UserProviderListener" abstract="true">
       <argument type="abstract">user provider</argument>
@@ -4232,7 +4673,11 @@
     </service>
     <service id="security.access_token_handler.oidc_user_info.http_client" class="Symfony\Contracts\HttpClient\HttpClientInterface" abstract="true">
       <argument type="abstract">http client options</argument>
+<<<<<<< HEAD
       <factory service="http_client" method="withOptions"/>
+=======
+      <factory service="http_client.uri_template" method="withOptions"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="security.access_token_handler.oidc_user_info" class="Symfony\Component\Security\Http\AccessToken\Oidc\OidcUserInfoTokenHandler" abstract="true">
       <argument type="abstract">http client</argument>
@@ -4344,11 +4789,16 @@
         <argument>Display information about your security firewall(s)</argument>
       </call>
     </service>
+<<<<<<< HEAD
     <service id="security.user.provider.concrete.app_user_provider" class="Symfony\Bridge\Doctrine\Security\User\EntityUserProvider">
       <argument type="service" id="doctrine"/>
       <argument>App\Entity\Utilisateur</argument>
       <argument>email</argument>
       <argument>null</argument>
+=======
+    <service id="security.user.provider.concrete.users_in_memory" class="Symfony\Component\Security\Core\User\InMemoryUserProvider">
+      <argument type="collection"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="security.firewall.map.config.dev" class="Symfony\Bundle\SecurityBundle\Security\FirewallConfig">
       <argument>dev</argument>
@@ -4385,7 +4835,11 @@
       <argument>null</argument>
       <argument>true</argument>
       <argument>false</argument>
+<<<<<<< HEAD
       <argument>security.user.provider.concrete.app_user_provider</argument>
+=======
+      <argument>security.user.provider.concrete.users_in_memory</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument>main</argument>
       <argument>security.authenticator.form_login.main</argument>
       <argument>null</argument>
@@ -4396,10 +4850,17 @@
       <argument>null</argument>
       <argument type="collection">
         <argument key="path">app_logout</argument>
+<<<<<<< HEAD
         <argument key="target">app_home_page</argument>
         <argument key="enable_csrf">null</argument>
         <argument key="csrf_token_id">logout</argument>
         <argument key="csrf_parameter">_csrf_token</argument>
+=======
+        <argument key="enable_csrf">null</argument>
+        <argument key="csrf_token_id">logout</argument>
+        <argument key="csrf_parameter">_csrf_token</argument>
+        <argument key="target">/</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="invalidate_session">true</argument>
         <argument key="clear_site_data" type="collection"/>
         <argument key="delete_cookies" type="collection"/>
@@ -4407,7 +4868,11 @@
     </service>
     <service id="security.listener.main.user_provider" class="Symfony\Component\Security\Http\EventListener\UserProviderListener">
       <tag name="kernel.event_listener" dispatcher="debug.security.event_dispatcher.main" event="Symfony\Component\Security\Http\Event\CheckPassportEvent" priority="2048" method="checkPassport"/>
+<<<<<<< HEAD
       <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+=======
+      <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="security.user_checker.chain.main" class="Symfony\Component\Security\Core\User\ChainUserChecker">
       <argument type="tagged_iterator" tag="security.user_checker.main"/>
@@ -4417,7 +4882,11 @@
       <tag name="container.hot_path"/>
       <argument type="service" id="security.untracked_token_storage"/>
       <argument type="iterator">
+<<<<<<< HEAD
         <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+=======
+        <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </argument>
       <argument>main</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -4445,14 +4914,22 @@
     <service id="security.logout.listener.default.main" class="Symfony\Component\Security\Http\EventListener\DefaultLogoutListener">
       <tag name="kernel.event_subscriber" dispatcher="debug.security.event_dispatcher.main"/>
       <argument type="service" id="security.http_utils"/>
+<<<<<<< HEAD
       <argument>app_home_page</argument>
+=======
+      <argument>/</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id="security.logout.listener.session.main" class="Symfony\Component\Security\Http\EventListener\SessionLogoutListener">
       <tag name="kernel.event_subscriber" dispatcher="debug.security.event_dispatcher.main"/>
     </service>
     <service id="security.authenticator.form_login.main" class="Symfony\Component\Security\Http\Authenticator\FormLoginAuthenticator">
       <argument type="service" id="security.http_utils"/>
+<<<<<<< HEAD
       <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+=======
+      <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <argument type="service" id="security.authentication.success_handler.main.form_login"/>
       <argument type="service" id="security.authentication.failure_handler.main.form_login"/>
       <argument type="collection">
@@ -4560,6 +5037,7 @@
         <argument key="security.firewall.map.context.main" type="service_closure" id="security.firewall.map.context.main"/>
       </argument>
     </service>
+<<<<<<< HEAD
     <service id=".security.request_matcher.pqyCXG8" class="Symfony\Component\HttpFoundation\RequestMatcher\PathRequestMatcher">
       <argument>^/admin</argument>
     </service>
@@ -4576,6 +5054,8 @@
         <argument type="service" id=".security.request_matcher.l6nTaJG"/>
       </argument>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="security.command.user_password_hash" class="Symfony\Component\PasswordHasher\Command\UserPasswordHashCommand">
       <tag name="console.command"/>
       <tag name="container.no_preload"/>
@@ -4608,6 +5088,7 @@
       <argument type="service" id="symfonycasts.verify_email.token_generator"/>
       <argument>3600</argument>
     </service>
+<<<<<<< HEAD
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\GestionOffreController" class="App\Controller\GestionOffreController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\GestionOffreController" class="App\Controller\GestionOffreController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\GestionOffreController" class="App\Controller\GestionOffreController" autowire="true" autoconfigure="true" abstract="true"/>
@@ -4617,21 +5098,30 @@
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\OffreDeLocationController" class="App\Controller\OffreDeLocationController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\OffreDeLocationController" class="App\Controller\OffreDeLocationController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\OffreDeLocationController" class="App\Controller\OffreDeLocationController" autowire="true" autoconfigure="true" abstract="true"/>
+=======
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\HomePageController" class="App\Controller\HomePageController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\HomePageController" class="App\Controller\HomePageController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\HomePageController" class="App\Controller\HomePageController" autowire="true" autoconfigure="true" abstract="true"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\PageProfilUtilisateurController" class="App\Controller\PageProfilUtilisateurController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\PageProfilUtilisateurController" class="App\Controller\PageProfilUtilisateurController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\PageProfilUtilisateurController" class="App\Controller\PageProfilUtilisateurController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\RegistrationController" class="App\Controller\RegistrationController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\RegistrationController" class="App\Controller\RegistrationController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\RegistrationController" class="App\Controller\RegistrationController" autowire="true" autoconfigure="true" abstract="true"/>
+<<<<<<< HEAD
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\ReservationController" class="App\Controller\ReservationController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\ReservationController" class="App\Controller\ReservationController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\ReservationController" class="App\Controller\ReservationController" autowire="true" autoconfigure="true" abstract="true"/>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\SessionController" class="App\Controller\SessionController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SessionController" class="App\Controller\SessionController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\SessionController" class="App\Controller\SessionController" autowire="true" autoconfigure="true" abstract="true"/>
+<<<<<<< HEAD
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\TableauDeBordController" class="App\Controller\TableauDeBordController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\TableauDeBordController" class="App\Controller\TableauDeBordController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\TableauDeBordController" class="App\Controller\TableauDeBordController" autowire="true" autoconfigure="true" abstract="true"/>
@@ -4649,14 +5139,21 @@
     <service id=".abstract.instanceof.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\VoitureType" class="App\Form\VoitureType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\VoitureType" class="App\Form\VoitureType" autowire="true" autoconfigure="true" abstract="true"/>
+=======
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true" abstract="true"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\AbonnementRepository" class="App\Repository\AbonnementRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\AbonnementRepository" class="App\Repository\AbonnementRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\AdministrateurRepository" class="App\Repository\AdministrateurRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\AdministrateurRepository" class="App\Repository\AdministrateurRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\EmprunteurRepository" class="App\Repository\EmprunteurRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\EmprunteurRepository" class="App\Repository\EmprunteurRepository" autowire="true" autoconfigure="true" abstract="true"/>
+<<<<<<< HEAD
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\FavorisRepository" class="App\Repository\FavorisRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\FavorisRepository" class="App\Repository\FavorisRepository" autowire="true" autoconfigure="true" abstract="true"/>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\JuristeRepository" class="App\Repository\JuristeRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\JuristeRepository" class="App\Repository\JuristeRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\LocationRepository" class="App\Repository\LocationRepository" autowire="true" abstract="true"/>
@@ -5207,6 +5704,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.zHyJIs5" method="withContext"/>
     </service>
+<<<<<<< HEAD
     <service id=".errored.Uk30hk2" class="App\Controller\EntityManagerInterface">
       <tag name="container.error" message="Cannot determine controller argument for &quot;App\Controller\GestionOffreController::supprimerOffre()&quot;: the $entityManager argument is type-hinted with the non-existent class or interface: &quot;App\Controller\EntityManagerInterface&quot;. Did you forget to add a use statement?"/>
     </service>
@@ -5273,11 +5771,15 @@
       <factory service=".service_locator.pzkIN5u" method="withContext"/>
     </service>
     <service id=".service_locator.s8jM_jy" class="Symfony\Component\DependencyInjection\ServiceLocator">
+=======
+    <service id=".service_locator.tEL1pRK" class="Symfony\Component\DependencyInjection\ServiceLocator">
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="userPasswordHasher" type="service_closure" id="security.user_password_hasher"/>
         <argument key="security" type="service_closure" id="security.helper"/>
         <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+<<<<<<< HEAD
         <argument key="utilisateurRepository" type="service_closure" id="App\Repository\UtilisateurRepository"/>
       </argument>
     </service>
@@ -5316,6 +5818,15 @@
       <argument>App\Controller\ReservationController::paiement()</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.egipcEH" method="withContext"/>
+=======
+      </argument>
+    </service>
+    <service id=".service_locator.tEL1pRK.App\Controller\RegistrationController::register()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\RegistrationController::register()"/>
+      <argument>App\Controller\RegistrationController::register()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.tEL1pRK" method="withContext"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     </service>
     <service id=".service_locator.3QECKYg" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
@@ -5329,6 +5840,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.3QECKYg" method="withContext"/>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.pzkIN5u.App\Controller\SessionController::addToFavorites()" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\SessionController::addToFavorites()"/>
       <argument>App\Controller\SessionController::addToFavorites()</argument>
@@ -5381,12 +5893,16 @@
       <factory service=".service_locator.egipcEH" method="withContext"/>
     </service>
     <service id=".service_locator.e9HtAOm" class="Symfony\Component\DependencyInjection\ServiceLocator">
+=======
+    <service id=".service_locator.vbSAKRo" class="Symfony\Component\DependencyInjection\ServiceLocator">
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
+<<<<<<< HEAD
         <argument key="App\Controller\GestionOffreController::supprimerOffre" type="service_closure" id=".service_locator.hDnYi8k"/>
         <argument key="App\Controller\OffreDeLocationController::index" type="service_closure" id=".service_locator.egipcEH.App\Controller\OffreDeLocationController::index()"/>
         <argument key="App\Controller\OffreDeLocationController::details" type="service_closure" id=".service_locator.ZzIDZdi.App\Controller\OffreDeLocationController::details()"/>
@@ -5427,6 +5943,14 @@
         <argument key="App\Controller\SessionController:removeFavorite" type="service_closure" id=".service_locator.Zm5Hb2X.App\Controller\SessionController::removeFavorite()"/>
         <argument key="App\Controller\TableauDeBordController:index" type="service_closure" id=".service_locator.b1dYeA3.App\Controller\TableauDeBordController::index()"/>
         <argument key="App\Controller\VoitureController:ajouter" type="service_closure" id=".service_locator.egipcEH.App\Controller\VoitureController::ajouter()"/>
+=======
+        <argument key="App\Controller\RegistrationController::register" type="service_closure" id=".service_locator.tEL1pRK.App\Controller\RegistrationController::register()"/>
+        <argument key="App\Controller\SecurityController::login" type="service_closure" id=".service_locator.3QECKYg.App\Controller\SecurityController::login()"/>
+        <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
+        <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
+        <argument key="App\Controller\RegistrationController:register" type="service_closure" id=".service_locator.tEL1pRK.App\Controller\RegistrationController::register()"/>
+        <argument key="App\Controller\SecurityController:login" type="service_closure" id=".service_locator.3QECKYg.App\Controller\SecurityController::login()"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       </argument>
     </service>
     <service id=".service_locator.ea.H0ae" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -5506,6 +6030,7 @@
       <argument type="service" id="argument_resolver.query_parameter_value_resolver"/>
       <argument type="service" id="debug.stopwatch"/>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.UW1e060" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -5513,6 +6038,12 @@
         <argument key="App\Form\OffreDeLocationType" type="service_closure" id="App\Form\OffreDeLocationType"/>
         <argument key="App\Form\RegistrationFormType" type="service_closure" id="App\Form\RegistrationFormType"/>
         <argument key="App\Form\VoitureType" type="service_closure" id="App\Form\VoitureType"/>
+=======
+    <service id=".service_locator.wGEldOu" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="App\Form\RegistrationFormType" type="service_closure" id="App\Form\RegistrationFormType"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="service_closure" id="form.type.form"/>
         <argument key="Symfony\Component\Form\Extension\Core\Type\ChoiceType" type="service_closure" id="form.type.choice"/>
         <argument key="Symfony\Component\Form\Extension\Core\Type\FileType" type="service_closure" id="form.type.file"/>
@@ -5530,13 +6061,20 @@
         <argument key="doctrine.orm.default_listeners.attach_entity_listeners" type="service_closure" id="doctrine.orm.default_listeners.attach_entity_listeners"/>
       </argument>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.VB4Q2_O" class="Symfony\Component\DependencyInjection\ServiceLocator">
+=======
+    <service id=".service_locator.Ut.7.j9" class="Symfony\Component\DependencyInjection\ServiceLocator">
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="App\Repository\AbonnementRepository" type="service_closure" id="App\Repository\AbonnementRepository"/>
         <argument key="App\Repository\AdministrateurRepository" type="service_closure" id="App\Repository\AdministrateurRepository"/>
         <argument key="App\Repository\EmprunteurRepository" type="service_closure" id="App\Repository\EmprunteurRepository"/>
+<<<<<<< HEAD
         <argument key="App\Repository\FavorisRepository" type="service_closure" id="App\Repository\FavorisRepository"/>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         <argument key="App\Repository\JuristeRepository" type="service_closure" id="App\Repository\JuristeRepository"/>
         <argument key="App\Repository\LocationRepository" type="service_closure" id="App\Repository\LocationRepository"/>
         <argument key="App\Repository\LoueurRepository" type="service_closure" id="App\Repository\LoueurRepository"/>
@@ -5626,24 +6164,30 @@
         <argument key="parameter_bag" type="service_closure" id="parameter_bag" on-invalid="ignore"/>
       </argument>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.ZyP9f7K.App\Controller\GestionOffreController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\GestionOffreController"/>
       <argument>App\Controller\GestionOffreController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".service_locator.ZyP9f7K.App\Controller\HomePageController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\HomePageController"/>
       <argument>App\Controller\HomePageController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.ZyP9f7K.App\Controller\OffreDeLocationController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\OffreDeLocationController"/>
       <argument>App\Controller\OffreDeLocationController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".service_locator.ZyP9f7K.App\Controller\PageProfilUtilisateurController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\PageProfilUtilisateurController"/>
       <argument>App\Controller\PageProfilUtilisateurController</argument>
@@ -5656,12 +6200,15 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.ZyP9f7K.App\Controller\ReservationController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\ReservationController"/>
       <argument>App\Controller\ReservationController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".service_locator.ZyP9f7K.App\Controller\SecurityController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\SecurityController"/>
       <argument>App\Controller\SecurityController</argument>
@@ -5674,6 +6221,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+<<<<<<< HEAD
     <service id=".service_locator.ZyP9f7K.App\Controller\TableauDeBordController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\TableauDeBordController"/>
       <argument>App\Controller\TableauDeBordController</argument>
@@ -5692,6 +6240,8 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".service_locator.RTjHFcp" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -5813,6 +6363,15 @@
         <argument key="security.csrf.token_manager" type="service_closure" id="security.csrf.same_origin_token_manager" on-invalid="ignore"/>
       </argument>
     </service>
+<<<<<<< HEAD
+=======
+    <service id="http_client.uri_template.inner" class="Symfony\Contracts\HttpClient\HttpClientInterface">
+      <argument type="collection">
+        <argument type="service" id="http_client.transport"/>
+      </argument>
+      <factory function="current"/>
+    </service>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="debug.event_dispatcher.inner" class="Symfony\Component\EventDispatcher\EventDispatcher"/>
     <service id="debug.controller_resolver.inner" class="Symfony\Bundle\FrameworkBundle\Controller\ControllerResolver">
       <argument type="service" id="service_container"/>
@@ -5826,6 +6385,7 @@
       <call method="allowControllers">
         <argument type="collection">
           <argument>App\Kernel</argument>
+<<<<<<< HEAD
           <argument>App\Controller\GestionOffreController</argument>
           <argument>App\Controller\HomePageController</argument>
           <argument>App\Controller\OffreDeLocationController</argument>
@@ -5837,6 +6397,13 @@
           <argument>App\Controller\TableauDeBordController</argument>
           <argument>App\Controller\UserController</argument>
           <argument>App\Controller\VoitureController</argument>
+=======
+          <argument>App\Controller\HomePageController</argument>
+          <argument>App\Controller\PageProfilUtilisateurController</argument>
+          <argument>App\Controller\RegistrationController</argument>
+          <argument>App\Controller\SecurityController</argument>
+          <argument>App\Controller\SessionController</argument>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
       </call>
@@ -5888,12 +6455,15 @@
     <service id=".errored..service_locator.zHyJIs5.Symfony\Component\Config\Loader\LoaderInterface" class="Symfony\Component\Config\Loader\LoaderInterface">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.zHyJIs5&quot;: it needs an instance of &quot;Symfony\Component\Config\Loader\LoaderInterface&quot; but this type has been excluded from autowiring."/>
     </service>
+<<<<<<< HEAD
     <service id=".errored..service_locator.ZzIDZdi.App\Entity\OffreDeLocation" class="App\Entity\OffreDeLocation">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.ZzIDZdi&quot;: it needs an instance of &quot;App\Entity\OffreDeLocation&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
     </service>
     <service id=".errored..service_locator.pzkIN5u.App\Entity\OffreDeLocation" class="App\Entity\OffreDeLocation">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.pzkIN5u&quot;: it needs an instance of &quot;App\Entity\OffreDeLocation&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
     </service>
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".console.command.about.lazy" class="Symfony\Component\Console\Command\LazyCommand">
       <argument>about</argument>
       <argument type="collection"/>
@@ -6638,6 +7208,10 @@
     <service id="Symfony\Contracts\Cache\CacheInterface" alias="cache.app"/>
     <service id="Symfony\Contracts\Cache\TagAwareCacheInterface" alias="cache.app.taggable"/>
     <service id="Symfony\Component\Asset\Packages" alias="assets.packages"/>
+<<<<<<< HEAD
+=======
+    <service id="Symfony\Contracts\HttpClient\HttpClientInterface" alias="http_client.uri_template"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="mailer" alias="mailer.mailer"/>
     <service id="Symfony\Component\Mailer\MailerInterface" alias="mailer.mailer"/>
     <service id="Symfony\Component\Mailer\Transport\TransportInterface" alias="mailer.default_transport"/>
@@ -6708,8 +7282,13 @@
     <service id="Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface" alias="security.user_password_hasher"/>
     <service id="Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface" alias="security.user_authenticator"/>
     <service id="security.firewall" alias="debug.security.firewall"/>
+<<<<<<< HEAD
     <service id="security.user_providers" alias="security.user.provider.concrete.app_user_provider"/>
     <service id="Symfony\Component\Security\Core\User\UserProviderInterface" alias="security.user.provider.concrete.app_user_provider"/>
+=======
+    <service id="security.user_providers" alias="security.user.provider.concrete.users_in_memory"/>
+    <service id="Symfony\Component\Security\Core\User\UserProviderInterface" alias="security.user.provider.concrete.users_in_memory"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="security.authentication.session_strategy.main" alias="security.authentication.session_strategy"/>
     <service id="security.user_checker.main" alias="security.user_checker"/>
     <service id="security.firewall.context_locator" alias=".service_locator.bsoXAxw"/>
@@ -6717,11 +7296,19 @@
     <service id="SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface" alias="symfonycasts.verify_email.helper"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.pRu6x_4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
+<<<<<<< HEAD
     <service id="argument_resolver.controller_locator" alias=".service_locator.e9HtAOm"/>
+=======
+    <service id="argument_resolver.controller_locator" alias=".service_locator.vbSAKRo"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="doctrine.id_generator_locator" alias=".service_locator.BxSdgVt"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id="Psr\Log\LoggerInterface" alias="logger"/>
     <service id=".service_locator.hUPzsWO" alias=".service_locator.ea.H0ae"/>
+<<<<<<< HEAD
+=======
+    <service id="http_client" alias="http_client.uri_template"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id="event_dispatcher" alias="debug.event_dispatcher" public="true"/>
     <service id="controller_resolver" alias="debug.controller_resolver"/>
     <service id="argument_resolver" alias="debug.argument_resolver"/>
@@ -6732,6 +7319,7 @@
     <service id="security.event_dispatcher.main" alias="debug.security.event_dispatcher.main"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.n_ENPtW" alias=".service_locator.zHyJIs5"/>
+<<<<<<< HEAD
     <service id=".service_locator.5Vd5JYV" alias=".service_locator.egipcEH"/>
     <service id=".service_locator.JmgBRax" alias=".service_locator.ZzIDZdi"/>
     <service id=".service_locator.X26oVdI" alias=".service_locator.pzkIN5u"/>
@@ -6740,6 +7328,10 @@
     <service id=".service_locator.IpQcGPO" alias=".service_locator.9zxUsKo"/>
     <service id=".service_locator.mNeG0e9" alias=".service_locator.Zm5Hb2X"/>
     <service id=".service_locator.A7XQvyR" alias=".service_locator.b1dYeA3"/>
+=======
+    <service id=".service_locator.o4KKgIJ" alias=".service_locator.tEL1pRK"/>
+    <service id=".service_locator.Nrz07Zz" alias=".service_locator.3QECKYg"/>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     <service id=".service_locator.YoE4GGP" alias=".service_locator.ZyP9f7K"/>
   </services>
 </container>

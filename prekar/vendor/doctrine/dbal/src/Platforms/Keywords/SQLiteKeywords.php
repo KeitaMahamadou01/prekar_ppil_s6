@@ -1,8 +1,14 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms\Keywords;
 
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms\Keywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * SQLite Keywordlist.
@@ -11,6 +17,7 @@ class SQLiteKeywords extends KeywordList
 {
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      *
      * @deprecated
      */
@@ -29,6 +36,10 @@ class SQLiteKeywords extends KeywordList
      * {@inheritDoc}
      */
     protected function getKeywords()
+=======
+     */
+    protected function getKeywords(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return [
             'ABORT',

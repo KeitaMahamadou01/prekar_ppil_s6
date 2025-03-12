@@ -21,7 +21,11 @@ use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Query;
 
+<<<<<<< HEAD
 use function strpos;
+=======
+use function str_contains;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /** @internal */
 final class ExceptionConverter implements ExceptionConverterInterface
@@ -37,7 +41,11 @@ final class ExceptionConverter implements ExceptionConverterInterface
             case '0A000':
                 // Foreign key constraint violations during a TRUNCATE operation
                 // are considered "feature not supported" in PostgreSQL.
+<<<<<<< HEAD
                 if (strpos($exception->getMessage(), 'truncate') !== false) {
+=======
+                if (str_contains($exception->getMessage(), 'truncate')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     return new ForeignKeyConstraintViolationException($exception, $query);
                 }
 
@@ -77,6 +85,7 @@ final class ExceptionConverter implements ExceptionConverterInterface
                 return new ConnectionException($exception, $query);
         }
 
+<<<<<<< HEAD
         // Prior to fixing https://bugs.php.net/bug.php?id=64705 (PHP 7.4.10),
         // in some cases (mainly connection errors) the PDO exception wouldn't provide a SQLSTATE via its code.
         // We have to match against the SQLSTATE in the error message in these cases.
@@ -84,6 +93,8 @@ final class ExceptionConverter implements ExceptionConverterInterface
             return new ConnectionException($exception, $query);
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return new DriverException($exception, $query);
     }
 }

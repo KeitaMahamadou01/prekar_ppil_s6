@@ -1,17 +1,31 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Query;
 
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Query;
+
+use Doctrine\DBAL\ArrayParameterType;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Cache\QueryCacheProfile;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Query\Exception\NonUniqueAlias;
+use Doctrine\DBAL\Query\Exception\UnknownAlias;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use Doctrine\DBAL\Query\Expression\ExpressionBuilder;
 use Doctrine\DBAL\Query\ForUpdate\ConflictResolutionMode;
 use Doctrine\DBAL\Result;
 use Doctrine\DBAL\Statement;
 use Doctrine\DBAL\Types\Type;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
 
 use function array_key_exists;
@@ -29,6 +43,17 @@ use function method_exists;
 use function strtoupper;
 use function substr;
 use function ucfirst;
+=======
+
+use function array_key_exists;
+use function array_keys;
+use function array_merge;
+use function array_unshift;
+use function count;
+use function implode;
+use function is_object;
+use function substr;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * QueryBuilder class is responsible to dynamically create SQL queries.
@@ -40,6 +65,7 @@ use function ucfirst;
  * underlying database vendor. Limit queries and joins are NOT applied to UPDATE and DELETE statements
  * even if some vendors such as MySQL support it.
  *
+<<<<<<< HEAD
  * @method $this distinct(bool $distinct = true) Adds or removes DISTINCT to/from the query.
  */
 class QueryBuilder
@@ -91,6 +117,12 @@ class QueryBuilder
      */
     private array $sqlParts = self::SQL_PARTS_DEFAULTS;
 
+=======
+ * @phpstan-import-type WrapperParameterTypeArray from Connection
+ */
+class QueryBuilder
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * The complete SQL string for this query.
      */
@@ -101,11 +133,16 @@ class QueryBuilder
      *
      * @var list<mixed>|array<string, mixed>
      */
+<<<<<<< HEAD
     private $params = [];
+=======
+    private array $params = [];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * The parameter type map of this query.
      *
+<<<<<<< HEAD
      * @var array<int, int|string|Type|null>|array<string, int|string|Type|null>
      */
     private array $paramTypes = [];
@@ -123,6 +160,16 @@ class QueryBuilder
      * @phpstan-var self::STATE_*
      */
     private int $state = self::STATE_CLEAN;
+=======
+     * @phpstan-var WrapperParameterTypeArray
+     */
+    private array $types = [];
+
+    /**
+     * The type of query this is. Can be select, update or delete.
+     */
+    private QueryType $type = QueryType::SELECT;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * The index of the first result to retrieve.
@@ -136,10 +183,96 @@ class QueryBuilder
 
     /**
      * The counter of bound parameters used with {@see bindValue).
+<<<<<<< HEAD
+=======
+     *
+     * @var int<0, max>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     private int $boundCounter = 0;
 
     /**
+<<<<<<< HEAD
+=======
+     * The SELECT parts of the query.
+     *
+     * @var string[]
+     */
+    private array $select = [];
+
+    /**
+     * Whether this is a SELECT DISTINCT query.
+     */
+    private bool $distinct = false;
+
+    /**
+     * The FROM parts of a SELECT query.
+     *
+     * @var From[]
+     */
+    private array $from = [];
+
+    /**
+     * The table name for an INSERT, UPDATE or DELETE query.
+     */
+    private ?string $table = null;
+
+    /**
+     * The list of joins, indexed by from alias.
+     *
+     * @var array<string, Join[]>
+     */
+    private array $join = [];
+
+    /**
+     * The SET parts of an UPDATE query.
+     *
+     * @var string[]
+     */
+    private array $set = [];
+
+    /**
+     * The WHERE part of a SELECT, UPDATE or DELETE query.
+     */
+    private string|CompositeExpression|null $where = null;
+
+    /**
+     * The GROUP BY part of a SELECT query.
+     *
+     * @var string[]
+     */
+    private array $groupBy = [];
+
+    /**
+     * The HAVING part of a SELECT query.
+     */
+    private string|CompositeExpression|null $having = null;
+
+    /**
+     * The ORDER BY parts of a SELECT query.
+     *
+     * @var string[]
+     */
+    private array $orderBy = [];
+
+    private ?ForUpdate $forUpdate = null;
+
+    /**
+     * The values of an INSERT query.
+     *
+     * @var array<string, mixed>
+     */
+    private array $values = [];
+
+    /**
+     * The QueryBuilder for the union parts.
+     *
+     * @var Union[]
+     */
+    private array $unionParts = [];
+
+    /**
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * The query cache profile used for caching results.
      */
     private ?QueryCacheProfile $resultCacheProfile = null;
@@ -149,9 +282,14 @@ class QueryBuilder
      *
      * @param Connection $connection The DBAL Connection.
      */
+<<<<<<< HEAD
     public function __construct(Connection $connection)
     {
         $this->connection = $connection;
+=======
+    public function __construct(private readonly Connection $connection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -167,6 +305,7 @@ class QueryBuilder
      *
      * For more complex expression construction, consider storing the expression
      * builder object in a local variable.
+<<<<<<< HEAD
      *
      * @return ExpressionBuilder
      */
@@ -230,6 +369,12 @@ class QueryBuilder
         );
 
         return $this->state;
+=======
+     */
+    public function expr(): ExpressionBuilder
+    {
+        return $this->connection->createExpressionBuilder();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -240,7 +385,11 @@ class QueryBuilder
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchAssociative()
+=======
+    public function fetchAssociative(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery()->fetchAssociative();
     }
@@ -253,7 +402,11 @@ class QueryBuilder
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchNumeric()
+=======
+    public function fetchNumeric(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery()->fetchNumeric();
     }
@@ -266,7 +419,11 @@ class QueryBuilder
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchOne()
+=======
+    public function fetchOne(): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->executeQuery()->fetchOne();
     }
@@ -344,7 +501,11 @@ class QueryBuilder
         return $this->connection->executeQuery(
             $this->getSQL(),
             $this->params,
+<<<<<<< HEAD
             $this->paramTypes,
+=======
+            $this->types,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $this->resultCacheProfile,
         );
     }
@@ -354,6 +515,7 @@ class QueryBuilder
      *
      * Should be used for INSERT, UPDATE and DELETE
      *
+<<<<<<< HEAD
      * @return int The number of affected rows.
      *
      * @throws Exception
@@ -391,6 +553,15 @@ class QueryBuilder
         );
 
         return $this->connection->executeStatement($this->getSQL(), $this->params, $this->paramTypes);
+=======
+     * @return int|numeric-string The number of affected rows.
+     *
+     * @throws Exception
+     */
+    public function executeStatement(): int|string
+    {
+        return $this->connection->executeStatement($this->getSQL(), $this->params, $this->types);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -405,6 +576,7 @@ class QueryBuilder
      *
      * @return string The SQL query string.
      */
+<<<<<<< HEAD
     public function getSQL()
     {
         if ($this->sql !== null && $this->state === self::STATE_CLEAN) {
@@ -433,6 +605,17 @@ class QueryBuilder
         $this->sql   = $sql;
 
         return $sql;
+=======
+    public function getSQL(): string
+    {
+        return $this->sql ??= match ($this->type) {
+            QueryType::INSERT => $this->getSQLForInsert(),
+            QueryType::DELETE => $this->getSQLForDelete(),
+            QueryType::UPDATE => $this->getSQLForUpdate(),
+            QueryType::SELECT => $this->getSQLForSelect(),
+            QueryType::UNION  => $this->getSQLForUnion(),
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -446,6 +629,7 @@ class QueryBuilder
      *         ->setParameter('user_id', 1);
      * </code>
      *
+<<<<<<< HEAD
      * @param int|string           $key   Parameter position or name
      * @param mixed                $value Parameter value
      * @param int|string|Type|null $type  Parameter type
@@ -466,6 +650,19 @@ class QueryBuilder
         }
 
         $this->params[$key] = $value;
+=======
+     * @param int<0, max>|string $key Parameter position or name
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function setParameter(
+        int|string $key,
+        mixed $value,
+        string|ParameterType|Type|ArrayParameterType $type = ParameterType::STRING,
+    ): self {
+        $this->params[$key] = $value;
+        $this->types[$key]  = $type;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -484,6 +681,7 @@ class QueryBuilder
      *         ));
      * </code>
      *
+<<<<<<< HEAD
      * @param list<mixed>|array<string, mixed>                                     $params Parameters to set
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types  Parameter types
      *
@@ -493,6 +691,17 @@ class QueryBuilder
     {
         $this->paramTypes = $types;
         $this->params     = $params;
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @phpstan-param WrapperParameterTypeArray $types
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function setParameters(array $params, array $types = []): self
+    {
+        $this->params = $params;
+        $this->types  = $types;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -502,7 +711,11 @@ class QueryBuilder
      *
      * @return list<mixed>|array<string, mixed> The currently defined query parameters
      */
+<<<<<<< HEAD
     public function getParameters()
+=======
+    public function getParameters(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->params;
     }
@@ -510,11 +723,19 @@ class QueryBuilder
     /**
      * Gets a (previously set) query parameter of the query being constructed.
      *
+<<<<<<< HEAD
      * @param mixed $key The key (index or name) of the bound parameter.
      *
      * @return mixed The value of the bound parameter.
      */
     public function getParameter($key)
+=======
+     * @param string|int $key The key (index or name) of the bound parameter.
+     *
+     * @return mixed The value of the bound parameter.
+     */
+    public function getParameter(string|int $key): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->params[$key] ?? null;
     }
@@ -522,24 +743,39 @@ class QueryBuilder
     /**
      * Gets all defined query parameter types for the query being constructed indexed by parameter index or name.
      *
+<<<<<<< HEAD
      * @return array<int, int|string|Type|null>|array<string, int|string|Type|null> The currently defined
      *                                                                              query parameter types
      */
     public function getParameterTypes()
     {
         return $this->paramTypes;
+=======
+     * @phpstan-return WrapperParameterTypeArray
+     */
+    public function getParameterTypes(): array
+    {
+        return $this->types;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets a (previously set) query parameter type of the query being constructed.
      *
      * @param int|string $key The key of the bound parameter type
+<<<<<<< HEAD
      *
      * @return int|string|Type The value of the bound parameter type
      */
     public function getParameterType($key)
     {
         return $this->paramTypes[$key] ?? ParameterType::STRING;
+=======
+     */
+    public function getParameterType(int|string $key): string|ParameterType|Type|ArrayParameterType
+    {
+        return $this->types[$key] ?? ParameterType::STRING;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -549,11 +785,20 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function setFirstResult($firstResult)
     {
         $this->state       = self::STATE_DIRTY;
         $this->firstResult = $firstResult;
 
+=======
+    public function setFirstResult(int $firstResult): self
+    {
+        $this->firstResult = $firstResult;
+
+        $this->sql = null;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this;
     }
 
@@ -562,7 +807,11 @@ class QueryBuilder
      *
      * @return int The position of the first result.
      */
+<<<<<<< HEAD
     public function getFirstResult()
+=======
+    public function getFirstResult(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->firstResult;
     }
@@ -574,11 +823,20 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function setMaxResults($maxResults)
     {
         $this->state      = self::STATE_DIRTY;
         $this->maxResults = $maxResults;
 
+=======
+    public function setMaxResults(?int $maxResults): self
+    {
+        $this->maxResults = $maxResults;
+
+        $this->sql = null;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this;
     }
 
@@ -588,7 +846,11 @@ class QueryBuilder
      *
      * @return int|null The maximum number of results.
      */
+<<<<<<< HEAD
     public function getMaxResults()
+=======
+    public function getMaxResults(): ?int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->maxResults;
     }
@@ -598,16 +860,25 @@ class QueryBuilder
      *
      * @return $this
      */
+<<<<<<< HEAD
     public function forUpdate(int $conflictResolutionMode = ConflictResolutionMode::ORDINARY): self
     {
         $this->state = self::STATE_DIRTY;
 
         $this->sqlParts['for_update'] = new ForUpdate($conflictResolutionMode);
+=======
+    public function forUpdate(ConflictResolutionMode $conflictResolutionMode = ConflictResolutionMode::ORDINARY): self
+    {
+        $this->forUpdate = new ForUpdate($conflictResolutionMode);
+
+        $this->sql = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
 
     /**
+<<<<<<< HEAD
      * Either appends to or replaces a single, generic query part.
      *
      * The available parts are: 'select', 'from', 'set', 'where',
@@ -653,6 +924,51 @@ class QueryBuilder
         }
 
         $this->sqlParts[$sqlPartName] = $sqlPart;
+=======
+     * Specifies union parts to be used to build a UNION query.
+     * Replaces any previously specified parts.
+     *
+     * <code>
+     *     $qb = $conn->createQueryBuilder()
+     *         ->union('SELECT 1 AS field1', 'SELECT 2 AS field1');
+     * </code>
+     *
+     * @return $this
+     */
+    public function union(string|QueryBuilder $part): self
+    {
+        $this->type = QueryType::UNION;
+
+        $this->unionParts = [new Union($part)];
+
+        $this->sql = null;
+
+        return $this;
+    }
+
+    /**
+     * Add parts to be used to build a UNION query.
+     *
+     * <code>
+     *     $qb = $conn->createQueryBuilder()
+     *         ->union('SELECT 1 AS field1')
+     *         ->addUnion('SELECT 2 AS field1', 'SELECT 3 AS field1')
+     * </code>
+     *
+     * @return $this
+     */
+    public function addUnion(string|QueryBuilder $part, UnionType $type = UnionType::DISTINCT): self
+    {
+        $this->type = QueryType::UNION;
+
+        if (count($this->unionParts) === 0) {
+            throw new QueryException('No initial UNION part set, use union() to set one first.');
+        }
+
+        $this->unionParts[] = new Union($part, $type);
+
+        $this->sql = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -661,8 +977,11 @@ class QueryBuilder
      * Specifies an item that is to be returned in the query result.
      * Replaces any previously specified selections, if any.
      *
+<<<<<<< HEAD
      * USING AN ARRAY ARGUMENT IS DEPRECATED. Pass each value as an individual argument.
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * <code>
      *     $qb = $conn->createQueryBuilder()
      *         ->select('u.id', 'p.id')
@@ -670,6 +989,7 @@ class QueryBuilder
      *         ->leftJoin('u', 'phonenumbers', 'p', 'u.id = p.user_id');
      * </code>
      *
+<<<<<<< HEAD
      * @param string|string[]|null $select The selection expression. USING AN ARRAY OR NULL IS DEPRECATED.
      *                                     Pass each value as an individual argument.
      *
@@ -695,6 +1015,21 @@ class QueryBuilder
         $selects = is_array($select) ? $select : func_get_args();
 
         return $this->add('select', $selects);
+=======
+     * @param string ...$expressions The selection expressions.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function select(string ...$expressions): self
+    {
+        $this->type = QueryType::SELECT;
+
+        $this->select = $expressions;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -709,10 +1044,17 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function distinct(/* bool $distinct = true */): self
     {
         $this->sqlParts['distinct'] = func_num_args() < 1 || func_get_arg(0);
         $this->state                = self::STATE_DIRTY;
+=======
+    public function distinct(bool $distinct = true): self
+    {
+        $this->distinct = $distinct;
+        $this->sql      = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -720,8 +1062,11 @@ class QueryBuilder
     /**
      * Adds an item that is to be returned in the query result.
      *
+<<<<<<< HEAD
      * USING AN ARRAY ARGUMENT IS DEPRECATED. Pass each value as an individual argument.
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * <code>
      *     $qb = $conn->createQueryBuilder()
      *         ->select('u.id')
@@ -730,6 +1075,7 @@ class QueryBuilder
      *         ->leftJoin('u', 'phonenumbers', 'u.id = p.user_id');
      * </code>
      *
+<<<<<<< HEAD
      * @param string|string[]|null $select The selection expression. USING AN ARRAY OR NULL IS DEPRECATED.
      *                                     Pass each value as an individual argument.
      *
@@ -755,6 +1101,22 @@ class QueryBuilder
         $selects = is_array($select) ? $select : func_get_args();
 
         return $this->add('select', $selects, true);
+=======
+     * @param string $expression     The selection expression.
+     * @param string ...$expressions Additional selection expressions.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function addSelect(string $expression, string ...$expressions): self
+    {
+        $this->type = QueryType::SELECT;
+
+        $this->select = array_merge($this->select, [$expression], $expressions);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -763,11 +1125,16 @@ class QueryBuilder
      *
      * <code>
      *     $qb = $conn->createQueryBuilder()
+<<<<<<< HEAD
      *         ->delete('users', 'u')
+=======
+     *         ->delete('users u')
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *         ->where('u.id = :user_id')
      *         ->setParameter(':user_id', 1);
      * </code>
      *
+<<<<<<< HEAD
      * @param string $delete The table whose rows are subject to the deletion.
      * @param string $alias  The table alias used in the constructed query.
      *
@@ -785,6 +1152,21 @@ class QueryBuilder
             'table' => $delete,
             'alias' => $alias,
         ]);
+=======
+     * @param string $table The table whose rows are subject to the deletion.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function delete(string $table): self
+    {
+        $this->type = QueryType::DELETE;
+
+        $this->table = $table;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -793,11 +1175,16 @@ class QueryBuilder
      *
      * <code>
      *     $qb = $conn->createQueryBuilder()
+<<<<<<< HEAD
      *         ->update('counters', 'c')
+=======
+     *         ->update('counters c')
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *         ->set('c.value', 'c.value + 1')
      *         ->where('c.id = ?');
      * </code>
      *
+<<<<<<< HEAD
      * @param string $update The table whose rows are subject to the update.
      * @param string $alias  The table alias used in the constructed query.
      *
@@ -815,6 +1202,21 @@ class QueryBuilder
             'table' => $update,
             'alias' => $alias,
         ]);
+=======
+     * @param string $table The table whose rows are subject to the update.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function update(string $table): self
+    {
+        $this->type = QueryType::UPDATE;
+
+        $this->table = $table;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -832,6 +1234,7 @@ class QueryBuilder
      *         );
      * </code>
      *
+<<<<<<< HEAD
      * @param string $insert The table into which the rows should be inserted.
      *
      * @return $this This QueryBuilder instance.
@@ -845,6 +1248,21 @@ class QueryBuilder
         }
 
         return $this->add('from', ['table' => $insert]);
+=======
+     * @param string $table The table into which the rows should be inserted.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function insert(string $table): self
+    {
+        $this->type = QueryType::INSERT;
+
+        $this->table = $table;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -857,17 +1275,31 @@ class QueryBuilder
      *         ->from('users', 'u')
      * </code>
      *
+<<<<<<< HEAD
      * @param string      $from  The table.
+=======
+     * @param string      $table The table.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param string|null $alias The alias of the table.
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function from($from, $alias = null)
     {
         return $this->add('from', [
             'table' => $from,
             'alias' => $alias,
         ], true);
+=======
+    public function from(string $table, ?string $alias = null): self
+    {
+        $this->from[] = new From($table, $alias);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -887,7 +1319,11 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function join($fromAlias, $join, $alias, $condition = null)
+=======
+    public function join(string $fromAlias, string $join, string $alias, ?string $condition = null): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->innerJoin($fromAlias, $join, $alias, $condition);
     }
@@ -909,6 +1345,7 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function innerJoin($fromAlias, $join, $alias, $condition = null)
     {
         return $this->add('join', [
@@ -919,6 +1356,15 @@ class QueryBuilder
                 'joinCondition' => $condition,
             ],
         ], true);
+=======
+    public function innerJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self
+    {
+        $this->join[$fromAlias][] = Join::inner($join, $alias, $condition);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -938,6 +1384,7 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function leftJoin($fromAlias, $join, $alias, $condition = null)
     {
         return $this->add('join', [
@@ -948,6 +1395,15 @@ class QueryBuilder
                 'joinCondition' => $condition,
             ],
         ], true);
+=======
+    public function leftJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self
+    {
+        $this->join[$fromAlias][] = Join::left($join, $alias, $condition);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -967,6 +1423,7 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function rightJoin($fromAlias, $join, $alias, $condition = null)
     {
         return $this->add('join', [
@@ -977,6 +1434,15 @@ class QueryBuilder
                 'joinCondition' => $condition,
             ],
         ], true);
+=======
+    public function rightJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self
+    {
+        $this->join[$fromAlias][] = Join::right($join, $alias, $condition);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -984,7 +1450,11 @@ class QueryBuilder
      *
      * <code>
      *     $qb = $conn->createQueryBuilder()
+<<<<<<< HEAD
      *         ->update('counters', 'c')
+=======
+     *         ->update('counters c')
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *         ->set('c.value', 'c.value + 1')
      *         ->where('c.id = ?');
      * </code>
@@ -994,9 +1464,19 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function set($key, $value)
     {
         return $this->add('set', $key . ' = ' . $value, true);
+=======
+    public function set(string $key, string $value): self
+    {
+        $this->set[] = $key . ' = ' . $value;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1016,11 +1496,16 @@ class QueryBuilder
      *     $or->add($qb->expr()->eq('c.id', 1));
      *     $or->add($qb->expr()->eq('c.id', 2));
      *
+<<<<<<< HEAD
      *     $qb->update('counters', 'c')
+=======
+     *     $qb->update('counters c')
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *         ->set('c.value', 'c.value + 1')
      *         ->where($or);
      * </code>
      *
+<<<<<<< HEAD
      * @param mixed $predicates The restriction predicates.
      *
      * @return $this This QueryBuilder instance.
@@ -1032,6 +1517,20 @@ class QueryBuilder
         }
 
         return $this->add('where', $predicates);
+=======
+     * @param string|CompositeExpression $predicate     The WHERE clause predicate.
+     * @param string|CompositeExpression ...$predicates Additional WHERE clause predicates.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function where(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->where = $this->createPredicate($predicate, ...$predicates);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1048,6 +1547,7 @@ class QueryBuilder
      *
      * @see where()
      *
+<<<<<<< HEAD
      * @param mixed $where The query restrictions.
      *
      * @return $this This QueryBuilder instance.
@@ -1065,6 +1565,25 @@ class QueryBuilder
         }
 
         return $this->add('where', $where, true);
+=======
+     * @param string|CompositeExpression $predicate     The predicate to append.
+     * @param string|CompositeExpression ...$predicates Additional predicates to append.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function andWhere(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->where = $this->appendToPredicate(
+            $this->where,
+            CompositeExpression::TYPE_AND,
+            $predicate,
+            ...$predicates,
+        );
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1081,6 +1600,7 @@ class QueryBuilder
      *
      * @see where()
      *
+<<<<<<< HEAD
      * @param mixed $where The WHERE statement.
      *
      * @return $this This QueryBuilder instance.
@@ -1106,6 +1626,26 @@ class QueryBuilder
      *
      * USING AN ARRAY ARGUMENT IS DEPRECATED. Pass each value as an individual argument.
      *
+=======
+     * @param string|CompositeExpression $predicate     The predicate to append.
+     * @param string|CompositeExpression ...$predicates Additional predicates to append.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function orWhere(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->where = $this->appendToPredicate($this->where, CompositeExpression::TYPE_OR, $predicate, ...$predicates);
+
+        $this->sql = null;
+
+        return $this;
+    }
+
+    /**
+     * Specifies one or more grouping expressions over the results of the query.
+     * Replaces any previously specified groupings, if any.
+     *
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * <code>
      *     $qb = $conn->createQueryBuilder()
      *         ->select('u.name')
@@ -1113,6 +1653,7 @@ class QueryBuilder
      *         ->groupBy('u.id');
      * </code>
      *
+<<<<<<< HEAD
      * @param string|string[] $groupBy The grouping expression. USING AN ARRAY IS DEPRECATED.
      *                                 Pass each value as an individual argument.
      *
@@ -1142,6 +1683,24 @@ class QueryBuilder
      * Adds a grouping expression to the query.
      *
      * USING AN ARRAY ARGUMENT IS DEPRECATED. Pass each value as an individual argument.
+=======
+     * @param string $expression     The grouping expression
+     * @param string ...$expressions Additional grouping expressions
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function groupBy(string $expression, string ...$expressions): self
+    {
+        $this->groupBy = array_merge([$expression], $expressions);
+
+        $this->sql = null;
+
+        return $this;
+    }
+
+    /**
+     * Adds one or more grouping expressions to the query.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * <code>
      *     $qb = $conn->createQueryBuilder()
@@ -1151,6 +1710,7 @@ class QueryBuilder
      *         ->addGroupBy('u.createdAt');
      * </code>
      *
+<<<<<<< HEAD
      * @param string|string[] $groupBy The grouping expression. USING AN ARRAY IS DEPRECATED.
      *                                 Pass each value as an individual argument.
      *
@@ -1174,6 +1734,20 @@ class QueryBuilder
         $groupBy = is_array($groupBy) ? $groupBy : func_get_args();
 
         return $this->add('groupBy', $groupBy, true);
+=======
+     * @param string $expression     The grouping expression
+     * @param string ...$expressions Additional grouping expressions
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function addGroupBy(string $expression, string ...$expressions): self
+    {
+        $this->groupBy = array_merge($this->groupBy, [$expression], $expressions);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1195,9 +1769,15 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function setValue($column, $value)
     {
         $this->sqlParts['values'][$column] = $value;
+=======
+    public function setValue(string $column, string $value): self
+    {
+        $this->values[$column] = $value;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1217,6 +1797,7 @@ class QueryBuilder
      *         );
      * </code>
      *
+<<<<<<< HEAD
      * @param mixed[] $values The values to specify for the insert query indexed by column names.
      *
      * @return $this This QueryBuilder instance.
@@ -1224,12 +1805,26 @@ class QueryBuilder
     public function values(array $values)
     {
         return $this->add('values', $values);
+=======
+     * @param array<string, mixed> $values The values to specify for the insert query indexed by column names.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function values(array $values): self
+    {
+        $this->values = $values;
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Specifies a restriction over the groups of the query.
      * Replaces any previous having restrictions, if any.
      *
+<<<<<<< HEAD
      * @param mixed $having The restriction over the groups.
      *
      * @return $this This QueryBuilder instance.
@@ -1241,12 +1836,27 @@ class QueryBuilder
         }
 
         return $this->add('having', $having);
+=======
+     * @param string|CompositeExpression $predicate     The HAVING clause predicate.
+     * @param string|CompositeExpression ...$predicates Additional HAVING clause predicates.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function having(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->having = $this->createPredicate($predicate, ...$predicates);
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Adds a restriction over the groups of the query, forming a logical
      * conjunction with any existing having restrictions.
      *
+<<<<<<< HEAD
      * @param mixed $having The restriction to append.
      *
      * @return $this This QueryBuilder instance.
@@ -1264,12 +1874,32 @@ class QueryBuilder
         }
 
         return $this->add('having', $having);
+=======
+     * @param string|CompositeExpression $predicate     The predicate to append.
+     * @param string|CompositeExpression ...$predicates Additional predicates to append.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function andHaving(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->having = $this->appendToPredicate(
+            $this->having,
+            CompositeExpression::TYPE_AND,
+            $predicate,
+            ...$predicates,
+        );
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Adds a restriction over the groups of the query, forming a logical
      * disjunction with any existing having restrictions.
      *
+<<<<<<< HEAD
      * @param mixed $having The restriction to add.
      *
      * @return $this This QueryBuilder instance.
@@ -1287,6 +1917,60 @@ class QueryBuilder
         }
 
         return $this->add('having', $having);
+=======
+     * @param string|CompositeExpression $predicate     The predicate to append.
+     * @param string|CompositeExpression ...$predicates Additional predicates to append.
+     *
+     * @return $this This QueryBuilder instance.
+     */
+    public function orHaving(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self
+    {
+        $this->having = $this->appendToPredicate(
+            $this->having,
+            CompositeExpression::TYPE_OR,
+            $predicate,
+            ...$predicates,
+        );
+
+        $this->sql = null;
+
+        return $this;
+    }
+
+    /**
+     * Creates a CompositeExpression from one or more predicates combined by the AND logic.
+     */
+    private function createPredicate(
+        string|CompositeExpression $predicate,
+        string|CompositeExpression ...$predicates,
+    ): string|CompositeExpression {
+        if (count($predicates) === 0) {
+            return $predicate;
+        }
+
+        return new CompositeExpression(CompositeExpression::TYPE_AND, $predicate, ...$predicates);
+    }
+
+    /**
+     * Appends the given predicates combined by the given type of logic to the current predicate.
+     */
+    private function appendToPredicate(
+        string|CompositeExpression|null $currentPredicate,
+        string $type,
+        string|CompositeExpression ...$predicates,
+    ): string|CompositeExpression {
+        if ($currentPredicate instanceof CompositeExpression && $currentPredicate->getType() === $type) {
+            return $currentPredicate->with(...$predicates);
+        }
+
+        if ($currentPredicate !== null) {
+            array_unshift($predicates, $currentPredicate);
+        } elseif (count($predicates) === 1) {
+            return $predicates[0];
+        }
+
+        return new CompositeExpression($type, ...$predicates);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1298,9 +1982,25 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function orderBy($sort, $order = null)
     {
         return $this->add('orderBy', $sort . ' ' . ($order ?? 'ASC'), false);
+=======
+    public function orderBy(string $sort, ?string $order = null): self
+    {
+        $orderBy = $sort;
+
+        if ($order !== null) {
+            $orderBy .= ' ' . $order;
+        }
+
+        $this->orderBy = [$orderBy];
+
+        $this->sql = null;
+
+        return $this;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1311,6 +2011,7 @@ class QueryBuilder
      *
      * @return $this This QueryBuilder instance.
      */
+<<<<<<< HEAD
     public function addOrderBy($sort, $order = null)
     {
         return $this->add('orderBy', $sort . ' ' . ($order ?? 'ASC'), true);
@@ -1431,6 +2132,19 @@ class QueryBuilder
         $this->sqlParts[$queryPartName] = self::SQL_PARTS_DEFAULTS[$queryPartName];
 
         $this->state = self::STATE_DIRTY;
+=======
+    public function addOrderBy(string $sort, ?string $order = null): self
+    {
+        $orderBy = $sort;
+
+        if ($order !== null) {
+            $orderBy .= ' ' . $order;
+        }
+
+        $this->orderBy[] = $orderBy;
+
+        $this->sql = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1442,9 +2156,14 @@ class QueryBuilder
      */
     public function resetWhere(): self
     {
+<<<<<<< HEAD
         $this->sqlParts['where'] = self::SQL_PARTS_DEFAULTS['where'];
 
         $this->state = self::STATE_DIRTY;
+=======
+        $this->where = null;
+        $this->sql   = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1456,9 +2175,14 @@ class QueryBuilder
      */
     public function resetGroupBy(): self
     {
+<<<<<<< HEAD
         $this->sqlParts['groupBy'] = self::SQL_PARTS_DEFAULTS['groupBy'];
 
         $this->state = self::STATE_DIRTY;
+=======
+        $this->groupBy = [];
+        $this->sql     = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1470,9 +2194,14 @@ class QueryBuilder
      */
     public function resetHaving(): self
     {
+<<<<<<< HEAD
         $this->sqlParts['having'] = self::SQL_PARTS_DEFAULTS['having'];
 
         $this->state = self::STATE_DIRTY;
+=======
+        $this->having = null;
+        $this->sql    = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1484,9 +2213,14 @@ class QueryBuilder
      */
     public function resetOrderBy(): self
     {
+<<<<<<< HEAD
         $this->sqlParts['orderBy'] = self::SQL_PARTS_DEFAULTS['orderBy'];
 
         $this->state = self::STATE_DIRTY;
+=======
+        $this->orderBy = [];
+        $this->sql     = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
@@ -1494,10 +2228,18 @@ class QueryBuilder
     /** @throws Exception */
     private function getSQLForSelect(): string
     {
+<<<<<<< HEAD
+=======
+        if (count($this->select) === 0) {
+            throw new QueryException('No SELECT expressions given. Please use select() or addSelect().');
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->connection->getDatabasePlatform()
             ->createSelectSQLBuilder()
             ->buildSQL(
                 new SelectQuery(
+<<<<<<< HEAD
                     $this->sqlParts['distinct'],
                     $this->sqlParts['select'],
                     $this->getFromClauses(),
@@ -1507,12 +2249,27 @@ class QueryBuilder
                     $this->sqlParts['orderBy'],
                     new Limit($this->maxResults, $this->firstResult),
                     $this->sqlParts['for_update'],
+=======
+                    $this->distinct,
+                    $this->select,
+                    $this->getFromClauses(),
+                    $this->where !== null ? (string) $this->where : null,
+                    $this->groupBy,
+                    $this->having !== null ? (string) $this->having : null,
+                    $this->orderBy,
+                    new Limit($this->maxResults, $this->firstResult),
+                    $this->forUpdate,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 ),
             );
     }
 
     /**
+<<<<<<< HEAD
      * @return string[]
+=======
+     * @return array<string, string>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws QueryException
      */
@@ -1521,6 +2278,7 @@ class QueryBuilder
         $fromClauses  = [];
         $knownAliases = [];
 
+<<<<<<< HEAD
         // Loop through all FROM clauses
         foreach ($this->sqlParts['from'] as $from) {
             if ($from['alias'] === null) {
@@ -1529,6 +2287,15 @@ class QueryBuilder
             } else {
                 $tableSql       = $from['table'] . ' ' . $from['alias'];
                 $tableReference = $from['alias'];
+=======
+        foreach ($this->from as $from) {
+            if ($from->alias === null || $from->alias === $from->table) {
+                $tableSql       = $from->table;
+                $tableReference = $from->table;
+            } else {
+                $tableSql       = $from->table . ' ' . $from->alias;
+                $tableReference = $from->alias;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $knownAliases[$tableReference] = true;
@@ -1542,15 +2309,25 @@ class QueryBuilder
     }
 
     /**
+<<<<<<< HEAD
      * @param array<string,true> $knownAliases
+=======
+     * @param array<string, true> $knownAliases
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws QueryException
      */
     private function verifyAllAliasesAreKnown(array $knownAliases): void
     {
+<<<<<<< HEAD
         foreach ($this->sqlParts['join'] as $fromAlias => $joins) {
             if (! isset($knownAliases[$fromAlias])) {
                 throw QueryException::unknownAlias($fromAlias, array_keys($knownAliases));
+=======
+        foreach ($this->join as $fromAlias => $joins) {
+            if (! isset($knownAliases[$fromAlias])) {
+                throw UnknownAlias::new($fromAlias, array_keys($knownAliases));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
     }
@@ -1560,9 +2337,15 @@ class QueryBuilder
      */
     private function getSQLForInsert(): string
     {
+<<<<<<< HEAD
         return 'INSERT INTO ' . $this->sqlParts['from']['table'] .
         ' (' . implode(', ', array_keys($this->sqlParts['values'])) . ')' .
         ' VALUES(' . implode(', ', $this->sqlParts['values']) . ')';
+=======
+        return 'INSERT INTO ' . $this->table .
+        ' (' . implode(', ', array_keys($this->values)) . ')' .
+        ' VALUES(' . implode(', ', $this->values) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1570,12 +2353,23 @@ class QueryBuilder
      */
     private function getSQLForUpdate(): string
     {
+<<<<<<< HEAD
         $table = $this->sqlParts['from']['table']
             . ($this->sqlParts['from']['alias'] ? ' ' . $this->sqlParts['from']['alias'] : '');
 
         return 'UPDATE ' . $table
             . ' SET ' . implode(', ', $this->sqlParts['set'])
             . ($this->sqlParts['where'] !== null ? ' WHERE ' . ((string) $this->sqlParts['where']) : '');
+=======
+        $query = 'UPDATE ' . $this->table
+            . ' SET ' . implode(', ', $this->set);
+
+        if ($this->where !== null) {
+            $query .= ' WHERE ' . $this->where;
+        }
+
+        return $query;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1583,11 +2377,45 @@ class QueryBuilder
      */
     private function getSQLForDelete(): string
     {
+<<<<<<< HEAD
         $table = $this->sqlParts['from']['table']
             . ($this->sqlParts['from']['alias'] ? ' ' . $this->sqlParts['from']['alias'] : '');
 
         return 'DELETE FROM ' . $table
             . ($this->sqlParts['where'] !== null ? ' WHERE ' . ((string) $this->sqlParts['where']) : '');
+=======
+        $query = 'DELETE FROM ' . $this->table;
+
+        if ($this->where !== null) {
+            $query .= ' WHERE ' . $this->where;
+        }
+
+        return $query;
+    }
+
+    /**
+     * Converts this instance into a UNION string in SQL.
+     */
+    private function getSQLForUnion(): string
+    {
+        $countUnions = count($this->unionParts);
+        if ($countUnions < 2) {
+            throw new QueryException(
+                'Insufficient UNION parts give, need at least 2.'
+                . ' Please use union() and addUnion() to set enough UNION parts.',
+            );
+        }
+
+        return $this->connection->getDatabasePlatform()
+            ->createUnionSQLBuilder()
+            ->buildSQL(
+                new UnionQuery(
+                    $this->unionParts,
+                    $this->orderBy,
+                    new Limit($this->maxResults, $this->firstResult),
+                ),
+            );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1596,7 +2424,11 @@ class QueryBuilder
      *
      * @return string The string representation of this QueryBuilder.
      */
+<<<<<<< HEAD
     public function __toString()
+=======
+    public function __toString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getSQL();
     }
@@ -1621,6 +2453,7 @@ class QueryBuilder
      *
      * @link http://www.zetacomponents.org
      *
+<<<<<<< HEAD
      * @param mixed                $value
      * @param int|string|Type|null $type
      * @param string               $placeHolder The name to bind with. The string must start with a colon ':'.
@@ -1629,6 +2462,17 @@ class QueryBuilder
      */
     public function createNamedParameter($value, $type = ParameterType::STRING, $placeHolder = null)
     {
+=======
+     * @param string|null $placeHolder The name to bind with. The string must start with a colon ':'.
+     *
+     * @return string the placeholder name used.
+     */
+    public function createNamedParameter(
+        mixed $value,
+        string|ParameterType|Type|ArrayParameterType $type = ParameterType::STRING,
+        ?string $placeHolder = null,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if ($placeHolder === null) {
             $this->boundCounter++;
             $placeHolder = ':dcValue' . $this->boundCounter;
@@ -1655,6 +2499,7 @@ class QueryBuilder
      *     ->where('u.username = ' . $qb->createPositionalParameter('Foo', ParameterType::STRING))
      *     ->orWhere('u.username = ' . $qb->createPositionalParameter('Bar', ParameterType::STRING))
      * </code>
+<<<<<<< HEAD
      *
      * @param mixed                $value
      * @param int|string|Type|null $type
@@ -1663,6 +2508,13 @@ class QueryBuilder
      */
     public function createPositionalParameter($value, $type = ParameterType::STRING)
     {
+=======
+     */
+    public function createPositionalParameter(
+        mixed $value,
+        string|ParameterType|Type|ArrayParameterType $type = ParameterType::STRING,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $this->setParameter($this->boundCounter, $value, $type);
         $this->boundCounter++;
 
@@ -1670,6 +2522,7 @@ class QueryBuilder
     }
 
     /**
+<<<<<<< HEAD
      * @param string             $fromAlias
      * @param array<string,true> $knownAliases
      *
@@ -1697,6 +2550,36 @@ class QueryBuilder
             foreach ($this->sqlParts['join'][$fromAlias] as $join) {
                 $sql .= $this->getSQLForJoins($join['joinAlias'], $knownAliases);
             }
+=======
+     * @param array<string, true> $knownAliases
+     *
+     * @throws QueryException
+     */
+    private function getSQLForJoins(string $fromAlias, array &$knownAliases): string
+    {
+        $sql = '';
+
+        if (! isset($this->join[$fromAlias])) {
+            return $sql;
+        }
+
+        foreach ($this->join[$fromAlias] as $join) {
+            if (array_key_exists($join->alias, $knownAliases)) {
+                throw NonUniqueAlias::new($join->alias, array_keys($knownAliases));
+            }
+
+            $sql .= ' ' . $join->type . ' JOIN ' . $join->table . ' ' . $join->alias;
+
+            if ($join->condition !== null) {
+                $sql .= ' ON ' . $join->condition;
+            }
+
+            $knownAliases[$join->alias] = true;
+        }
+
+        foreach ($this->join[$fromAlias] as $join) {
+            $sql .= $this->getSQLForJoins($join->alias, $knownAliases);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $sql;
@@ -1704,6 +2587,7 @@ class QueryBuilder
 
     /**
      * Deep clone of all expression objects in the SQL parts.
+<<<<<<< HEAD
      *
      * @return void
      */
@@ -1723,6 +2607,29 @@ class QueryBuilder
             }
         }
 
+=======
+     */
+    public function __clone()
+    {
+        foreach ($this->from as $key => $from) {
+            $this->from[$key] = clone $from;
+        }
+
+        foreach ($this->join as $fromAlias => $joins) {
+            foreach ($joins as $key => $join) {
+                $this->join[$fromAlias][$key] = clone $join;
+            }
+        }
+
+        if (is_object($this->where)) {
+            $this->where = clone $this->where;
+        }
+
+        if (is_object($this->having)) {
+            $this->having = clone $this->having;
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         foreach ($this->params as $name => $param) {
             if (! is_object($param)) {
                 continue;

@@ -9,9 +9,12 @@ namespace Doctrine\DBAL\Types;
  */
 final class Types
 {
+<<<<<<< HEAD
     /** @deprecated Use {@link Types::JSON} instead. */
     public const ARRAY = 'array';
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public const ASCII_STRING         = 'ascii_string';
     public const BIGINT               = 'bigint';
     public const BINARY               = 'binary';
@@ -26,6 +29,7 @@ final class Types
     public const DATETIMETZ_IMMUTABLE = 'datetimetz_immutable';
     public const DECIMAL              = 'decimal';
     public const FLOAT                = 'float';
+<<<<<<< HEAD
     public const GUID                 = 'guid';
     public const INTEGER              = 'integer';
     public const JSON                 = 'json';
@@ -39,6 +43,19 @@ final class Types
     public const TEXT           = 'text';
     public const TIME_MUTABLE   = 'time';
     public const TIME_IMMUTABLE = 'time_immutable';
+=======
+    public const ENUM                 = 'enum';
+    public const GUID                 = 'guid';
+    public const INTEGER              = 'integer';
+    public const JSON                 = 'json';
+    public const SIMPLE_ARRAY         = 'simple_array';
+    public const SMALLFLOAT           = 'smallfloat';
+    public const SMALLINT             = 'smallint';
+    public const STRING               = 'string';
+    public const TEXT                 = 'text';
+    public const TIME_MUTABLE         = 'time';
+    public const TIME_IMMUTABLE       = 'time_immutable';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /** @codeCoverageIgnore */
     private function __construct()

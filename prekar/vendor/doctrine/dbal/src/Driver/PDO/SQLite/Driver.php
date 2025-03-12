@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\PDO\SQLite;
 
 use Doctrine\DBAL\Driver\AbstractSQLiteDriver;
@@ -8,10 +9,22 @@ use Doctrine\DBAL\Driver\PDO\Connection;
 use Doctrine\DBAL\Driver\PDO\Exception;
 use Doctrine\Deprecations\Deprecation;
 use PDO;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\PDO\SQLite;
+
+use Doctrine\DBAL\Driver\AbstractSQLiteDriver;
+use Doctrine\DBAL\Driver\PDO\Connection;
+use Doctrine\DBAL\Driver\PDO\Exception;
+use Doctrine\DBAL\Driver\PDO\Exception\InvalidConfiguration;
+use Doctrine\DBAL\Driver\PDO\PDOConnect;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use PDOException;
 use SensitiveParameter;
 
 use function array_intersect_key;
+<<<<<<< HEAD
 
 final class Driver extends AbstractSQLiteDriver
 {
@@ -45,16 +58,46 @@ final class Driver extends AbstractSQLiteDriver
                 $params['user'] ?? '',
                 $params['password'] ?? '',
                 $driverOptions,
+=======
+use function is_string;
+
+final class Driver extends AbstractSQLiteDriver
+{
+    use PDOConnect;
+
+    /**
+     * {@inheritDoc}
+     */
+    public function connect(
+        #[SensitiveParameter]
+        array $params,
+    ): Connection {
+        foreach (['user', 'password'] as $key) {
+            if (isset($params[$key]) && ! is_string($params[$key])) {
+                throw InvalidConfiguration::notAStringOrNull($key, $params[$key]);
+            }
+        }
+
+        try {
+            $pdo = $this->doConnect(
+                $this->constructPdoDsn(array_intersect_key($params, ['path' => true, 'memory' => true])),
+                $params['user'] ?? '',
+                $params['password'] ?? '',
+                $params['driverOptions'] ?? [],
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             );
         } catch (PDOException $exception) {
             throw Exception::new($exception);
         }
 
+<<<<<<< HEAD
         UserDefinedFunctions::register(
             [$pdo, 'sqliteCreateFunction'],
             $userDefinedFunctions,
         );
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return new Connection($pdo);
     }
 

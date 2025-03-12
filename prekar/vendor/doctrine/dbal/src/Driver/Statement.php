@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver;
 
 use Doctrine\DBAL\ParameterType;
@@ -16,6 +21,7 @@ interface Statement
      * As mentioned above, the named parameters are not natively supported by the mysqli driver, use executeQuery(),
      * fetchAll(), fetchArray(), fetchColumn(), fetchAssoc() methods to have the named parameter emulated by doctrine.
      *
+<<<<<<< HEAD
      * @param string|int $param Parameter identifier. For a prepared statement using named placeholders,
      *                          this will be a parameter name of the form :name. For a prepared statement
      *                          using question mark placeholders, this will be the 1-indexed position of the parameter.
@@ -59,10 +65,24 @@ interface Statement
      * @throws Exception
      */
     public function bindParam($param, &$variable, $type = ParameterType::STRING, $length = null);
+=======
+     * @param int|string    $param Parameter identifier. For a prepared statement using named placeholders,
+     *                             this will be a parameter name of the form :name. For a prepared statement
+     *                             using question mark placeholders, this will be the 1-indexed position
+     *                             of the parameter.
+     * @param mixed         $value The value to bind to the parameter.
+     * @param ParameterType $type  Explicit data type for the parameter using the {@see ParameterType}
+     *                             constants.
+     *
+     * @throws Exception
+     */
+    public function bindValue(int|string $param, mixed $value, ParameterType $type): void;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Executes a prepared statement
      *
+<<<<<<< HEAD
      * If the prepared statement included parameter markers, you must either:
      * call {@see bindParam()} to bind PHP variables to the parameter markers:
      * bound variables pass their value as input and receive the output value,
@@ -75,4 +95,9 @@ interface Statement
      * @throws Exception
      */
     public function execute($params = null): Result;
+=======
+     * @throws Exception
+     */
+    public function execute(): Result;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

@@ -1446,6 +1446,10 @@ array_key_exists("type", $context)) ? (Twig\Extension\CoreExtension::default((is
         </small>
     {%- endif -%}
 {%- endblock form_help %}
+<<<<<<< HEAD
 ", "bootstrap_4_layout.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_4_layout.html.twig");
+=======
+", "bootstrap_4_layout.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_4_layout.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

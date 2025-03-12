@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Query;
 
 final class SelectQuery
 {
+<<<<<<< HEAD
     private bool $distinct;
 
     /** @var string[] */
@@ -26,6 +32,8 @@ final class SelectQuery
 
     private ?ForUpdate $forUpdate;
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * @internal This class should be instantiated only by {@link QueryBuilder}.
      *
@@ -35,6 +43,7 @@ final class SelectQuery
      * @param string[] $orderBy
      */
     public function __construct(
+<<<<<<< HEAD
         bool $distinct,
         array $columns,
         array $from,
@@ -54,6 +63,18 @@ final class SelectQuery
         $this->orderBy   = $orderBy;
         $this->limit     = $limit;
         $this->forUpdate = $forUpdate;
+=======
+        private readonly bool $distinct,
+        private readonly array $columns,
+        private readonly array $from,
+        private readonly ?string $where,
+        private readonly array $groupBy,
+        private readonly ?string $having,
+        private readonly array $orderBy,
+        private readonly Limit $limit,
+        private readonly ?ForUpdate $forUpdate,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function isDistinct(): bool

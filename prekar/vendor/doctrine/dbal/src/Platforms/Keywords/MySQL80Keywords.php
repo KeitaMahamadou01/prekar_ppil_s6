@@ -1,19 +1,33 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms\Keywords;
 
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms\Keywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function array_merge;
 
 /**
  * MySQL 8.0 reserved keywords list.
+<<<<<<< HEAD
  */
 class MySQL80Keywords extends MySQL57Keywords
+=======
+ *
+ * @deprecated This class will be removed once support for MySQL 5.7 is dropped.
+ */
+class MySQL80Keywords extends MySQLKeywords
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 {
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * @deprecated
      */
     public function getName()
@@ -33,6 +47,11 @@ class MySQL80Keywords extends MySQL57Keywords
      * @link https://dev.mysql.com/doc/refman/8.0/en/keywords.html
      */
     protected function getKeywords()
+=======
+     * @link https://dev.mysql.com/doc/refman/8.0/en/keywords.html
+     */
+    protected function getKeywords(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $keywords = parent::getKeywords();
 

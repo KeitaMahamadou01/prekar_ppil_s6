@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Query\Expression;
 
 use Doctrine\DBAL\Connection;
@@ -8,6 +9,14 @@ use Doctrine\Deprecations\Deprecation;
 use function func_get_arg;
 use function func_get_args;
 use function func_num_args;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Query\Expression;
+
+use Doctrine\DBAL\Connection;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function implode;
 use function sprintf;
 
@@ -16,6 +25,7 @@ use function sprintf;
  */
 class ExpressionBuilder
 {
+<<<<<<< HEAD
     public const EQ  = '=';
     public const NEQ = '<>';
     public const LT  = '<';
@@ -27,40 +37,70 @@ class ExpressionBuilder
      * The DBAL Connection.
      */
     private Connection $connection;
+=======
+    final public const EQ  = '=';
+    final public const NEQ = '<>';
+    final public const LT  = '<';
+    final public const LTE = '<=';
+    final public const GT  = '>';
+    final public const GTE = '>=';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Initializes a new <tt>ExpressionBuilder</tt>.
      *
      * @param Connection $connection The DBAL Connection.
      */
+<<<<<<< HEAD
     public function __construct(Connection $connection)
     {
         $this->connection = $connection;
+=======
+    public function __construct(private readonly Connection $connection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates a conjunction of the given expressions.
+<<<<<<< HEAD
      *
      * @param string|CompositeExpression $expression
      * @param string|CompositeExpression ...$expressions
      */
     public function and($expression, ...$expressions): CompositeExpression
     {
+=======
+     */
+    public function and(
+        string|CompositeExpression $expression,
+        string|CompositeExpression ...$expressions,
+    ): CompositeExpression {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return CompositeExpression::and($expression, ...$expressions);
     }
 
     /**
      * Creates a disjunction of the given expressions.
+<<<<<<< HEAD
      *
      * @param string|CompositeExpression $expression
      * @param string|CompositeExpression ...$expressions
      */
     public function or($expression, ...$expressions): CompositeExpression
     {
+=======
+     */
+    public function or(
+        string|CompositeExpression $expression,
+        string|CompositeExpression ...$expressions,
+    ): CompositeExpression {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return CompositeExpression::or($expression, ...$expressions);
     }
 
     /**
+<<<<<<< HEAD
      * @deprecated Use `and()` instead.
      *
      * @param mixed $x Optional clause. Defaults = null, but requires
@@ -108,6 +148,15 @@ class ExpressionBuilder
      * @return string
      */
     public function comparison($x, $operator, $y)
+=======
+     * Creates a comparison expression.
+     *
+     * @param string $x        The left expression.
+     * @param string $operator The comparison operator.
+     * @param string $y        The right expression.
+     */
+    public function comparison(string $x, string $operator, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $x . ' ' . $operator . ' ' . $y;
     }
@@ -122,12 +171,19 @@ class ExpressionBuilder
      *     // u.id = ?
      *     $expr->eq('u.id', '?');
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function eq($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function eq(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::EQ, $y);
     }
@@ -141,12 +197,19 @@ class ExpressionBuilder
      *     // u.id <> 1
      *     $q->where($q->expr()->neq('u.id', '1'));
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function neq($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function neq(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::NEQ, $y);
     }
@@ -160,12 +223,19 @@ class ExpressionBuilder
      *     // u.id < ?
      *     $q->where($q->expr()->lt('u.id', '?'));
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function lt($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function lt(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::LT, $y);
     }
@@ -179,12 +249,19 @@ class ExpressionBuilder
      *     // u.id <= ?
      *     $q->where($q->expr()->lte('u.id', '?'));
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function lte($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function lte(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::LTE, $y);
     }
@@ -198,12 +275,19 @@ class ExpressionBuilder
      *     // u.id > ?
      *     $q->where($q->expr()->gt('u.id', '?'));
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function gt($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function gt(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::GT, $y);
     }
@@ -217,12 +301,19 @@ class ExpressionBuilder
      *     // u.id >= ?
      *     $q->where($q->expr()->gte('u.id', '?'));
      *
+<<<<<<< HEAD
      * @param mixed $x The left expression.
      * @param mixed $y The right expression.
      *
      * @return string
      */
     public function gte($x, $y)
+=======
+     * @param string $x The left expression.
+     * @param string $y The right expression.
+     */
+    public function gte(string $x, string $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, self::GTE, $y);
     }
@@ -231,10 +322,15 @@ class ExpressionBuilder
      * Creates an IS NULL expression with the given arguments.
      *
      * @param string $x The expression to be restricted by IS NULL.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function isNull($x)
+=======
+     */
+    public function isNull(string $x): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $x . ' IS NULL';
     }
@@ -243,15 +339,21 @@ class ExpressionBuilder
      * Creates an IS NOT NULL expression with the given arguments.
      *
      * @param string $x The expression to be restricted by IS NOT NULL.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function isNotNull($x)
+=======
+     */
+    public function isNotNull(string $x): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $x . ' IS NOT NULL';
     }
 
     /**
+<<<<<<< HEAD
      * Creates a LIKE() comparison expression with the given arguments.
      *
      * @param string $x The expression to be inspected by the LIKE comparison
@@ -277,6 +379,29 @@ class ExpressionBuilder
     {
         return $this->comparison($x, 'NOT LIKE', $y) .
             (func_num_args() >= 3 ? sprintf(' ESCAPE %s', func_get_arg(2)) : '');
+=======
+     * Creates a LIKE comparison expression.
+     *
+     * @param string $expression The expression to be inspected by the LIKE comparison
+     * @param string $pattern    The pattern to compare against
+     */
+    public function like(string $expression, string $pattern, ?string $escapeChar = null): string
+    {
+        return $this->comparison($expression, 'LIKE', $pattern) .
+            ($escapeChar !== null ? sprintf(' ESCAPE %s', $escapeChar) : '');
+    }
+
+    /**
+     * Creates a NOT LIKE comparison expression
+     *
+     * @param string $expression The expression to be inspected by the NOT LIKE comparison
+     * @param string $pattern    The pattern to compare against
+     */
+    public function notLike(string $expression, string $pattern, ?string $escapeChar = null): string
+    {
+        return $this->comparison($expression, 'NOT LIKE', $pattern) .
+            ($escapeChar !== null ? sprintf(' ESCAPE %s', $escapeChar) : '');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -284,10 +409,15 @@ class ExpressionBuilder
      *
      * @param string          $x The SQL expression to be matched against the set.
      * @param string|string[] $y The SQL expression or an array of SQL expressions representing the set.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function in($x, $y)
+=======
+     */
+    public function in(string $x, string|array $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, 'IN', '(' . implode(', ', (array) $y) . ')');
     }
@@ -297,15 +427,21 @@ class ExpressionBuilder
      *
      * @param string          $x The SQL expression to be matched against the set.
      * @param string|string[] $y The SQL expression or an array of SQL expressions representing the set.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function notIn($x, $y)
+=======
+     */
+    public function notIn(string $x, string|array $y): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->comparison($x, 'NOT IN', '(' . implode(', ', (array) $y) . ')');
     }
 
     /**
+<<<<<<< HEAD
      * Builds an SQL literal from a given input parameter.
      *
      * The usage of this method is discouraged. Use prepared statements
@@ -319,5 +455,15 @@ class ExpressionBuilder
     public function literal($input, $type = null)
     {
         return $this->connection->quote($input, $type);
+=======
+     * Creates an SQL literal expression from the string.
+     *
+     * The usage of this method is discouraged. Use prepared statements
+     * or {@see AbstractPlatform::quoteStringLiteral()} instead.
+     */
+    public function literal(string $input): string
+    {
+        return $this->connection->quote($input);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

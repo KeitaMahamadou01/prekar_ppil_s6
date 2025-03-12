@@ -1,15 +1,26 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\OCI8;
 
 use Doctrine\DBAL\Driver\OCI8\Exception\Error;
 use Doctrine\DBAL\Driver\OCI8\Exception\UnknownParameterIndex;
+<<<<<<< HEAD
 use Doctrine\DBAL\Driver\Result as ResultInterface;
 use Doctrine\DBAL\Driver\Statement as StatementInterface;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\Deprecations\Deprecation;
 
 use function func_num_args;
+=======
+use Doctrine\DBAL\Driver\Statement as StatementInterface;
+use Doctrine\DBAL\ParameterType;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function is_int;
 use function oci_bind_by_name;
 use function oci_execute;
@@ -25,6 +36,7 @@ use const SQLT_CHR;
 
 final class Statement implements StatementInterface
 {
+<<<<<<< HEAD
     /** @var resource */
     private $connection;
 
@@ -36,6 +48,8 @@ final class Statement implements StatementInterface
 
     private ExecutionMode $executionMode;
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * @internal The statement can be only instantiated by its driver connection.
      *
@@ -43,6 +57,7 @@ final class Statement implements StatementInterface
      * @param resource          $statement
      * @param array<int,string> $parameterMap
      */
+<<<<<<< HEAD
     public function __construct($connection, $statement, array $parameterMap, ExecutionMode $executionMode)
     {
         $this->connection    = $connection;
@@ -91,6 +106,18 @@ final class Statement implements StatementInterface
             );
         }
 
+=======
+    public function __construct(
+        private readonly mixed $connection,
+        private readonly mixed $statement,
+        private readonly array $parameterMap,
+        private readonly ExecutionMode $executionMode,
+    ) {
+    }
+
+    public function bindValue(int|string $param, mixed $value, ParameterType $type): void
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (is_int($param)) {
             if (! isset($this->parameterMap[$param])) {
                 throw UnknownParameterIndex::new($param);
@@ -100,16 +127,25 @@ final class Statement implements StatementInterface
         }
 
         if ($type === ParameterType::LARGE_OBJECT) {
+<<<<<<< HEAD
             if ($variable !== null) {
                 $lob = oci_new_descriptor($this->connection, OCI_D_LOB);
                 $lob->writeTemporary($variable, OCI_TEMP_BLOB);
 
                 $variable =& $lob;
+=======
+            if ($value !== null) {
+                $lob = oci_new_descriptor($this->connection, OCI_D_LOB);
+                $lob->writeTemporary($value, OCI_TEMP_BLOB);
+
+                $value =& $lob;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             } else {
                 $type = ParameterType::STRING;
             }
         }
 
+<<<<<<< HEAD
         return oci_bind_by_name(
             $this->statement,
             $param,
@@ -117,11 +153,25 @@ final class Statement implements StatementInterface
             $length ?? -1,
             $this->convertParameterType($type),
         );
+=======
+        if (
+            ! @oci_bind_by_name(
+                $this->statement,
+                $param,
+                $value,
+                -1,
+                $this->convertParameterType($type),
+            )
+        ) {
+            throw Error::new($this->statement);
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Converts DBAL parameter type to oci8 parameter type
      */
+<<<<<<< HEAD
     private function convertParameterType(int $type): int
     {
         switch ($type) {
@@ -158,6 +208,19 @@ final class Statement implements StatementInterface
             }
         }
 
+=======
+    private function convertParameterType(ParameterType $type): int
+    {
+        return match ($type) {
+            ParameterType::BINARY => OCI_B_BIN,
+            ParameterType::LARGE_OBJECT => OCI_B_BLOB,
+            default => SQLT_CHR,
+        };
+    }
+
+    public function execute(): Result
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if ($this->executionMode->isAutoCommitEnabled()) {
             $mode = OCI_COMMIT_ON_SUCCESS;
         } else {

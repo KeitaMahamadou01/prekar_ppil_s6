@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\Middleware;
 
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Driver\Result;
+<<<<<<< HEAD
 use Doctrine\DBAL\Driver\ServerInfoAwareConnection;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\ParameterType;
@@ -21,6 +27,14 @@ abstract class AbstractConnectionMiddleware implements ServerInfoAwareConnection
     public function __construct(Connection $wrappedConnection)
     {
         $this->wrappedConnection = $wrappedConnection;
+=======
+use Doctrine\DBAL\Driver\Statement;
+
+abstract class AbstractConnectionMiddleware implements Connection
+{
+    public function __construct(private readonly Connection $wrappedConnection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function prepare(string $sql): Statement
@@ -33,6 +47,7 @@ abstract class AbstractConnectionMiddleware implements ServerInfoAwareConnection
         return $this->wrappedConnection->query($sql);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -42,10 +57,19 @@ abstract class AbstractConnectionMiddleware implements ServerInfoAwareConnection
     }
 
     public function exec(string $sql): int
+=======
+    public function quote(string $value): string
+    {
+        return $this->wrappedConnection->quote($value);
+    }
+
+    public function exec(string $sql): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->wrappedConnection->exec($sql);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -108,6 +132,38 @@ abstract class AbstractConnectionMiddleware implements ServerInfoAwareConnection
             ));
         }
 
+=======
+    public function lastInsertId(): int|string
+    {
+        return $this->wrappedConnection->lastInsertId();
+    }
+
+    public function beginTransaction(): void
+    {
+        $this->wrappedConnection->beginTransaction();
+    }
+
+    public function commit(): void
+    {
+        $this->wrappedConnection->commit();
+    }
+
+    public function rollBack(): void
+    {
+        $this->wrappedConnection->rollBack();
+    }
+
+    public function getServerVersion(): string
+    {
+        return $this->wrappedConnection->getServerVersion();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getNativeConnection()
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->wrappedConnection->getNativeConnection();
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Types;
 
 use DateTime;
@@ -9,6 +10,16 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\Deprecations\Deprecation;
 
 use function get_class;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Types;
+
+use DateTime;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\InvalidFormat;
+use Doctrine\DBAL\Types\Exception\InvalidType;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * DateTime type accepting additional information about timezone offsets.
@@ -32,6 +43,7 @@ class DateTimeTzType extends Type implements PhpDateTimeMappingType
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getName()
     {
         return Types::DATETIMETZ_MUTABLE;
@@ -41,25 +53,36 @@ class DateTimeTzType extends Type implements PhpDateTimeMappingType
      * {@inheritDoc}
      */
     public function getSQLDeclaration(array $column, AbstractPlatform $platform)
+=======
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $platform->getDateTimeTzTypeDeclarationSQL($column);
     }
 
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param T $value
      *
      * @return (T is null ? null : string)
      *
      * @template T
      */
+<<<<<<< HEAD
     public function convertToDatabaseValue($value, AbstractPlatform $platform)
+=======
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return $value;
         }
 
+<<<<<<< HEAD
         if ($value instanceof DateTimeImmutable) {
             Deprecation::triggerIfCalledFromOutside(
                 'doctrine/dbal',
@@ -78,11 +101,21 @@ class DateTimeTzType extends Type implements PhpDateTimeMappingType
         throw ConversionException::conversionFailedInvalidType(
             $value,
             $this->getName(),
+=======
+        if ($value instanceof DateTime) {
+            return $value->format($platform->getDateTimeTzFormatString());
+        }
+
+        throw InvalidType::new(
+            $value,
+            static::class,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ['null', DateTime::class],
         );
     }
 
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
      * @param T $value
@@ -105,6 +138,17 @@ class DateTimeTzType extends Type implements PhpDateTimeMappingType
         }
 
         if ($value === null || $value instanceof DateTimeInterface) {
+=======
+     * @param T $value
+     *
+     * @return (T is null ? null : DateTime)
+     *
+     * @template T
+     */
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?DateTime
+    {
+        if ($value === null || $value instanceof DateTime) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return $value;
         }
 
@@ -113,9 +157,15 @@ class DateTimeTzType extends Type implements PhpDateTimeMappingType
             return $dateTime;
         }
 
+<<<<<<< HEAD
         throw ConversionException::conversionFailedFormat(
             $value,
             $this->getName(),
+=======
+        throw InvalidFormat::new(
+            $value,
+            static::class,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $platform->getDateTimeTzFormatString(),
         );
     }

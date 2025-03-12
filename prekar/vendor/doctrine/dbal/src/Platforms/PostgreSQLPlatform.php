@@ -1,15 +1,26 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\ColumnDiff;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Platforms\Keywords\PostgreSQLKeywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\ForeignKeyConstraint;
 use Doctrine\DBAL\Schema\Identifier;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\PostgreSQLSchemaManager;
 use Doctrine\DBAL\Schema\Sequence;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\SQL\Builder\DefaultSelectSQLBuilder;
@@ -25,6 +36,16 @@ use function array_merge;
 use function array_unique;
 use function array_values;
 use function count;
+=======
+use Doctrine\DBAL\Schema\TableDiff;
+use Doctrine\DBAL\TransactionIsolationLevel;
+use Doctrine\DBAL\Types\Types;
+use UnexpectedValueException;
+
+use function array_merge;
+use function array_unique;
+use function array_values;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function explode;
 use function implode;
 use function in_array;
@@ -33,12 +54,24 @@ use function is_bool;
 use function is_numeric;
 use function is_string;
 use function sprintf;
+<<<<<<< HEAD
 use function strpos;
 use function strtolower;
 use function trim;
 
 /**
  * Provides the behavior, features and SQL dialect of the PostgreSQL database platform of the oldest supported version.
+=======
+use function str_contains;
+use function str_ends_with;
+use function strtolower;
+use function substr;
+use function trim;
+
+/**
+ * Provides the behavior, features and SQL dialect of the PostgreSQL database platform
+ * of the oldest supported version.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  */
 class PostgreSQLPlatform extends AbstractPlatform
 {
@@ -69,6 +102,7 @@ class PostgreSQLPlatform extends AbstractPlatform
      * with regard to how booleans have to be handled.
      *
      * Enables use of 'true'/'false' or otherwise 1 and 0 instead.
+<<<<<<< HEAD
      *
      * @param bool $flag
      *
@@ -111,10 +145,20 @@ class PostgreSQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getRegexpExpression()
+=======
+     */
+    public function setUseBooleanTrueFalseStrings(bool $flag): void
+    {
+        $this->useBooleanTrueFalseStrings = $flag;
+    }
+
+    public function getRegexpExpression(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SIMILAR TO';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -147,6 +191,35 @@ class PostgreSQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getDateDiffExpression($date1, $date2)
+=======
+    public function getLocateExpression(string $string, string $substring, ?string $start = null): string
+    {
+        if ($start !== null) {
+            $string = $this->getSubstringExpression($string, $start);
+
+            return 'CASE WHEN (POSITION(' . $substring . ' IN ' . $string . ') = 0) THEN 0'
+                . ' ELSE (POSITION(' . $substring . ' IN ' . $string . ') + ' . $start . ' - 1) END';
+        }
+
+        return sprintf('POSITION(%s IN %s)', $substring, $string);
+    }
+
+    protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string {
+        if ($unit === DateIntervalUnit::QUARTER) {
+            $interval = $this->multiplyInterval($interval, 3);
+            $unit     = DateIntervalUnit::MONTH;
+        }
+
+        return '(' . $date . ' ' . $operator . ' (' . $interval . " || ' " . $unit->value . "')::interval)";
+    }
+
+    public function getDateDiffExpression(string $date1, string $date2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '(DATE(' . $date1 . ')-DATE(' . $date2 . '))';
     }
@@ -156,22 +229,31 @@ class PostgreSQLPlatform extends AbstractPlatform
         return 'CURRENT_DATABASE()';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsSequences()
+=======
+    public function supportsSequences(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsSchemas()
+=======
+    public function supportsSchemas(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -193,20 +275,29 @@ class PostgreSQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function supportsIdentityColumns()
+=======
+    public function supportsIdentityColumns(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsPartialIndexes()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsPartialIndexes(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -247,10 +338,15 @@ class PostgreSQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsCommentOnStatement()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsCommentOnStatement(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -279,10 +375,15 @@ class PostgreSQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListDatabasesSQL()
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListDatabasesSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT datname FROM pg_database';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -309,6 +410,10 @@ class PostgreSQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListSequencesSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListSequencesSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT sequence_name AS relname,
                        sequence_schema AS schemaname,
@@ -320,6 +425,7 @@ class PostgreSQLPlatform extends AbstractPlatform
                 AND    sequence_schema != 'information_schema'";
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -343,6 +449,10 @@ class PostgreSQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListViewsSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListViewsSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT quote_ident(table_name) AS viewname,
                        table_schema AS schemaname,
@@ -351,6 +461,7 @@ class PostgreSQLPlatform extends AbstractPlatform
                 WHERE  view_definition IS NOT NULL';
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -493,6 +604,10 @@ SQL
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey)
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $query = '';
 
@@ -509,8 +624,12 @@ SQL
         }
 
         if (
+<<<<<<< HEAD
             ($foreignKey->hasOption('feferred') && $foreignKey->getOption('feferred') !== false)
             || ($foreignKey->hasOption('deferred') && $foreignKey->getOption('deferred') !== false)
+=======
+            $foreignKey->hasOption('deferred') && $foreignKey->getOption('deferred') !== false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         ) {
             $query .= ' INITIALLY DEFERRED';
         } else {
@@ -523,6 +642,7 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getAlterTableSQL(TableDiff $diff)
     {
         $sql         = [];
@@ -530,14 +650,25 @@ SQL
         $columnSql   = [];
 
         $table = $diff->getOldTable() ?? $diff->getName($this);
+=======
+    public function getAlterTableSQL(TableDiff $diff): array
+    {
+        $sql         = [];
+        $commentsSQL = [];
+
+        $table = $diff->getOldTable();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $tableNameSQL = $table->getQuotedName($this);
 
         foreach ($diff->getAddedColumns() as $addedColumn) {
+<<<<<<< HEAD
             if ($this->onSchemaAlterTableAddColumn($addedColumn, $diff, $columnSql)) {
                 continue;
             }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $query = 'ADD ' . $this->getColumnDeclarationSQL(
                 $addedColumn->getQuotedName($this),
                 $addedColumn->toArray(),
@@ -545,9 +676,15 @@ SQL
 
             $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
 
+<<<<<<< HEAD
             $comment = $this->getColumnComment($addedColumn);
 
             if ($comment === null || $comment === '') {
+=======
+            $comment = $addedColumn->getComment();
+
+            if ($comment === '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -559,14 +696,18 @@ SQL
         }
 
         foreach ($diff->getDroppedColumns() as $droppedColumn) {
+<<<<<<< HEAD
             if ($this->onSchemaAlterTableRemoveColumn($droppedColumn, $diff, $columnSql)) {
                 continue;
             }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $query = 'DROP ' . $droppedColumn->getQuotedName($this);
             $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
         }
 
+<<<<<<< HEAD
         foreach ($diff->getModifiedColumns() as $columnDiff) {
             if ($this->onSchemaAlterTableChangeColumn($columnDiff, $diff, $columnSql)) {
                 continue;
@@ -580,12 +721,32 @@ SQL
             $newColumn = $columnDiff->getNewColumn();
 
             $oldColumnName = $oldColumn->getQuotedName($this);
+=======
+        foreach ($diff->getChangedColumns() as $columnDiff) {
+            $oldColumn = $columnDiff->getOldColumn();
+            $newColumn = $columnDiff->getNewColumn();
+
+            $oldColumnName = $oldColumn->getQuotedName($this);
+            $newColumnName = $newColumn->getQuotedName($this);
+
+            if ($columnDiff->hasNameChanged()) {
+                $sql = array_merge(
+                    $sql,
+                    $this->getRenameColumnSQL($tableNameSQL, $oldColumnName, $newColumnName),
+                );
+            }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             if (
                 $columnDiff->hasTypeChanged()
                 || $columnDiff->hasPrecisionChanged()
                 || $columnDiff->hasScaleChanged()
                 || $columnDiff->hasFixedChanged()
+<<<<<<< HEAD
+=======
+                || $columnDiff->hasLengthChanged()
+                || $columnDiff->hasPlatformOptionsChanged()
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ) {
                 $type = $newColumn->getType();
 
@@ -594,7 +755,11 @@ SQL
                 $columnDefinition['autoincrement'] = false;
 
                 // here was a server version check before, but DBAL API does not support this anymore.
+<<<<<<< HEAD
                 $query = 'ALTER ' . $oldColumnName . ' TYPE ' . $type->getSQLDeclaration($columnDefinition, $this);
+=======
+                $query = 'ALTER ' . $newColumnName . ' TYPE ' . $type->getSQLDeclaration($columnDefinition, $this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
             }
 
@@ -603,17 +768,26 @@ SQL
                     ? ' DROP DEFAULT'
                     : ' SET' . $this->getDefaultValueDeclarationSQL($newColumn->toArray());
 
+<<<<<<< HEAD
                 $query = 'ALTER ' . $oldColumnName . $defaultClause;
+=======
+                $query = 'ALTER ' . $newColumnName . $defaultClause;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
             }
 
             if ($columnDiff->hasNotNullChanged()) {
+<<<<<<< HEAD
                 $query = 'ALTER ' . $oldColumnName . ' ' . ($newColumn->getNotnull() ? 'SET' : 'DROP') . ' NOT NULL';
+=======
+                $query = 'ALTER ' . $newColumnName . ' ' . ($newColumn->getNotnull() ? 'SET' : 'DROP') . ' NOT NULL';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
             }
 
             if ($columnDiff->hasAutoIncrementChanged()) {
                 if ($newColumn->getAutoincrement()) {
+<<<<<<< HEAD
                     // add autoincrement
                     $seqName = $this->getIdentitySequenceName(
                         $table->getName(),
@@ -732,14 +906,47 @@ SQL
         }
 
         return count(array_diff($columnDiff->changedProperties, ['length', 'fixed'])) === 0;
+=======
+                    $query = 'ADD GENERATED BY DEFAULT AS IDENTITY';
+                } else {
+                    $query = 'DROP IDENTITY';
+                }
+
+                $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ALTER ' . $newColumnName . ' ' . $query;
+            }
+
+            if (! $columnDiff->hasCommentChanged()) {
+                continue;
+            }
+
+            $commentsSQL[] = $this->getCommentOnColumnSQL(
+                $tableNameSQL,
+                $newColumn->getQuotedName($this),
+                $newColumn->getComment(),
+            );
+        }
+
+        return array_merge(
+            $this->getPreAlterTableIndexForeignKeySQL($diff),
+            $sql,
+            $commentsSQL,
+            $this->getPostAlterTableIndexForeignKeySQL($diff),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getRenameIndexSQL($oldIndexName, Index $index, $tableName)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+    protected function getRenameIndexSQL(string $oldIndexName, Index $index, string $tableName): array
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schema]     = explode('.', $tableName);
             $oldIndexName = $schema . '.' . $oldIndexName;
         }
@@ -747,6 +954,7 @@ SQL
         return ['ALTER INDEX ' . $oldIndexName . ' RENAME TO ' . $index->getQuotedName($this)];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -770,6 +978,9 @@ SQL
      * {@inheritDoc}
      */
     public function getCreateSequenceSQL(Sequence $sequence)
+=======
+    public function getCreateSequenceSQL(Sequence $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE SEQUENCE ' . $sequence->getQuotedName($this) .
             ' INCREMENT BY ' . $sequence->getAllocationSize() .
@@ -778,10 +989,14 @@ SQL
             $this->getSequenceCacheSQL($sequence);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getAlterSequenceSQL(Sequence $sequence)
+=======
+    public function getAlterSequenceSQL(Sequence $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'ALTER SEQUENCE ' . $sequence->getQuotedName($this) .
             ' INCREMENT BY ' . $sequence->getAllocationSize() .
@@ -800,6 +1015,7 @@ SQL
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -812,10 +1028,19 @@ SQL
      * {@inheritDoc}
      */
     public function getDropForeignKeySQL($foreignKey, $table)
+=======
+    public function getDropSequenceSQL(string $name): string
+    {
+        return parent::getDropSequenceSQL($name) . ' CASCADE';
+    }
+
+    public function getDropForeignKeySQL(string $foreignKey, string $table): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getDropConstraintSQL($foreignKey, $table);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -823,10 +1048,21 @@ SQL
     {
         if ($index instanceof Index && $index->isPrimary() && $table !== null) {
             $constraintName = $index->getName() === 'primary' ? $this->tableName($table) . '_pkey' : $index->getName();
+=======
+    public function getDropIndexSQL(string $name, string $table): string
+    {
+        if ($name === '"primary"') {
+            if (str_ends_with($table, '"')) {
+                $constraintName = substr($table, 0, -1) . '_pkey"';
+            } else {
+                $constraintName = $table . '_pkey';
+            }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             return $this->getDropConstraintSQL($constraintName, $table);
         }
 
+<<<<<<< HEAD
         if ($index === '"primary"' && $table !== null) {
             $constraintName = $this->tableName($table) . '_pkey';
 
@@ -844,12 +1080,19 @@ SQL
     private function tableName($table)
     {
         return $table instanceof Table ? $table->getName() : (string) $table;
+=======
+        return parent::getDropIndexSQL($name, $table);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $queryFields = $this->getColumnDeclarationListSQL($columns);
 
@@ -872,7 +1115,11 @@ SQL
 
         if (isset($options['uniqueConstraints'])) {
             foreach ($options['uniqueConstraints'] as $uniqueConstraint) {
+<<<<<<< HEAD
                 $sql[] = $this->getCreateConstraintSQL($uniqueConstraint, $name);
+=======
+                $sql[] = $this->getCreateUniqueConstraintSQL($uniqueConstraint, $name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -895,11 +1142,17 @@ SQL
      * @param mixed    $value    The value to convert.
      * @param callable $callback The callback function to use for converting the real boolean value.
      *
+<<<<<<< HEAD
      * @return mixed
      *
      * @throws UnexpectedValueException
      */
     private function convertSingleBooleanValue($value, $callback)
+=======
+     * @throws UnexpectedValueException
+     */
+    private function convertSingleBooleanValue(mixed $value, callable $callback): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return $callback(null);
@@ -924,7 +1177,14 @@ SQL
             return $callback(true);
         }
 
+<<<<<<< HEAD
         throw new UnexpectedValueException(sprintf("Unrecognized boolean literal '%s'", $value));
+=======
+        throw new UnexpectedValueException(sprintf(
+            'Unrecognized boolean literal, %s given.',
+            $value,
+        ));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -936,10 +1196,15 @@ SQL
      *
      * @param mixed    $item     The value(s) to convert.
      * @param callable $callback The callback function to use for converting the real boolean value(s).
+<<<<<<< HEAD
      *
      * @return mixed
      */
     private function doConvertBooleans($item, $callback)
+=======
+     */
+    private function doConvertBooleans(mixed $item, callable $callback): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (is_array($item)) {
             foreach ($item as $key => $value) {
@@ -957,7 +1222,11 @@ SQL
      *
      * Postgres wants boolean values converted to the strings 'true'/'false'.
      */
+<<<<<<< HEAD
     public function convertBooleans($item)
+=======
+    public function convertBooleans(mixed $item): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! $this->useBooleanTrueFalseStrings) {
             return parent::convertBooleans($item);
@@ -966,7 +1235,11 @@ SQL
         return $this->doConvertBooleans(
             $item,
             /** @param mixed $value */
+<<<<<<< HEAD
             static function ($value) {
+=======
+            static function ($value): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 if ($value === null) {
                     return 'NULL';
                 }
@@ -976,10 +1249,14 @@ SQL
         );
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function convertBooleansToDatabaseValue($item)
+=======
+    public function convertBooleansToDatabaseValue(mixed $item): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! $this->useBooleanTrueFalseStrings) {
             return parent::convertBooleansToDatabaseValue($item);
@@ -995,35 +1272,52 @@ SQL
     }
 
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param T $item
      *
      * @return (T is null ? null : bool)
      *
      * @template T
      */
+<<<<<<< HEAD
     public function convertFromBoolean($item)
     {
         if ($item !== null && in_array(strtolower($item), $this->booleanLiterals['false'], true)) {
+=======
+    public function convertFromBoolean(mixed $item): ?bool
+    {
+        if (in_array($item, $this->booleanLiterals['false'], true)) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return false;
         }
 
         return parent::convertFromBoolean($item);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSequenceNextValSQL($sequence)
+=======
+    public function getSequenceNextValSQL(string $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return "SELECT NEXTVAL('" . $sequence . "')";
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSetTransactionIsolationSQL($level)
+=======
+    public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL '
             . $this->_getTransactionIsolationLevelSQL($level);
@@ -1032,7 +1326,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBooleanTypeDeclarationSQL(array $column)
+=======
+    public function getBooleanTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BOOLEAN';
     }
@@ -1040,6 +1338,7 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getIntegerTypeDeclarationSQL(array $column)
     {
         if (! empty($column['autoincrement'])) {
@@ -1047,11 +1346,17 @@ SQL
         }
 
         return 'INT';
+=======
+    public function getIntegerTypeDeclarationSQL(array $column): string
+    {
+        return 'INT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBigIntTypeDeclarationSQL(array $column)
     {
         if (! empty($column['autoincrement'])) {
@@ -1059,11 +1364,17 @@ SQL
         }
 
         return 'BIGINT';
+=======
+    public function getBigIntTypeDeclarationSQL(array $column): string
+    {
+        return 'BIGINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSmallIntTypeDeclarationSQL(array $column)
     {
         if (! empty($column['autoincrement'])) {
@@ -1071,12 +1382,21 @@ SQL
         }
 
         return 'SMALLINT';
+=======
+    public function getSmallIntTypeDeclarationSQL(array $column): string
+    {
+        return 'SMALLINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getGuidTypeDeclarationSQL(array $column)
+=======
+    public function getGuidTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'UUID';
     }
@@ -1084,7 +1404,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIMESTAMP(0) WITHOUT TIME ZONE';
     }
@@ -1092,7 +1416,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTzTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTzTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIMESTAMP(0) WITH TIME ZONE';
     }
@@ -1100,7 +1428,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTypeDeclarationSQL(array $column)
+=======
+    public function getDateTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -1108,7 +1440,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getTimeTypeDeclarationSQL(array $column)
+=======
+    public function getTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIME(0) WITHOUT TIME ZONE';
     }
@@ -1116,6 +1452,7 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCommonIntegerTypeDeclarationSQL(array $column)
     {
         return '';
@@ -1134,6 +1471,34 @@ SQL
      * {@inheritDoc}
      */
     protected function getBinaryTypeDeclarationSQLSnippet($length, $fixed)
+=======
+    protected function _getCommonIntegerTypeDeclarationSQL(array $column): string
+    {
+        if (! empty($column['autoincrement'])) {
+            return ' GENERATED BY DEFAULT AS IDENTITY';
+        }
+
+        return '';
+    }
+
+    protected function getVarcharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        $sql = 'VARCHAR';
+
+        if ($length !== null) {
+            $sql .= sprintf('(%d)', $length);
+        }
+
+        return $sql;
+    }
+
+    protected function getBinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        return 'BYTEA';
+    }
+
+    protected function getVarbinaryTypeDeclarationSQLSnippet(?int $length): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BYTEA';
     }
@@ -1141,11 +1506,16 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getClobTypeDeclarationSQL(array $column)
+=======
+    public function getClobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TEXT';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1164,22 +1534,33 @@ SQL
      * {@inheritDoc}
      */
     public function getDateTimeTzFormatString()
+=======
+    public function getDateTimeTzFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:sO';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getEmptyIdentityInsertSQL($quotedTableName, $quotedIdentifierColumnName)
+=======
+    public function getEmptyIdentityInsertSQL(string $quotedTableName, string $quotedIdentifierColumnName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INSERT INTO ' . $quotedTableName . ' (' . $quotedIdentifierColumnName . ') VALUES (DEFAULT)';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTruncateTableSQL($tableName, $cascade = false)
+=======
+    public function getTruncateTableSQL(string $tableName, bool $cascade = false): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier = new Identifier($tableName);
         $sql             = 'TRUNCATE ' . $tableIdentifier->getQuotedName($this);
@@ -1204,6 +1585,7 @@ SQL
         SQL;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1216,6 +1598,9 @@ SQL
      * {@inheritDoc}
      */
     protected function initializeDoctrineTypeMappings()
+=======
+    protected function initializeDoctrineTypeMappings(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->doctrineTypeMapping = [
             'bigint'           => Types::BIGINT,
@@ -1231,7 +1616,11 @@ SQL
             'double'           => Types::FLOAT,
             'double precision' => Types::FLOAT,
             'float'            => Types::FLOAT,
+<<<<<<< HEAD
             'float4'           => Types::FLOAT,
+=======
+            'float4'           => Types::SMALLFLOAT,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'float8'           => Types::FLOAT,
             'inet'             => Types::STRING,
             'int'              => Types::INTEGER,
@@ -1247,7 +1636,11 @@ SQL
             'serial'           => Types::INTEGER,
             'serial4'          => Types::INTEGER,
             'serial8'          => Types::BIGINT,
+<<<<<<< HEAD
             'real'             => Types::FLOAT,
+=======
+            'real'             => Types::SMALLFLOAT,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'smallint'         => Types::SMALLINT,
             'text'             => Types::TEXT,
             'time'             => Types::TIME_MUTABLE,
@@ -1262,6 +1655,7 @@ SQL
         ];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1276,11 +1670,17 @@ SQL
         );
 
         return 65535;
+=======
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new PostgreSQLKeywords();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBinaryMaxLength()
     {
         Deprecation::triggerIfCalledFromOutside(
@@ -1346,6 +1746,9 @@ SQL
      * {@inheritDoc}
      */
     public function getBlobTypeDeclarationSQL(array $column)
+=======
+    public function getBlobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BYTEA';
     }
@@ -1355,7 +1758,11 @@ SQL
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
+<<<<<<< HEAD
     public function getDefaultValueDeclarationSQL($column)
+=======
+    public function getDefaultValueDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (isset($column['autoincrement']) && $column['autoincrement'] === true) {
             return '';
@@ -1364,12 +1771,17 @@ SQL
         return parent::getDefaultValueDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsColumnCollation()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsColumnCollation(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
@@ -1377,7 +1789,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getJsonTypeDeclarationSQL(array $column)
+=======
+    public function getJsonTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! empty($column['jsonb'])) {
             return 'JSONB';
@@ -1386,6 +1802,7 @@ SQL
         return 'JSON';
     }
 
+<<<<<<< HEAD
     private function getOldColumnComment(ColumnDiff $columnDiff): ?string
     {
         $oldColumn = $columnDiff->getOldColumn();
@@ -1413,6 +1830,8 @@ SQL
         );
     }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function createSchemaManager(Connection $connection): PostgreSQLSchemaManager
     {
         return new PostgreSQLSchemaManager($connection, $this);

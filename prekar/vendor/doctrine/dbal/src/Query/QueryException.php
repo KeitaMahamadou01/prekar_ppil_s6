@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Query;
 
 use Doctrine\DBAL\Exception;
 
+<<<<<<< HEAD
 use function implode;
 
 class QueryException extends Exception
@@ -33,4 +39,8 @@ class QueryException extends Exception
             'in FROM and JOIN clause table. The currently registered ' .
             'aliases are: ' . implode(', ', $registeredAliases) . '.');
     }
+=======
+class QueryException extends \Exception implements Exception
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

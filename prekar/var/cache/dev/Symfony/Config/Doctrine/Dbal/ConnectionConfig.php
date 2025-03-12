@@ -714,7 +714,11 @@ class ConnectionConfig
     }
 
     /**
+<<<<<<< HEAD
      * @default 'doctrine.dbal.legacy_schema_manager_factory'
+=======
+     * @default 'doctrine.dbal.default_schema_manager_factory'
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param ParamConfigurator|mixed $value
      * @return $this
      */

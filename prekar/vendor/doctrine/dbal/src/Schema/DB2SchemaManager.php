@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Exception;
@@ -7,7 +12,10 @@ use Doctrine\DBAL\Platforms\DB2Platform;
 use Doctrine\DBAL\Result;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Types\Types;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function array_change_key_case;
 use function implode;
@@ -29,6 +37,7 @@ class DB2SchemaManager extends AbstractSchemaManager
 {
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      */
     public function listTableNames()
     {
@@ -99,6 +108,18 @@ class DB2SchemaManager extends AbstractSchemaManager
         $precision = false;
 
         $default = null;
+=======
+     *
+     * @throws Exception
+     */
+    protected function _getPortableTableColumnDefinition(array $tableColumn): Column
+    {
+        $tableColumn = array_change_key_case($tableColumn, CASE_LOWER);
+
+        $length = $precision = $default = null;
+        $scale  = 0;
+        $fixed  = false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if ($tableColumn['default'] !== null && $tableColumn['default'] !== 'NULL') {
             $default = $tableColumn['default'];
@@ -108,12 +129,16 @@ class DB2SchemaManager extends AbstractSchemaManager
             }
         }
 
+<<<<<<< HEAD
         $type = $this->_platform->getDoctrineTypeMapping($tableColumn['typename']);
 
         if (isset($tableColumn['comment'])) {
             $type                   = $this->extractDoctrineTypeFromComment($tableColumn['comment'], $type);
             $tableColumn['comment'] = $this->removeDoctrineTypeFromComment($tableColumn['comment'], $type);
         }
+=======
+        $type = $this->platform->getDoctrineTypeMapping($tableColumn['typename']);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         switch (strtolower($tableColumn['typename'])) {
             case 'varchar':
@@ -122,7 +147,10 @@ class DB2SchemaManager extends AbstractSchemaManager
                 }
 
                 $length = $tableColumn['length'];
+<<<<<<< HEAD
                 $fixed  = false;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 break;
 
             case 'character':
@@ -147,6 +175,7 @@ class DB2SchemaManager extends AbstractSchemaManager
         }
 
         $options = [
+<<<<<<< HEAD
             'length'        => $length,
             'fixed'         => (bool) $fixed,
             'default'       => $default,
@@ -157,6 +186,21 @@ class DB2SchemaManager extends AbstractSchemaManager
                 : null,
         ];
 
+=======
+            'length'          => $length,
+            'unsigned'        => false,
+            'fixed'           => $fixed,
+            'default'         => $default,
+            'autoincrement'   => (bool) $tableColumn['autoincrement'],
+            'notnull'         => $tableColumn['nulls'] === 'N',
+            'platformOptions' => [],
+        ];
+
+        if (isset($tableColumn['comment'])) {
+            $options['comment'] = $tableColumn['comment'];
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if ($scale !== null && $precision !== null) {
             $options['scale']     = $scale;
             $options['precision'] = $precision;
@@ -168,7 +212,11 @@ class DB2SchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableDefinition($table)
+=======
+    protected function _getPortableTableDefinition(array $table): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table = array_change_key_case($table, CASE_LOWER);
 
@@ -178,7 +226,11 @@ class DB2SchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableIndexesList($tableIndexes, $tableName = null)
+=======
+    protected function _getPortableTableIndexesList(array $tableIndexes, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         foreach ($tableIndexes as &$tableIndexRow) {
             $tableIndexRow            = array_change_key_case($tableIndexRow, CASE_LOWER);
@@ -191,7 +243,11 @@ class DB2SchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeyDefinition($tableForeignKey)
+=======
+    protected function _getPortableTableForeignKeyDefinition(array $tableForeignKey): ForeignKeyConstraint
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new ForeignKeyConstraint(
             $tableForeignKey['local_columns'],
@@ -205,7 +261,11 @@ class DB2SchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeysList($tableForeignKeys)
+=======
+    protected function _getPortableTableForeignKeysList(array $tableForeignKeys): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $foreignKeys = [];
 
@@ -233,6 +293,7 @@ class DB2SchemaManager extends AbstractSchemaManager
     }
 
     /**
+<<<<<<< HEAD
      * @param string $def
      *
      * @return string|null
@@ -254,6 +315,11 @@ class DB2SchemaManager extends AbstractSchemaManager
      * {@inheritDoc}
      */
     protected function _getPortableViewDefinition($view)
+=======
+     * {@inheritDoc}
+     */
+    protected function _getPortableViewDefinition(array $view): View
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $view = array_change_key_case($view, CASE_LOWER);
 
@@ -283,7 +349,11 @@ WHERE TYPE = 'T'
   AND CREATOR = ?
 SQL;
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, [$databaseName]);
+=======
+        return $this->connection->executeQuery($sql, [$databaseName]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectTableColumns(string $databaseName, ?string $tableName = null): Result
@@ -323,7 +393,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY C.TABNAME, C.COLNO';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result
@@ -362,7 +436,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY IDX.INDNAME, IDXCOL.COLSEQ';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result
@@ -411,7 +489,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY R.CONSTNAME, FKCOL.COLSEQ';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -436,7 +518,11 @@ SQL;
         }
 
         /** @var array<string,array<string,mixed>> $metadata */
+<<<<<<< HEAD
         $metadata = $this->_conn->executeQuery($sql, $params)
+=======
+        $metadata = $this->connection->executeQuery($sql, $params)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ->fetchAllAssociativeIndexed();
 
         $tableOptions = [];

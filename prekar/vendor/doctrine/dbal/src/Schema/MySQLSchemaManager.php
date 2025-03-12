@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
@@ -13,12 +14,37 @@ use Doctrine\Deprecations\Deprecation;
 
 use function array_change_key_case;
 use function array_shift;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
+use Doctrine\DBAL\Platforms\MariaDBPlatform;
+use Doctrine\DBAL\Platforms\MySQL;
+use Doctrine\DBAL\Platforms\MySQL\CharsetMetadataProvider\CachingCharsetMetadataProvider;
+use Doctrine\DBAL\Platforms\MySQL\CharsetMetadataProvider\ConnectionCharsetMetadataProvider;
+use Doctrine\DBAL\Platforms\MySQL\CollationMetadataProvider\CachingCollationMetadataProvider;
+use Doctrine\DBAL\Platforms\MySQL\CollationMetadataProvider\ConnectionCollationMetadataProvider;
+use Doctrine\DBAL\Platforms\MySQL\DefaultTableOptions;
+use Doctrine\DBAL\Result;
+use Doctrine\DBAL\Types\Type;
+
+use function array_change_key_case;
+use function array_map;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function assert;
 use function explode;
 use function implode;
 use function is_string;
 use function preg_match;
+<<<<<<< HEAD
 use function strpos;
+=======
+use function preg_match_all;
+use function str_contains;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtok;
 use function strtolower;
 use function strtr;
@@ -50,17 +76,29 @@ class MySQLSchemaManager extends AbstractSchemaManager
         "''" => "'",
     ];
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function listTableNames()
     {
         return $this->doListTableNames();
+=======
+    private ?DefaultTableOptions $defaultTableOptions = null;
+
+    /**
+     * {@inheritDoc}
+     */
+    protected function _getPortableTableDefinition(array $table): string
+    {
+        return $table['TABLE_NAME'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function listTables()
     {
         return $this->doListTables();
@@ -111,6 +149,9 @@ class MySQLSchemaManager extends AbstractSchemaManager
      * {@inheritDoc}
      */
     protected function _getPortableViewDefinition($view)
+=======
+    protected function _getPortableViewDefinition(array $view): View
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new View($view['TABLE_NAME'], $view['VIEW_DEFINITION']);
     }
@@ -118,6 +159,7 @@ class MySQLSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableDefinition($table)
     {
         return array_shift($table);
@@ -127,6 +169,9 @@ class MySQLSchemaManager extends AbstractSchemaManager
      * {@inheritDoc}
      */
     protected function _getPortableTableIndexesList($tableIndexes, $tableName = null)
+=======
+    protected function _getPortableTableIndexesList(array $tableIndexes, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         foreach ($tableIndexes as $k => $v) {
             $v = array_change_key_case($v, CASE_LOWER);
@@ -136,14 +181,24 @@ class MySQLSchemaManager extends AbstractSchemaManager
                 $v['primary'] = false;
             }
 
+<<<<<<< HEAD
             if (strpos($v['index_type'], 'FULLTEXT') !== false) {
                 $v['flags'] = ['FULLTEXT'];
             } elseif (strpos($v['index_type'], 'SPATIAL') !== false) {
+=======
+            if (str_contains($v['index_type'], 'FULLTEXT')) {
+                $v['flags'] = ['FULLTEXT'];
+            } elseif (str_contains($v['index_type'], 'SPATIAL')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $v['flags'] = ['SPATIAL'];
             }
 
             // Ignore prohibited prefix `length` for spatial index
+<<<<<<< HEAD
             if (strpos($v['index_type'], 'SPATIAL') === false) {
+=======
+            if (! str_contains($v['index_type'], 'SPATIAL')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $v['length'] = isset($v['sub_part']) ? (int) $v['sub_part'] : null;
             }
 
@@ -156,7 +211,11 @@ class MySQLSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableDatabaseDefinition($database)
+=======
+    protected function _getPortableDatabaseDefinition(array $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $database['Database'];
     }
@@ -164,7 +223,11 @@ class MySQLSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableColumnDefinition($tableColumn)
+=======
+    protected function _getPortableTableColumnDefinition(array $tableColumn): Column
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableColumn = array_change_key_case($tableColumn, CASE_LOWER);
 
@@ -174,12 +237,17 @@ class MySQLSchemaManager extends AbstractSchemaManager
 
         $length = $tableColumn['length'] ?? strtok('(), ');
 
+<<<<<<< HEAD
         $fixed = null;
+=======
+        $fixed = false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if (! isset($tableColumn['name'])) {
             $tableColumn['name'] = '';
         }
 
+<<<<<<< HEAD
         $scale     = null;
         $precision = null;
 
@@ -190,6 +258,14 @@ class MySQLSchemaManager extends AbstractSchemaManager
             $type                   = $this->extractDoctrineTypeFromComment($tableColumn['comment'], $type);
             $tableColumn['comment'] = $this->removeDoctrineTypeFromComment($tableColumn['comment'], $type);
         }
+=======
+        $scale     = 0;
+        $precision = null;
+
+        $type = $this->platform->getDoctrineTypeMapping($dbType);
+
+        $values = [];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         switch ($dbType) {
             case 'char':
@@ -209,8 +285,13 @@ class MySQLSchemaManager extends AbstractSchemaManager
                         $match,
                     ) === 1
                 ) {
+<<<<<<< HEAD
                     $precision = $match[1];
                     $scale     = $match[2];
+=======
+                    $precision = (int) $match[1];
+                    $scale     = (int) $match[2];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     $length    = null;
                 }
 
@@ -249,16 +330,28 @@ class MySQLSchemaManager extends AbstractSchemaManager
             case 'year':
                 $length = null;
                 break;
+<<<<<<< HEAD
         }
 
         if ($this->_platform instanceof MariaDb1027Platform) {
             $columnDefault = $this->getMariaDb1027ColumnDefault($this->_platform, $tableColumn['default']);
+=======
+
+            case 'enum':
+                $values = $this->parseEnumExpression($tableColumn['type']);
+                break;
+        }
+
+        if ($this->platform instanceof MariaDBPlatform) {
+            $columnDefault = $this->getMariaDBColumnDefault($this->platform, $tableColumn['default']);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } else {
             $columnDefault = $tableColumn['default'];
         }
 
         $options = [
             'length'        => $length !== null ? (int) $length : null,
+<<<<<<< HEAD
             'unsigned'      => strpos($tableColumn['type'], 'unsigned') !== false,
             'fixed'         => (bool) $fixed,
             'default'       => $columnDefault,
@@ -274,6 +367,20 @@ class MySQLSchemaManager extends AbstractSchemaManager
         if ($scale !== null && $precision !== null) {
             $options['scale']     = (int) $scale;
             $options['precision'] = (int) $precision;
+=======
+            'unsigned'      => str_contains($tableColumn['type'], 'unsigned'),
+            'fixed'         => $fixed,
+            'default'       => $columnDefault,
+            'notnull'       => $tableColumn['null'] !== 'YES',
+            'scale'         => $scale,
+            'precision'     => $precision,
+            'autoincrement' => str_contains($tableColumn['extra'], 'auto_increment'),
+            'values'        => $values,
+        ];
+
+        if (isset($tableColumn['comment'])) {
+            $options['comment'] = $tableColumn['comment'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $column = new Column($tableColumn['field'], Type::getType($type), $options);
@@ -286,6 +393,7 @@ class MySQLSchemaManager extends AbstractSchemaManager
             $column->setPlatformOption('collation', $tableColumn['collation']);
         }
 
+<<<<<<< HEAD
         if (isset($tableColumn['declarationMismatch'])) {
             $column->setPlatformOption('declarationMismatch', $tableColumn['declarationMismatch']);
         }
@@ -319,6 +427,21 @@ class MySQLSchemaManager extends AbstractSchemaManager
         $expectedDbType = strtok($expectedDbType, '(), ');
 
         return $expectedDbType === false ? '' : $expectedDbType;
+=======
+        return $column;
+    }
+
+    /** @return list<string> */
+    private function parseEnumExpression(string $expression): array
+    {
+        $result = preg_match_all("/'([^']*(?:''[^']*)*)'/", $expression, $matches);
+        assert($result !== false);
+
+        return array_map(
+            static fn (string $match): string => strtr($match, ["''" => "'"]),
+            $matches[1],
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -337,7 +460,11 @@ class MySQLSchemaManager extends AbstractSchemaManager
      *
      * @param string|null $columnDefault default value as stored in information_schema for MariaDB >= 10.2.7
      */
+<<<<<<< HEAD
     private function getMariaDb1027ColumnDefault(MariaDb1027Platform $platform, ?string $columnDefault): ?string
+=======
+    private function getMariaDBColumnDefault(MariaDBPlatform $platform, ?string $columnDefault): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($columnDefault === 'NULL' || $columnDefault === null) {
             return null;
@@ -347,6 +474,7 @@ class MySQLSchemaManager extends AbstractSchemaManager
             return strtr($matches[1], self::MARIADB_ESCAPE_SEQUENCES);
         }
 
+<<<<<<< HEAD
         switch ($columnDefault) {
             case 'current_timestamp()':
                 return $platform->getCurrentTimestampSQL();
@@ -359,12 +487,24 @@ class MySQLSchemaManager extends AbstractSchemaManager
         }
 
         return $columnDefault;
+=======
+        return match ($columnDefault) {
+            'current_timestamp()' => $platform->getCurrentTimestampSQL(),
+            'curdate()' => $platform->getCurrentDateSQL(),
+            'curtime()' => $platform->getCurrentTimeSQL(),
+            default => $columnDefault,
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeysList($tableForeignKeys)
+=======
+    protected function _getPortableTableForeignKeysList(array $tableForeignKeys): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $list = [];
         foreach ($tableForeignKeys as $value) {
@@ -398,7 +538,11 @@ class MySQLSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeyDefinition($tableForeignKey): ForeignKeyConstraint
+=======
+    protected function _getPortableTableForeignKeyDefinition(array $tableForeignKey): ForeignKeyConstraint
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new ForeignKeyConstraint(
             $tableForeignKey['local'],
@@ -412,6 +556,7 @@ class MySQLSchemaManager extends AbstractSchemaManager
         );
     }
 
+<<<<<<< HEAD
     public function createComparator(): Comparator
     {
         return new MySQL\Comparator(
@@ -419,6 +564,20 @@ class MySQLSchemaManager extends AbstractSchemaManager
             new CachingCollationMetadataProvider(
                 new ConnectionCollationMetadataProvider($this->_conn),
             ),
+=======
+    /** @throws Exception */
+    public function createComparator(): Comparator
+    {
+        return new MySQL\Comparator(
+            $this->platform,
+            new CachingCharsetMetadataProvider(
+                new ConnectionCharsetMetadataProvider($this->connection),
+            ),
+            new CachingCollationMetadataProvider(
+                new ConnectionCollationMetadataProvider($this->connection),
+            ),
+            $this->getDefaultTableOptions(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -432,13 +591,21 @@ WHERE TABLE_SCHEMA = ?
 ORDER BY TABLE_NAME
 SQL;
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, [$databaseName]);
+=======
+        return $this->connection->executeQuery($sql, [$databaseName]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectTableColumns(string $databaseName, ?string $tableName = null): Result
     {
+<<<<<<< HEAD
         // @todo 4.0 - call getColumnTypeSQLSnippet() instead
         [$columnTypeSQL, $joinCheckConstraintSQL] = $this->_platform->getColumnTypeSQLSnippets('c', $databaseName);
+=======
+        $columnTypeSQL = $this->platform->getColumnTypeSQLSnippet('c', $databaseName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $sql = 'SELECT';
 
@@ -459,7 +626,10 @@ SQL;
 FROM information_schema.COLUMNS c
     INNER JOIN information_schema.TABLES t
         ON t.TABLE_NAME = c.TABLE_NAME
+<<<<<<< HEAD
     $joinCheckConstraintSQL
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 SQL;
 
         // The schema name is passed multiple times as a literal in the WHERE clause instead of using a JOIN condition
@@ -475,7 +645,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY ORDINAL_POSITION';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result
@@ -505,7 +679,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY SEQ_IN_INDEX';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result
@@ -521,6 +699,7 @@ SQL;
             k.COLUMN_NAME,
             k.REFERENCED_TABLE_NAME,
             k.REFERENCED_COLUMN_NAME,
+<<<<<<< HEAD
             k.ORDINAL_POSITION /*!50116,
             c.UPDATE_RULE,
             c.DELETE_RULE */
@@ -528,6 +707,15 @@ FROM information_schema.key_column_usage k /*!50116
 INNER JOIN information_schema.referential_constraints c
 ON c.CONSTRAINT_NAME = k.CONSTRAINT_NAME
 AND c.TABLE_NAME = k.TABLE_NAME */
+=======
+            k.ORDINAL_POSITION,
+            c.UPDATE_RULE,
+            c.DELETE_RULE
+FROM information_schema.key_column_usage k
+INNER JOIN information_schema.referential_constraints c
+ON c.CONSTRAINT_NAME = k.CONSTRAINT_NAME
+AND c.TABLE_NAME = k.TABLE_NAME
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 SQL;
 
         $conditions = ['k.TABLE_SCHEMA = ?'];
@@ -538,6 +726,7 @@ SQL;
             $params[]     = $tableName;
         }
 
+<<<<<<< HEAD
         $conditions[] = 'k.REFERENCED_COLUMN_NAME IS NOT NULL';
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions)
@@ -550,6 +739,19 @@ SQL;
             . ' ORDER BY k.ORDINAL_POSITION';
 
         return $this->_conn->executeQuery($sql, $params);
+=======
+        // The schema name is passed multiple times in the WHERE clause instead of using a JOIN condition
+        // in order to avoid performance issues on MySQL older than 8.0 and the corresponding MariaDB versions
+        // caused by https://bugs.mysql.com/bug.php?id=81347
+        $conditions[] = 'c.CONSTRAINT_SCHEMA = ?';
+        $params[]     = $databaseName;
+
+        $conditions[] = 'k.REFERENCED_COLUMN_NAME IS NOT NULL';
+
+        $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY k.ORDINAL_POSITION';
+
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -557,7 +759,11 @@ SQL;
      */
     protected function fetchTableOptionsByTable(string $databaseName, ?string $tableName = null): array
     {
+<<<<<<< HEAD
         $sql = $this->_platform->fetchTableOptionsByTable($tableName !== null);
+=======
+        $sql = $this->platform->fetchTableOptionsByTable($tableName !== null);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $params = [$databaseName];
         if ($tableName !== null) {
@@ -565,7 +771,11 @@ SQL;
         }
 
         /** @var array<string,array<string,mixed>> $metadata */
+<<<<<<< HEAD
         $metadata = $this->_conn->executeQuery($sql, $params)
+=======
+        $metadata = $this->connection->executeQuery($sql, $params)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ->fetchAllAssociativeIndexed();
 
         $tableOptions = [];
@@ -585,7 +795,11 @@ SQL;
         return $tableOptions;
     }
 
+<<<<<<< HEAD
     /** @return string[]|true[] */
+=======
+    /** @return array<string, string>|array<string, true> */
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     private function parseCreateOptions(?string $string): array
     {
         $options = [];
@@ -602,4 +816,23 @@ SQL;
 
         return $options;
     }
+<<<<<<< HEAD
+=======
+
+    /** @throws Exception */
+    private function getDefaultTableOptions(): DefaultTableOptions
+    {
+        if ($this->defaultTableOptions === null) {
+            $row = $this->connection->fetchNumeric(
+                'SELECT @@character_set_database, @@collation_database',
+            );
+
+            assert($row !== false);
+
+            $this->defaultTableOptions = new DefaultTableOptions(...$row);
+        }
+
+        return $this->defaultTableOptions;
+    }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

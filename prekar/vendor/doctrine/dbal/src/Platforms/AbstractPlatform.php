@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\Common\EventManager;
@@ -21,6 +22,27 @@ use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\ColumnDiff;
 use Doctrine\DBAL\Schema\Constraint;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Exception\InvalidArgumentException;
+use Doctrine\DBAL\Exception\InvalidColumnDeclaration;
+use Doctrine\DBAL\Exception\InvalidColumnType;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnLengthRequired;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnPrecisionRequired;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnScaleRequired;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnValuesRequired;
+use Doctrine\DBAL\LockMode;
+use Doctrine\DBAL\Platforms\Exception\NoColumnsSpecifiedForTable;
+use Doctrine\DBAL\Platforms\Exception\NotSupported;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Schema\AbstractSchemaManager;
+use Doctrine\DBAL\Schema\Column;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\ForeignKeyConstraint;
 use Doctrine\DBAL\Schema\Identifier;
 use Doctrine\DBAL\Schema\Index;
@@ -30,6 +52,7 @@ use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\Schema\UniqueConstraint;
 use Doctrine\DBAL\SQL\Builder\DefaultSelectSQLBuilder;
+<<<<<<< HEAD
 use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
 use Doctrine\DBAL\SQL\Parser;
 use Doctrine\DBAL\TransactionIsolationLevel;
@@ -38,6 +61,16 @@ use Doctrine\DBAL\Types\Type;
 use Doctrine\Deprecations\Deprecation;
 use InvalidArgumentException;
 use UnexpectedValueException;
+=======
+use Doctrine\DBAL\SQL\Builder\DefaultUnionSQLBuilder;
+use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
+use Doctrine\DBAL\SQL\Builder\UnionSQLBuilder;
+use Doctrine\DBAL\SQL\Parser;
+use Doctrine\DBAL\TransactionIsolationLevel;
+use Doctrine\DBAL\Types;
+use Doctrine\DBAL\Types\Exception\TypeNotFound;
+use Doctrine\DBAL\Types\Type;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function addcslashes;
 use function array_map;
@@ -47,13 +80,17 @@ use function array_values;
 use function assert;
 use function count;
 use function explode;
+<<<<<<< HEAD
 use function func_get_arg;
 use function func_get_args;
 use function func_num_args;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function implode;
 use function in_array;
 use function is_array;
 use function is_bool;
+<<<<<<< HEAD
 use function is_int;
 use function is_string;
 use function preg_quote;
@@ -62,6 +99,20 @@ use function sprintf;
 use function str_replace;
 use function strlen;
 use function strpos;
+=======
+use function is_float;
+use function is_int;
+use function is_string;
+use function key;
+use function max;
+use function mb_strlen;
+use function preg_quote;
+use function preg_replace;
+use function sprintf;
+use function str_contains;
+use function str_replace;
+use function strlen;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtolower;
 use function strtoupper;
 
@@ -74,6 +125,7 @@ use function strtoupper;
  */
 abstract class AbstractPlatform
 {
+<<<<<<< HEAD
     public const CREATE_INDEXES = 1;
 
     public const CREATE_FOREIGNKEYS = 2;
@@ -150,47 +202,83 @@ abstract class AbstractPlatform
 
         return $this->_eventManager;
     }
+=======
+    /** @deprecated */
+    public const CREATE_INDEXES = 1;
+
+    /** @deprecated */
+    public const CREATE_FOREIGNKEYS = 2;
+
+    /** @var string[]|null */
+    protected ?array $doctrineTypeMapping = null;
+
+    /**
+     * Holds the KeywordList instance for the current platform.
+     */
+    protected ?KeywordList $_keywords = null;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL snippet that declares a boolean column.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     abstract public function getBooleanTypeDeclarationSQL(array $column);
+=======
+     */
+    abstract public function getBooleanTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL snippet that declares a 4 byte integer column.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     abstract public function getIntegerTypeDeclarationSQL(array $column);
+=======
+     */
+    abstract public function getIntegerTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL snippet that declares an 8 byte integer column.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     abstract public function getBigIntTypeDeclarationSQL(array $column);
+=======
+     */
+    abstract public function getBigIntTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL snippet that declares a 2 byte integer column.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     abstract public function getSmallIntTypeDeclarationSQL(array $column);
+=======
+     */
+    abstract public function getSmallIntTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL snippet that declares common properties of an integer column.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -202,6 +290,15 @@ abstract class AbstractPlatform
      * @return void
      */
     abstract protected function initializeDoctrineTypeMappings();
+=======
+     */
+    abstract protected function _getCommonIntegerTypeDeclarationSQL(array $column): string;
+
+    /**
+     * Lazy load Doctrine Type Mappings.
+     */
+    abstract protected function initializeDoctrineTypeMappings(): void;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Initializes Doctrine Type Mappings with the platform defaults
@@ -223,7 +320,11 @@ abstract class AbstractPlatform
      * Returns the SQL snippet used to declare a column that can
      * store characters in the ASCII character set
      *
+<<<<<<< HEAD
      * @param mixed[] $column
+=======
+     * @param array<string, mixed> $column The column definition.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function getAsciiStringTypeDeclarationSQL(array $column): string
     {
@@ -231,6 +332,7 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Returns the SQL snippet used to declare a VARCHAR column type.
      *
      * @deprecated Use {@link getStringTypeDeclarationSQL()} instead.
@@ -309,6 +411,68 @@ abstract class AbstractPlatform
         }
 
         return $this->getBinaryTypeDeclarationSQLSnippet($column['length'], $fixed, $lengthOmitted);
+=======
+     * Returns the SQL snippet used to declare a string column type.
+     *
+     * @param array<string, mixed> $column The column definition.
+     */
+    public function getStringTypeDeclarationSQL(array $column): string
+    {
+        $length = $column['length'] ?? null;
+
+        if (empty($column['fixed'])) {
+            try {
+                return $this->getVarcharTypeDeclarationSQLSnippet($length);
+            } catch (InvalidColumnType $e) {
+                throw InvalidColumnDeclaration::fromInvalidColumnType($column['name'], $e);
+            }
+        }
+
+        return $this->getCharTypeDeclarationSQLSnippet($length);
+    }
+
+    /**
+     * Returns the SQL snippet used to declare a binary string column type.
+     *
+     * @param array<string, mixed> $column The column definition.
+     */
+    public function getBinaryTypeDeclarationSQL(array $column): string
+    {
+        $length = $column['length'] ?? null;
+
+        try {
+            if (empty($column['fixed'])) {
+                return $this->getVarbinaryTypeDeclarationSQLSnippet($length);
+            }
+
+            return $this->getBinaryTypeDeclarationSQLSnippet($length);
+        } catch (InvalidColumnType $e) {
+            throw InvalidColumnDeclaration::fromInvalidColumnType($column['name'], $e);
+        }
+    }
+
+    /**
+     * Returns the SQL snippet to declare an ENUM column.
+     *
+     * Enum is a non-standard type that is especially popular in MySQL and MariaDB. By default, this method map to
+     * a simple VARCHAR field which allows us to deploy it on any platform, e.g. SQLite.
+     *
+     * @param array<string, mixed> $column
+     *
+     * @throws ColumnValuesRequired If the column definition does not contain any values.
+     */
+    public function getEnumDeclarationSQL(array $column): string
+    {
+        if (! isset($column['values']) || ! is_array($column['values']) || $column['values'] === []) {
+            throw ColumnValuesRequired::new($this, 'ENUM');
+        }
+
+        $length = count($column['values']) > 1
+            ? max(...array_map(mb_strlen(...), $column['values']))
+            : mb_strlen($column['values'][key($column['values'])]);
+
+        return $this->getStringTypeDeclarationSQL(['length' => $length]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -317,11 +481,17 @@ abstract class AbstractPlatform
      * By default this maps directly to a CHAR(36) and only maps to more
      * special datatypes when the underlying databases support this datatype.
      *
+<<<<<<< HEAD
      * @param mixed[] $column
      *
      * @return string
      */
     public function getGuidTypeDeclarationSQL(array $column)
+=======
+     * @param array<string, mixed> $column The column definition.
+     */
+    public function getGuidTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $column['length'] = 36;
         $column['fixed']  = true;
@@ -336,15 +506,21 @@ abstract class AbstractPlatform
      * special datatypes when the underlying databases support this datatype.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getJsonTypeDeclarationSQL(array $column)
+=======
+     */
+    public function getJsonTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getClobTypeDeclarationSQL($column);
     }
 
     /**
+<<<<<<< HEAD
      * @param int|false $length
      * @param bool      $fixed
      *
@@ -370,21 +546,86 @@ abstract class AbstractPlatform
     protected function getBinaryTypeDeclarationSQLSnippet($length, $fixed/*, $lengthOmitted = false*/)
     {
         throw Exception::notSupported('BINARY/VARBINARY column types are not supported by this platform.');
+=======
+     * @param int|null $length The length of the column in characters
+     *                         or NULL if the length should be omitted.
+     */
+    protected function getCharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        $sql = 'CHAR';
+
+        if ($length !== null) {
+            $sql .= sprintf('(%d)', $length);
+        }
+
+        return $sql;
+    }
+
+    /**
+     * @param int|null $length The length of the column in characters
+     *                         or NULL if the length should be omitted.
+     */
+    protected function getVarcharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        if ($length === null) {
+            throw ColumnLengthRequired::new($this, 'VARCHAR');
+        }
+
+        return sprintf('VARCHAR(%d)', $length);
+    }
+
+    /**
+     * Returns the SQL snippet used to declare a fixed length binary column type.
+     *
+     * @param int|null $length The length of the column in bytes
+     *                         or NULL if the length should be omitted.
+     */
+    protected function getBinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        $sql = 'BINARY';
+
+        if ($length !== null) {
+            $sql .= sprintf('(%d)', $length);
+        }
+
+        return $sql;
+    }
+
+    /**
+     * Returns the SQL snippet used to declare a variable length binary column type.
+     *
+     * @param int|null $length The length of the column in bytes
+     *                         or NULL if the length should be omitted.
+     */
+    protected function getVarbinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        if ($length === null) {
+            throw ColumnLengthRequired::new($this, 'VARBINARY');
+        }
+
+        return sprintf('VARBINARY(%d)', $length);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet used to declare a CLOB column type.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     abstract public function getClobTypeDeclarationSQL(array $column);
+=======
+     */
+    abstract public function getClobTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL Snippet used to declare a BLOB column type.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -398,10 +639,15 @@ abstract class AbstractPlatform
      * @return string
      */
     abstract public function getName();
+=======
+     */
+    abstract public function getBlobTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Registers a doctrine type to be used in conjunction with a column type of this platform.
      *
+<<<<<<< HEAD
      * @param string $dbType
      * @param string $doctrineType
      *
@@ -410,17 +656,27 @@ abstract class AbstractPlatform
      * @throws Exception If the type is not found.
      */
     public function registerDoctrineTypeMapping($dbType, $doctrineType)
+=======
+     * @throws Exception If the type is not found.
+     */
+    public function registerDoctrineTypeMapping(string $dbType, string $doctrineType): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->doctrineTypeMapping === null) {
             $this->initializeAllDoctrineTypeMappings();
         }
 
         if (! Types\Type::hasType($doctrineType)) {
+<<<<<<< HEAD
             throw Exception::typeNotFound($doctrineType);
+=======
+            throw TypeNotFound::new($doctrineType);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $dbType                             = strtolower($dbType);
         $this->doctrineTypeMapping[$dbType] = $doctrineType;
+<<<<<<< HEAD
 
         $doctrineType = Type::getType($doctrineType);
 
@@ -429,10 +685,13 @@ abstract class AbstractPlatform
         }
 
         $this->markDoctrineTypeCommented($doctrineType);
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Gets the Doctrine type that is mapped for the given database column type.
+<<<<<<< HEAD
      *
      * @param string $dbType
      *
@@ -441,6 +700,10 @@ abstract class AbstractPlatform
      * @throws Exception
      */
     public function getDoctrineTypeMapping($dbType)
+=======
+     */
+    public function getDoctrineTypeMapping(string $dbType): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->doctrineTypeMapping === null) {
             $this->initializeAllDoctrineTypeMappings();
@@ -449,9 +712,17 @@ abstract class AbstractPlatform
         $dbType = strtolower($dbType);
 
         if (! isset($this->doctrineTypeMapping[$dbType])) {
+<<<<<<< HEAD
             throw new Exception(
                 'Unknown database type ' . $dbType . ' requested, ' . static::class . ' may not support it.',
             );
+=======
+            throw new InvalidArgumentException(sprintf(
+                'Unknown database type "%s" requested, %s may not support it.',
+                $dbType,
+                static::class,
+            ));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->doctrineTypeMapping[$dbType];
@@ -459,12 +730,17 @@ abstract class AbstractPlatform
 
     /**
      * Checks if a database type is currently supported by this platform.
+<<<<<<< HEAD
      *
      * @param string $dbType
      *
      * @return bool
      */
     public function hasDoctrineTypeMappingFor($dbType)
+=======
+     */
+    public function hasDoctrineTypeMappingFor(string $dbType): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->doctrineTypeMapping === null) {
             $this->initializeAllDoctrineTypeMappings();
@@ -476,6 +752,7 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Initializes the Doctrine Type comments instance variable for in_array() checks.
      *
      * @deprecated This API will be removed in Doctrine DBAL 4.0.
@@ -893,11 +1170,19 @@ abstract class AbstractPlatform
         );
 
         return 'MD5(' . $column . ')';
+=======
+     * Returns the regular expression operator.
+     */
+    public function getRegexpExpression(): string
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet to get the length of a text column in characters.
      *
+<<<<<<< HEAD
      * @param string $column
      *
      * @return string
@@ -959,12 +1244,31 @@ abstract class AbstractPlatform
     public function getModExpression($expression1, $expression2)
     {
         return 'MOD(' . $expression1 . ', ' . $expression2 . ')';
+=======
+     * @param string $string SQL expression producing the string.
+     */
+    public function getLengthExpression(string $string): string
+    {
+        return 'LENGTH(' . $string . ')';
+    }
+
+    /**
+     * Returns the SQL snippet to get the remainder of the operation of division of dividend by divisor.
+     *
+     * @param string $dividend SQL expression producing the dividend.
+     * @param string $divisor  SQL expression producing the divisor.
+     */
+    public function getModExpression(string $dividend, string $divisor): string
+    {
+        return 'MOD(' . $dividend . ', ' . $divisor . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet to trim a string.
      *
      * @param string      $str  The expression to apply the trim to.
+<<<<<<< HEAD
      * @param int         $mode The position of the trim (leading/trailing/both).
      * @param string|bool $char The char to trim, has to be quoted already. Defaults to space.
      *
@@ -1321,12 +1625,90 @@ abstract class AbstractPlatform
         );
 
         return 'COS(' . $value . ')';
+=======
+     * @param TrimMode    $mode The position of the trim.
+     * @param string|null $char The char to trim, has to be quoted already. Defaults to space.
+     */
+    public function getTrimExpression(
+        string $str,
+        TrimMode $mode = TrimMode::UNSPECIFIED,
+        ?string $char = null,
+    ): string {
+        $tokens = [];
+
+        switch ($mode) {
+            case TrimMode::UNSPECIFIED:
+                break;
+
+            case TrimMode::LEADING:
+                $tokens[] = 'LEADING';
+                break;
+
+            case TrimMode::TRAILING:
+                $tokens[] = 'TRAILING';
+                break;
+
+            case TrimMode::BOTH:
+                $tokens[] = 'BOTH';
+                break;
+        }
+
+        if ($char !== null) {
+            $tokens[] = $char;
+        }
+
+        if (count($tokens) > 0) {
+            $tokens[] = 'FROM';
+        }
+
+        $tokens[] = $str;
+
+        return sprintf('TRIM(%s)', implode(' ', $tokens));
+    }
+
+    /**
+     * Returns the SQL snippet to get the position of the first occurrence of the substring in the string.
+     *
+     * @param string      $string    SQL expression producing the string to locate the substring in.
+     * @param string      $substring SQL expression producing the substring to locate.
+     * @param string|null $start     SQL expression producing the position to start at.
+     *                               Defaults to the beginning of the string.
+     */
+    abstract public function getLocateExpression(string $string, string $substring, ?string $start = null): string;
+
+    /**
+     * Returns an SQL snippet to get a substring inside the string.
+     *
+     * Note: Not SQL92, but common functionality.
+     *
+     * @param string      $string SQL expression producing the string from which a substring should be extracted.
+     * @param string      $start  SQL expression producing the position to start at,
+     * @param string|null $length SQL expression producing the length of the substring portion to be returned.
+     *                            By default, the entire substring is returned.
+     */
+    public function getSubstringExpression(string $string, string $start, ?string $length = null): string
+    {
+        if ($length === null) {
+            return sprintf('SUBSTRING(%s FROM %s)', $string, $start);
+        }
+
+        return sprintf('SUBSTRING(%s FROM %s FOR %s)', $string, $start, $length);
+    }
+
+    /**
+     * Returns a SQL snippet to concatenate the given strings.
+     */
+    public function getConcatExpression(string ...$string): string
+    {
+        return implode(' || ', $string);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to calculate the difference in days between the two passed dates.
      *
      * Computes diff = date1 - date2.
+<<<<<<< HEAD
      *
      * @param string $date1
      * @param string $date2
@@ -1339,10 +1721,15 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract public function getDateDiffExpression(string $date1, string $date2): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the SQL to add the number of given seconds to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $seconds
      *
@@ -1360,12 +1747,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date    SQL expression producing the date.
+     * @param string $seconds SQL expression producing the number of seconds.
+     */
+    public function getDateAddSecondsExpression(string $date, string $seconds): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $seconds, DateIntervalUnit::SECOND);
     }
 
     /**
      * Returns the SQL to subtract the number of given seconds from a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $seconds
      *
@@ -1383,12 +1778,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date    SQL expression producing the date.
+     * @param string $seconds SQL expression producing the number of seconds.
+     */
+    public function getDateSubSecondsExpression(string $date, string $seconds): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $seconds, DateIntervalUnit::SECOND);
     }
 
     /**
      * Returns the SQL to add the number of given minutes to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $minutes
      *
@@ -1406,12 +1809,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date    SQL expression producing the date.
+     * @param string $minutes SQL expression producing the number of minutes.
+     */
+    public function getDateAddMinutesExpression(string $date, string $minutes): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $minutes, DateIntervalUnit::MINUTE);
     }
 
     /**
      * Returns the SQL to subtract the number of given minutes from a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $minutes
      *
@@ -1429,12 +1840,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date    SQL expression producing the date.
+     * @param string $minutes SQL expression producing the number of minutes.
+     */
+    public function getDateSubMinutesExpression(string $date, string $minutes): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $minutes, DateIntervalUnit::MINUTE);
     }
 
     /**
      * Returns the SQL to add the number of given hours to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $hours
      *
@@ -1452,12 +1871,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $hours SQL expression producing the number of hours.
+     */
+    public function getDateAddHourExpression(string $date, string $hours): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $hours, DateIntervalUnit::HOUR);
     }
 
     /**
      * Returns the SQL to subtract the number of given hours to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $hours
      *
@@ -1475,12 +1902,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $hours SQL expression producing the number of hours.
+     */
+    public function getDateSubHourExpression(string $date, string $hours): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $hours, DateIntervalUnit::HOUR);
     }
 
     /**
      * Returns the SQL to add the number of given days to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $days
      *
@@ -1498,12 +1933,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date SQL expression producing the date.
+     * @param string $days SQL expression producing the number of days.
+     */
+    public function getDateAddDaysExpression(string $date, string $days): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $days, DateIntervalUnit::DAY);
     }
 
     /**
      * Returns the SQL to subtract the number of given days to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $days
      *
@@ -1521,12 +1964,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date SQL expression producing the date.
+     * @param string $days SQL expression producing the number of days.
+     */
+    public function getDateSubDaysExpression(string $date, string $days): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $days, DateIntervalUnit::DAY);
     }
 
     /**
      * Returns the SQL to add the number of given weeks to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $weeks
      *
@@ -1544,12 +1995,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $weeks SQL expression producing the number of weeks.
+     */
+    public function getDateAddWeeksExpression(string $date, string $weeks): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $weeks, DateIntervalUnit::WEEK);
     }
 
     /**
      * Returns the SQL to subtract the number of given weeks from a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $weeks
      *
@@ -1567,12 +2026,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $weeks SQL expression producing the number of weeks.
+     */
+    public function getDateSubWeeksExpression(string $date, string $weeks): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $weeks, DateIntervalUnit::WEEK);
     }
 
     /**
      * Returns the SQL to add the number of given months to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $months
      *
@@ -1590,12 +2057,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date   SQL expression producing the date.
+     * @param string $months SQL expression producing the number of months.
+     */
+    public function getDateAddMonthExpression(string $date, string $months): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $months, DateIntervalUnit::MONTH);
     }
 
     /**
      * Returns the SQL to subtract the number of given months to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $months
      *
@@ -1613,12 +2088,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date   SQL expression producing the date.
+     * @param string $months SQL expression producing the number of months.
+     */
+    public function getDateSubMonthExpression(string $date, string $months): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $months, DateIntervalUnit::MONTH);
     }
 
     /**
      * Returns the SQL to add the number of given quarters to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $quarters
      *
@@ -1636,12 +2119,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date     SQL expression producing the date.
+     * @param string $quarters SQL expression producing the number of quarters.
+     */
+    public function getDateAddQuartersExpression(string $date, string $quarters): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $quarters, DateIntervalUnit::QUARTER);
     }
 
     /**
      * Returns the SQL to subtract the number of given quarters from a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $quarters
      *
@@ -1659,12 +2150,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date     SQL expression producing the date.
+     * @param string $quarters SQL expression producing the number of quarters.
+     */
+    public function getDateSubQuartersExpression(string $date, string $quarters): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $quarters, DateIntervalUnit::QUARTER);
     }
 
     /**
      * Returns the SQL to add the number of given years to a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $years
      *
@@ -1682,12 +2181,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $years SQL expression producing the number of years.
+     */
+    public function getDateAddYearsExpression(string $date, string $years): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '+', $years, DateIntervalUnit::YEAR);
     }
 
     /**
      * Returns the SQL to subtract the number of given years from a date.
      *
+<<<<<<< HEAD
      * @param string     $date
      * @param int|string $years
      *
@@ -1705,12 +2212,20 @@ abstract class AbstractPlatform
             );
         }
 
+=======
+     * @param string $date  SQL expression producing the date.
+     * @param string $years SQL expression producing the number of years.
+     */
+    public function getDateSubYearsExpression(string $date, string $years): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDateArithmeticIntervalExpression($date, '-', $years, DateIntervalUnit::YEAR);
     }
 
     /**
      * Returns the SQL for a date arithmetic expression.
      *
+<<<<<<< HEAD
      * @param string     $date     The column or literal representing a date
      *                                     to perform the arithmetic operation on.
      * @param string     $operator The arithmetic operator (+ or -).
@@ -1726,6 +2241,20 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     * @param string           $date     SQL expression representing a date to perform the arithmetic operation on.
+     * @param string           $operator The arithmetic operator (+ or -).
+     * @param string           $interval SQL expression representing the value of the interval that shall be calculated
+     *                                   into the date.
+     * @param DateIntervalUnit $unit     The unit of the interval that shall be calculated into the date.
+     */
+    abstract protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Generates the SQL expression which represents the given date interval multiplied by a number
@@ -1741,12 +2270,19 @@ abstract class AbstractPlatform
     /**
      * Returns the SQL bit AND comparison expression.
      *
+<<<<<<< HEAD
      * @param string $value1
      * @param string $value2
      *
      * @return string
      */
     public function getBitAndComparisonExpression($value1, $value2)
+=======
+     * @param string $value1 SQL expression producing the first value.
+     * @param string $value2 SQL expression producing the second value.
+     */
+    public function getBitAndComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '(' . $value1 . ' & ' . $value2 . ')';
     }
@@ -1754,12 +2290,19 @@ abstract class AbstractPlatform
     /**
      * Returns the SQL bit OR comparison expression.
      *
+<<<<<<< HEAD
      * @param string $value1
      * @param string $value2
      *
      * @return string
      */
     public function getBitOrComparisonExpression($value1, $value2)
+=======
+     * @param string $value1 SQL expression producing the first value.
+     * @param string $value2 SQL expression producing the second value.
+     */
+    public function getBitOrComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '(' . $value1 . ' | ' . $value2 . ')';
     }
@@ -1770,6 +2313,7 @@ abstract class AbstractPlatform
     abstract public function getCurrentDatabaseExpression(): string;
 
     /**
+<<<<<<< HEAD
      * Returns the FOR UPDATE expression.
      *
      * @deprecated This API is not portable. Use {@link QueryBuilder::forUpdate()}` instead.
@@ -1789,10 +2333,13 @@ abstract class AbstractPlatform
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Honors that some SQL vendors such as MsSql use table hints for locking instead of the
      * ANSI SQL FOR UPDATE specification.
      *
      * @param string $fromClause The FROM clause to append the hint for the given lock mode to
+<<<<<<< HEAD
      * @param int    $lockMode   One of the Doctrine\DBAL\LockMode::* constants
      * @phpstan-param LockMode::* $lockMode
      */
@@ -1851,10 +2398,17 @@ abstract class AbstractPlatform
         );
 
         return $this->getForUpdateSQL();
+=======
+     */
+    public function appendLockHint(string $fromClause, LockMode $lockMode): string
+    {
+        return $fromClause;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet to drop an existing table.
+<<<<<<< HEAD
      *
      * @param Table|string $table
      *
@@ -1905,11 +2459,17 @@ abstract class AbstractPlatform
             }
         }
 
+=======
+     */
+    public function getDropTableSQL(string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'DROP TABLE ' . $table;
     }
 
     /**
      * Returns the SQL to safely drop a temporary table WITHOUT implicitly committing an open transaction.
+<<<<<<< HEAD
      *
      * @param Table|string $table
      *
@@ -1928,11 +2488,17 @@ abstract class AbstractPlatform
             $table = $table->getQuotedName($this);
         }
 
+=======
+     */
+    public function getDropTemporaryTableSQL(string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->getDropTableSQL($table);
     }
 
     /**
      * Returns the SQL to drop an index from a table.
+<<<<<<< HEAD
      *
      * @param Index|string      $index
      * @param Table|string|null $table
@@ -1959,12 +2525,19 @@ abstract class AbstractPlatform
         }
 
         return 'DROP INDEX ' . $index;
+=======
+     */
+    public function getDropIndexSQL(string $name, string $table): string
+    {
+        return 'DROP INDEX ' . $name;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to drop a constraint.
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+<<<<<<< HEAD
      *
      * @param Constraint|string $constraint
      * @param Table|string      $table
@@ -1999,10 +2572,17 @@ abstract class AbstractPlatform
         $table      = $table->getQuotedName($this);
 
         return 'ALTER TABLE ' . $table . ' DROP CONSTRAINT ' . $constraint;
+=======
+     */
+    protected function getDropConstraintSQL(string $name, string $table): string
+    {
+        return 'ALTER TABLE ' . $table . ' DROP CONSTRAINT ' . $name;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to drop a foreign key.
+<<<<<<< HEAD
      *
      * @param ForeignKeyConstraint|string $foreignKey
      * @param Table|string                $table
@@ -2037,6 +2617,11 @@ abstract class AbstractPlatform
         $foreignKey = $foreignKey->getQuotedName($this);
         $table      = $table->getQuotedName($this);
 
+=======
+     */
+    public function getDropForeignKeySQL(string $foreignKey, string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'ALTER TABLE ' . $table . ' DROP FOREIGN KEY ' . $foreignKey;
     }
 
@@ -2052,6 +2637,7 @@ abstract class AbstractPlatform
      * Returns the SQL statement(s) to create a table with the specified name, columns and constraints
      * on this platform.
      *
+<<<<<<< HEAD
      * @param int $createFlags
      * @phpstan-param int-mask-of<self::CREATE_*> $createFlags
      *
@@ -2091,6 +2677,13 @@ abstract class AbstractPlatform
             ($createFlags & self::CREATE_INDEXES) > 0,
             ($createFlags & self::CREATE_FOREIGNKEYS) > 0,
         );
+=======
+     * @return list<string> The list of SQL statements.
+     */
+    public function getCreateTableSQL(Table $table): array
+    {
+        return $this->buildCreateTableSQL($table, true);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function createSelectSQLBuilder(): SelectSQLBuilder
@@ -2098,10 +2691,19 @@ abstract class AbstractPlatform
         return new DefaultSelectSQLBuilder($this, 'FOR UPDATE', 'SKIP LOCKED');
     }
 
+<<<<<<< HEAD
+=======
+    public function createUnionSQLBuilder(): UnionSQLBuilder
+    {
+        return new DefaultUnionSQLBuilder($this);
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * @internal
      *
      * @return list<string>
+<<<<<<< HEAD
      *
      * @throws Exception
      */
@@ -2119,6 +2721,19 @@ abstract class AbstractPlatform
     {
         if (count($table->getColumns()) === 0) {
             throw Exception::noColumnsSpecifiedForTable($table->getName());
+=======
+     */
+    final protected function getCreateTableWithoutForeignKeysSQL(Table $table): array
+    {
+        return $this->buildCreateTableSQL($table, false);
+    }
+
+    /** @return list<string> */
+    private function buildCreateTableSQL(Table $table, bool $createForeignKeys): array
+    {
+        if (count($table->getColumns()) === 0) {
+            throw NoColumnsSpecifiedForTable::new($table->getName());
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $tableName                    = $table->getQuotedName($this);
@@ -2127,6 +2742,7 @@ abstract class AbstractPlatform
         $options['indexes']           = [];
         $options['primary']           = [];
 
+<<<<<<< HEAD
         if ($createIndexes) {
             foreach ($table->getIndexes() as $index) {
                 if (! $index->isPrimary()) {
@@ -2142,6 +2758,21 @@ abstract class AbstractPlatform
             foreach ($table->getUniqueConstraints() as $uniqueConstraint) {
                 $options['uniqueConstraints'][$uniqueConstraint->getQuotedName($this)] = $uniqueConstraint;
             }
+=======
+        foreach ($table->getIndexes() as $index) {
+            if (! $index->isPrimary()) {
+                $options['indexes'][] = $index;
+
+                continue;
+            }
+
+            $options['primary']       = $index->getQuotedColumns($this);
+            $options['primary_index'] = $index;
+        }
+
+        foreach ($table->getUniqueConstraints() as $uniqueConstraint) {
+            $options['uniqueConstraints'][] = $uniqueConstraint;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if ($createForeignKeys) {
@@ -2152,6 +2783,7 @@ abstract class AbstractPlatform
             }
         }
 
+<<<<<<< HEAD
         $columnSql = [];
         $columns   = [];
 
@@ -2178,12 +2810,18 @@ abstract class AbstractPlatform
                 }
             }
 
+=======
+        $columns = [];
+
+        foreach ($table->getColumns() as $column) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $columnData = $this->columnToArray($column);
 
             if (in_array($column->getName(), $options['primary'], true)) {
                 $columnData['primary'] = true;
             }
 
+<<<<<<< HEAD
             $columns[$columnData['name']] = $columnData;
         }
 
@@ -2202,6 +2840,9 @@ abstract class AbstractPlatform
             if ($eventArgs->isDefaultPrevented()) {
                 return array_merge($eventArgs->getSql(), $columnSql);
             }
+=======
+            $columns[] = $columnData;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $sql = $this->_getCreateTableSQL($tableName, $columns, $options);
@@ -2212,9 +2853,15 @@ abstract class AbstractPlatform
             }
 
             foreach ($table->getColumns() as $column) {
+<<<<<<< HEAD
                 $comment = $this->getColumnComment($column);
 
                 if ($comment === null || $comment === '') {
+=======
+                $comment = $column->getComment();
+
+                if ($comment === '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     continue;
                 }
 
@@ -2222,6 +2869,7 @@ abstract class AbstractPlatform
             }
         }
 
+<<<<<<< HEAD
         return array_merge($sql, $columnSql);
     }
 
@@ -2231,6 +2879,15 @@ abstract class AbstractPlatform
      * @return list<string>
      *
      * @throws Exception
+=======
+        return $sql;
+    }
+
+    /**
+     * @param array<Table> $tables
+     *
+     * @return list<string>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function getCreateTablesSQL(array $tables): array
     {
@@ -2253,7 +2910,11 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * @param list<Table> $tables
+=======
+     * @param array<Table> $tables
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return list<string>
      */
@@ -2277,13 +2938,18 @@ abstract class AbstractPlatform
         return $sql;
     }
 
+<<<<<<< HEAD
     protected function getCommentOnTableSQL(string $tableName, ?string $comment): string
+=======
+    protected function getCommentOnTableSQL(string $tableName, string $comment): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableName = new Identifier($tableName);
 
         return sprintf(
             'COMMENT ON TABLE %s IS %s',
             $tableName->getQuotedName($this),
+<<<<<<< HEAD
             $this->quoteStringLiteral((string) $comment),
         );
     }
@@ -2296,6 +2962,14 @@ abstract class AbstractPlatform
      * @return string
      */
     public function getCommentOnColumnSQL($tableName, $columnName, $comment)
+=======
+            $this->quoteStringLiteral($comment),
+        );
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getCommentOnColumnSQL(string $tableName, string $columnName, string $comment): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableName  = new Identifier($tableName);
         $columnName = new Identifier($columnName);
@@ -2304,13 +2978,18 @@ abstract class AbstractPlatform
             'COMMENT ON COLUMN %s.%s IS %s',
             $tableName->getQuotedName($this),
             $columnName->getQuotedName($this),
+<<<<<<< HEAD
             $this->quoteStringLiteral((string) $comment),
+=======
+            $this->quoteStringLiteral($comment),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Returns the SQL to create inline comment on a column.
      *
+<<<<<<< HEAD
      * @param string $comment
      *
      * @return string
@@ -2321,6 +3000,14 @@ abstract class AbstractPlatform
     {
         if (! $this->supportsInlineColumnComments()) {
             throw Exception::notSupported(__METHOD__);
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     */
+    public function getInlineColumnCommentSQL(string $comment): string
+    {
+        if (! $this->supportsInlineColumnComments()) {
+            throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return 'COMMENT ' . $this->quoteStringLiteral($comment);
@@ -2329,6 +3016,7 @@ abstract class AbstractPlatform
     /**
      * Returns the SQL used to create a table.
      *
+<<<<<<< HEAD
      * @param string    $name
      * @param mixed[][] $columns
      * @param mixed[]   $options
@@ -2336,12 +3024,25 @@ abstract class AbstractPlatform
      * @return string[]
      */
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+     * @param mixed[][] $columns
+     * @param mixed[]   $options
+     *
+     * @return list<string>
+     */
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $columnListSql = $this->getColumnDeclarationListSQL($columns);
 
         if (isset($options['uniqueConstraints']) && ! empty($options['uniqueConstraints'])) {
+<<<<<<< HEAD
             foreach ($options['uniqueConstraints'] as $index => $definition) {
                 $columnListSql .= ', ' . $this->getUniqueConstraintDeclarationSQL($index, $definition);
+=======
+            foreach ($options['uniqueConstraints'] as $definition) {
+                $columnListSql .= ', ' . $this->getUniqueConstraintDeclarationSQL($definition);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -2350,8 +3051,13 @@ abstract class AbstractPlatform
         }
 
         if (isset($options['indexes']) && ! empty($options['indexes'])) {
+<<<<<<< HEAD
             foreach ($options['indexes'] as $index => $definition) {
                 $columnListSql .= ', ' . $this->getIndexDeclarationSQL($index, $definition);
+=======
+            foreach ($options['indexes'] as $definition) {
+                $columnListSql .= ', ' . $this->getIndexDeclarationSQL($definition);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -2375,8 +3081,12 @@ abstract class AbstractPlatform
         return $sql;
     }
 
+<<<<<<< HEAD
     /** @return string */
     public function getCreateTemporaryTableSnippetSQL()
+=======
+    public function getCreateTemporaryTableSnippetSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE TEMPORARY TABLE';
     }
@@ -2388,11 +3098,52 @@ abstract class AbstractPlatform
      */
     public function getAlterSchemaSQL(SchemaDiff $diff): array
     {
+<<<<<<< HEAD
         return $diff->toSql($this);
+=======
+        $sql = [];
+
+        if ($this->supportsSchemas()) {
+            foreach ($diff->getCreatedSchemas() as $schema) {
+                $sql[] = $this->getCreateSchemaSQL($schema);
+            }
+        }
+
+        if ($this->supportsSequences()) {
+            foreach ($diff->getAlteredSequences() as $sequence) {
+                $sql[] = $this->getAlterSequenceSQL($sequence);
+            }
+
+            foreach ($diff->getDroppedSequences() as $sequence) {
+                $sql[] = $this->getDropSequenceSQL($sequence->getQuotedName($this));
+            }
+
+            foreach ($diff->getCreatedSequences() as $sequence) {
+                $sql[] = $this->getCreateSequenceSQL($sequence);
+            }
+        }
+
+        $sql = array_merge(
+            $sql,
+            $this->getCreateTablesSQL(
+                $diff->getCreatedTables(),
+            ),
+            $this->getDropTablesSQL(
+                $diff->getDroppedTables(),
+            ),
+        );
+
+        foreach ($diff->getAlteredTables() as $tableDiff) {
+            $sql = array_merge($sql, $this->getAlterTableSQL($tableDiff));
+        }
+
+        return $sql;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to create a sequence on this platform.
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -2401,10 +3152,17 @@ abstract class AbstractPlatform
     public function getCreateSequenceSQL(Sequence $sequence)
     {
         throw Exception::notSupported(__METHOD__);
+=======
+     */
+    public function getCreateSequenceSQL(Sequence $sequence): string
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to change a sequence on this platform.
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -2413,10 +3171,17 @@ abstract class AbstractPlatform
     public function getAlterSequenceSQL(Sequence $sequence)
     {
         throw Exception::notSupported(__METHOD__);
+=======
+     */
+    public function getAlterSequenceSQL(Sequence $sequence): string
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet to drop an existing sequence.
+<<<<<<< HEAD
      *
      * @param Sequence|string $sequence
      *
@@ -2496,10 +3261,21 @@ abstract class AbstractPlatform
         $query .= ' ' . $columnList . $referencesClause;
 
         return $query;
+=======
+     */
+    public function getDropSequenceSQL(string $name): string
+    {
+        if (! $this->supportsSequences()) {
+            throw NotSupported::new(__METHOD__);
+        }
+
+        return 'DROP SEQUENCE ' . $name;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to create an index on a table on this platform.
+<<<<<<< HEAD
      *
      * @param Table|string $table The name of the table on which the index is to be created.
      *
@@ -2520,6 +3296,11 @@ abstract class AbstractPlatform
             $table = $table->getQuotedName($this);
         }
 
+=======
+     */
+    public function getCreateIndexSQL(Index $index, string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $name    = $index->getQuotedName($this);
         $columns = $index->getColumns();
 
@@ -2536,17 +3317,26 @@ abstract class AbstractPlatform
         }
 
         $query  = 'CREATE ' . $this->getCreateIndexSQLFlags($index) . 'INDEX ' . $name . ' ON ' . $table;
+<<<<<<< HEAD
         $query .= ' (' . $this->getIndexFieldDeclarationListSQL($index) . ')' . $this->getPartialIndexSQL($index);
+=======
+        $query .= ' (' . implode(', ', $index->getQuotedColumns($this)) . ')' . $this->getPartialIndexSQL($index);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $query;
     }
 
     /**
      * Adds condition for partial index.
+<<<<<<< HEAD
      *
      * @return string
      */
     protected function getPartialIndexSQL(Index $index)
+=======
+     */
+    protected function getPartialIndexSQL(Index $index): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->supportsPartialIndexes() && $index->hasOption('where')) {
             return ' WHERE ' . $index->getOption('where');
@@ -2557,16 +3347,22 @@ abstract class AbstractPlatform
 
     /**
      * Adds additional flags for index generation.
+<<<<<<< HEAD
      *
      * @return string
      */
     protected function getCreateIndexSQLFlags(Index $index)
+=======
+     */
+    protected function getCreateIndexSQLFlags(Index $index): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $index->isUnique() ? 'UNIQUE ' : '';
     }
 
     /**
      * Returns the SQL to create an unnamed primary key constraint.
+<<<<<<< HEAD
      *
      * @param Table|string $table
      *
@@ -2586,10 +3382,17 @@ abstract class AbstractPlatform
         }
 
         return 'ALTER TABLE ' . $table . ' ADD PRIMARY KEY (' . $this->getIndexFieldDeclarationListSQL($index) . ')';
+=======
+     */
+    public function getCreatePrimaryKeySQL(Index $index, string $table): string
+    {
+        return 'ALTER TABLE ' . $table . ' ADD PRIMARY KEY (' . implode(', ', $index->getQuotedColumns($this)) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to create a named schema.
+<<<<<<< HEAD
      *
      * @param string $schemaName
      *
@@ -2601,6 +3404,13 @@ abstract class AbstractPlatform
     {
         if (! $this->supportsSchemas()) {
             throw Exception::notSupported(__METHOD__);
+=======
+     */
+    public function getCreateSchemaSQL(string $schemaName): string
+    {
+        if (! $this->supportsSchemas()) {
+            throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return 'CREATE SCHEMA ' . $schemaName;
@@ -2611,18 +3421,35 @@ abstract class AbstractPlatform
      */
     public function getCreateUniqueConstraintSQL(UniqueConstraint $constraint, string $tableName): string
     {
+<<<<<<< HEAD
         return $this->getCreateConstraintSQL($constraint, $tableName);
+=======
+        $sql = 'ALTER TABLE ' . $tableName . ' ADD';
+
+        if ($constraint->getName() !== '') {
+            $sql .= ' CONSTRAINT ' . $constraint->getQuotedName($this);
+        }
+
+        return $sql . ' UNIQUE (' . implode(', ', $constraint->getQuotedColumns($this)) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL snippet to drop a schema.
+<<<<<<< HEAD
      *
      * @throws Exception If not supported on this platform.
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function getDropSchemaSQL(string $schemaName): string
     {
         if (! $this->supportsSchemas()) {
+<<<<<<< HEAD
             throw Exception::notSupported(__METHOD__);
+=======
+            throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return 'DROP SCHEMA ' . $schemaName;
@@ -2637,6 +3464,7 @@ abstract class AbstractPlatform
      * you SHOULD use them. In general, they end up causing way more
      * problems than they solve.
      *
+<<<<<<< HEAD
      * @param string $str The identifier name to be quoted.
      *
      * @return string The quoted identifier string.
@@ -2645,11 +3473,25 @@ abstract class AbstractPlatform
     {
         if (strpos($str, '.') !== false) {
             $parts = array_map([$this, 'quoteSingleIdentifier'], explode('.', $str));
+=======
+     * @param string $identifier The identifier name to be quoted.
+     *
+     * @return string The quoted identifier string.
+     */
+    public function quoteIdentifier(string $identifier): string
+    {
+        if (str_contains($identifier, '.')) {
+            $parts = array_map($this->quoteSingleIdentifier(...), explode('.', $identifier));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             return implode('.', $parts);
         }
 
+<<<<<<< HEAD
         return $this->quoteSingleIdentifier($str);
+=======
+        return $this->quoteSingleIdentifier($identifier);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -2659,17 +3501,24 @@ abstract class AbstractPlatform
      *
      * @return string The quoted identifier string.
      */
+<<<<<<< HEAD
     public function quoteSingleIdentifier($str)
     {
         $c = $this->getIdentifierQuoteCharacter();
 
         return $c . str_replace($c, $c . $c, $str) . $c;
+=======
+    public function quoteSingleIdentifier(string $str): string
+    {
+        return '"' . str_replace('"', '""', $str) . '"';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to create a new foreign key.
      *
      * @param ForeignKeyConstraint $foreignKey The foreign key constraint.
+<<<<<<< HEAD
      * @param Table|string         $table      The name of the table on which the foreign key is to be created.
      *
      * @return string
@@ -2687,6 +3536,12 @@ abstract class AbstractPlatform
             $table = $table->getQuotedName($this);
         }
 
+=======
+     * @param string               $table      The name of the table on which the foreign key is to be created.
+     */
+    public function getCreateForeignKeySQL(ForeignKeyConstraint $foreignKey, string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'ALTER TABLE ' . $table . ' ADD ' . $this->getForeignKeyDeclarationSQL($foreignKey);
     }
 
@@ -2696,6 +3551,7 @@ abstract class AbstractPlatform
      * This method returns an array of SQL statements, since some platforms need several statements.
      *
      * @return list<string>
+<<<<<<< HEAD
      *
      * @throws Exception If not supported on this platform.
      */
@@ -2881,6 +3737,29 @@ abstract class AbstractPlatform
             foreach ($diff->getModifiedForeignKeys() as $foreignKey) {
                 $sql[] = $this->getDropForeignKeySQL($foreignKey->getQuotedName($this), $tableNameSQL);
             }
+=======
+     */
+    abstract public function getAlterTableSQL(TableDiff $diff): array;
+
+    public function getRenameTableSQL(string $oldName, string $newName): string
+    {
+        return sprintf('ALTER TABLE %s RENAME TO %s', $oldName, $newName);
+    }
+
+    /** @return list<string> */
+    protected function getPreAlterTableIndexForeignKeySQL(TableDiff $diff): array
+    {
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+
+        $sql = [];
+
+        foreach ($diff->getDroppedForeignKeys() as $foreignKey) {
+            $sql[] = $this->getDropForeignKeySQL($foreignKey->getQuotedName($this), $tableNameSQL);
+        }
+
+        foreach ($diff->getModifiedForeignKeys() as $foreignKey) {
+            $sql[] = $this->getDropForeignKeySQL($foreignKey->getQuotedName($this), $tableNameSQL);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         foreach ($diff->getDroppedIndexes() as $index) {
@@ -2894,6 +3773,7 @@ abstract class AbstractPlatform
         return $sql;
     }
 
+<<<<<<< HEAD
     /** @return string[] */
     protected function getPostAlterTableIndexForeignKeySQL(TableDiff $diff)
     {
@@ -2914,6 +3794,21 @@ abstract class AbstractPlatform
             foreach ($diff->getModifiedForeignKeys() as $foreignKey) {
                 $sql[] = $this->getCreateForeignKeySQL($foreignKey, $tableNameSQL);
             }
+=======
+    /** @return list<string> */
+    protected function getPostAlterTableIndexForeignKeySQL(TableDiff $diff): array
+    {
+        $sql = [];
+
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+
+        foreach ($diff->getAddedForeignKeys() as $foreignKey) {
+            $sql[] = $this->getCreateForeignKeySQL($foreignKey, $tableNameSQL);
+        }
+
+        foreach ($diff->getModifiedForeignKeys() as $foreignKey) {
+            $sql[] = $this->getCreateForeignKeySQL($foreignKey, $tableNameSQL);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         foreach ($diff->getAddedIndexes() as $index) {
@@ -2942,9 +3837,15 @@ abstract class AbstractPlatform
      * @param Index  $index        The definition of the index to rename to.
      * @param string $tableName    The table to rename the given index on.
      *
+<<<<<<< HEAD
      * @return string[] The sequence of SQL statements for renaming the given index.
      */
     protected function getRenameIndexSQL($oldIndexName, Index $index, $tableName)
+=======
+     * @return list<string> The sequence of SQL statements for renaming the given index.
+     */
+    protected function getRenameIndexSQL(string $oldIndexName, Index $index, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return [
             $this->getDropIndexSQL($oldIndexName, $tableName),
@@ -2953,11 +3854,33 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Gets declaration of a number of columns in bulk.
      *
      * @param mixed[][] $columns A multidimensional associative array.
      *                           The first dimension determines the column name, while the second
      *                           dimension is keyed with the name of the properties
+=======
+     * Returns the SQL for renaming a column
+     *
+     * @param string $tableName     The table to rename the column on.
+     * @param string $oldColumnName The name of the column we want to rename.
+     * @param string $newColumnName The name we should rename it to.
+     *
+     * @return list<string> The sequence of SQL statements for renaming the given column.
+     */
+    protected function getRenameColumnSQL(string $tableName, string $oldColumnName, string $newColumnName): array
+    {
+        return [sprintf('ALTER TABLE %s RENAME COLUMN %s TO %s', $tableName, $oldColumnName, $newColumnName)];
+    }
+
+    /**
+     * Gets declaration of a number of columns in bulk.
+     *
+     * @param mixed[][] $columns A multidimensional array.
+     *                           The first dimension determines the ordinal position of the column,
+     *                           while the second dimension is keyed with the name of the properties
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *                           of the column being declared as array indexes. Currently, the types
      *                           of supported column properties are as follows:
      *
@@ -2965,10 +3888,15 @@ abstract class AbstractPlatform
      *          Integer value that determines the maximum length of the text
      *          column. If this argument is missing the column should be
      *          declared to have the longest length allowed by the DBMS.
+<<<<<<< HEAD
      *
      *      default
      *          Text value to be used as default for this column.
      *
+=======
+     *      default
+     *          Text value to be used as default for this column.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *      notnull
      *          Boolean flag that indicates whether this column is constrained
      *          to not be set to null.
@@ -2976,6 +3904,7 @@ abstract class AbstractPlatform
      *          Text value with the default CHARACTER SET for this column.
      *      collation
      *          Text value with the default COLLATION for this column.
+<<<<<<< HEAD
      *      unique
      *          unique constraint
      *
@@ -2987,6 +3916,15 @@ abstract class AbstractPlatform
 
         foreach ($columns as $name => $column) {
             $declarations[] = $this->getColumnDeclarationSQL($name, $column);
+=======
+     */
+    public function getColumnDeclarationListSQL(array $columns): string
+    {
+        $declarations = [];
+
+        foreach ($columns as $column) {
+            $declarations[] = $this->getColumnDeclarationSQL($column['name'], $column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return implode(', ', $declarations);
@@ -2996,6 +3934,11 @@ abstract class AbstractPlatform
      * Obtains DBMS specific SQL code portion needed to declare a generic type
      * column to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param string  $name   The name the column to be declared.
      * @param mixed[] $column An associative array with the name of the properties
      *                        of the column being declared as array indexes. Currently, the types
@@ -3005,10 +3948,15 @@ abstract class AbstractPlatform
      *          Integer value that determines the maximum length of the text
      *          column. If this argument is missing the column should be
      *          declared to have the longest length allowed by the DBMS.
+<<<<<<< HEAD
      *
      *      default
      *          Text value to be used as default for this column.
      *
+=======
+     *      default
+     *          Text value to be used as default for this column.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *      notnull
      *          Boolean flag that indicates whether this column is constrained
      *          to not be set to null.
@@ -3016,14 +3964,18 @@ abstract class AbstractPlatform
      *          Text value with the default CHARACTER SET for this column.
      *      collation
      *          Text value with the default COLLATION for this column.
+<<<<<<< HEAD
      *      unique
      *          unique constraint
      *      check
      *          column check constraint
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *      columnDefinition
      *          a string that defines the complete column
      *
      * @return string DBMS specific SQL code portion that should be used to declare the column.
+<<<<<<< HEAD
      *
      * @throws Exception
      */
@@ -3031,6 +3983,13 @@ abstract class AbstractPlatform
     {
         if (isset($column['columnDefinition'])) {
             $declaration = $this->getCustomTypeDeclarationSQL($column);
+=======
+     */
+    public function getColumnDeclarationSQL(string $name, array $column): string
+    {
+        if (isset($column['columnDefinition'])) {
+            $declaration = $column['columnDefinition'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } else {
             $default = $this->getDefaultValueDeclarationSQL($column);
 
@@ -3042,6 +4001,7 @@ abstract class AbstractPlatform
 
             $notnull = ! empty($column['notnull']) ? ' NOT NULL' : '';
 
+<<<<<<< HEAD
             if (! empty($column['unique'])) {
                 Deprecation::trigger(
                     'doctrine/dbal',
@@ -3068,6 +4028,10 @@ abstract class AbstractPlatform
 
             $typeDecl    = $column['type']->getSQLDeclaration($column, $this);
             $declaration = $typeDecl . $charset . $default . $notnull . $unique . $check . $collation;
+=======
+            $typeDecl    = $column['type']->getSQLDeclaration($column, $this);
+            $declaration = $typeDecl . $charset . $default . $notnull . $collation;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             if ($this->supportsInlineColumnComments() && isset($column['comment']) && $column['comment'] !== '') {
                 $declaration .= ' ' . $this->getInlineColumnCommentSQL($column['comment']);
@@ -3081,6 +4045,7 @@ abstract class AbstractPlatform
      * Returns the SQL snippet that declares a floating point column of arbitrary precision.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -3117,17 +4082,44 @@ abstract class AbstractPlatform
         }
 
         return 'NUMERIC(' . $precision . ', ' . $scale . ')';
+=======
+     */
+    public function getDecimalTypeDeclarationSQL(array $column): string
+    {
+        if (! isset($column['precision'])) {
+            $e = ColumnPrecisionRequired::new();
+        } elseif (! isset($column['scale'])) {
+            $e = ColumnScaleRequired::new();
+        } else {
+            $e = null;
+        }
+
+        if ($e !== null) {
+            throw InvalidColumnDeclaration::fromInvalidColumnType($column['name'], $e);
+        }
+
+        return 'NUMERIC(' . $column['precision'] . ', ' . $column['scale'] . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Obtains DBMS specific SQL code portion needed to set a default value
      * declaration to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param mixed[] $column The column definition array.
      *
      * @return string DBMS specific SQL code portion needed to set a default value.
      */
+<<<<<<< HEAD
     public function getDefaultValueDeclarationSQL($column)
+=======
+    public function getDefaultValueDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! isset($column['default'])) {
             return empty($column['notnull']) ? ' DEFAULT NULL' : '';
@@ -3149,11 +4141,19 @@ abstract class AbstractPlatform
             return ' DEFAULT ' . $this->getCurrentTimestampSQL();
         }
 
+<<<<<<< HEAD
         if ($type instanceof Types\TimeType && $default === $this->getCurrentTimeSQL()) {
             return ' DEFAULT ' . $this->getCurrentTimeSQL();
         }
 
         if ($type instanceof Types\DateType && $default === $this->getCurrentDateSQL()) {
+=======
+        if ($type instanceof Types\PhpTimeMappingType && $default === $this->getCurrentTimeSQL()) {
+            return ' DEFAULT ' . $this->getCurrentTimeSQL();
+        }
+
+        if ($type instanceof Types\PhpDateMappingType && $default === $this->getCurrentDateSQL()) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return ' DEFAULT ' . $this->getCurrentDateSQL();
         }
 
@@ -3161,6 +4161,13 @@ abstract class AbstractPlatform
             return ' DEFAULT ' . $this->convertBooleans($default);
         }
 
+<<<<<<< HEAD
+=======
+        if (is_int($default) || is_float($default)) {
+            return ' DEFAULT ' . $default;
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return ' DEFAULT ' . $this->quoteStringLiteral($default);
     }
 
@@ -3172,20 +4179,38 @@ abstract class AbstractPlatform
      *
      * @return string DBMS specific SQL code portion needed to set a CHECK constraint.
      */
+<<<<<<< HEAD
     public function getCheckDeclarationSQL(array $definition)
     {
         $constraints = [];
         foreach ($definition as $column => $def) {
+=======
+    public function getCheckDeclarationSQL(array $definition): string
+    {
+        $constraints = [];
+        foreach ($definition as $def) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             if (is_string($def)) {
                 $constraints[] = 'CHECK (' . $def . ')';
             } else {
                 if (isset($def['min'])) {
+<<<<<<< HEAD
                     $constraints[] = 'CHECK (' . $column . ' >= ' . $def['min'] . ')';
                 }
 
                 if (isset($def['max'])) {
                     $constraints[] = 'CHECK (' . $column . ' <= ' . $def['max'] . ')';
                 }
+=======
+                    $constraints[] = 'CHECK (' . $def['name'] . ' >= ' . $def['min'] . ')';
+                }
+
+                if (! isset($def['max'])) {
+                    continue;
+                }
+
+                $constraints[] = 'CHECK (' . $def['name'] . ' <= ' . $def['max'] . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -3196,6 +4221,7 @@ abstract class AbstractPlatform
      * Obtains DBMS specific SQL code portion needed to set a unique
      * constraint declaration to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
      * @param string           $name       The name of the unique constraint.
      * @param UniqueConstraint $constraint The unique constraint definition.
      *
@@ -3217,12 +4243,43 @@ abstract class AbstractPlatform
         $columnListNames = $this->getColumnsFieldDeclarationListSQL($columns);
 
         return sprintf('CONSTRAINT %s %s (%s)', $constraintName, implode(' ', $constraintFlags), $columnListNames);
+=======
+     * @param UniqueConstraint $constraint The unique constraint definition.
+     *
+     * @return string DBMS specific SQL code portion needed to set a constraint.
+     */
+    public function getUniqueConstraintDeclarationSQL(UniqueConstraint $constraint): string
+    {
+        $columns = $constraint->getColumns();
+
+        if (count($columns) === 0) {
+            throw new InvalidArgumentException('Incomplete definition. "columns" required.');
+        }
+
+        $chunks = [];
+
+        if ($constraint->getName() !== '') {
+            $chunks[] = 'CONSTRAINT';
+            $chunks[] = $constraint->getQuotedName($this);
+        }
+
+        $chunks[] = 'UNIQUE';
+
+        if ($constraint->hasFlag('clustered')) {
+            $chunks[] = 'CLUSTERED';
+        }
+
+        $chunks[] = sprintf('(%s)', implode(', ', $columns));
+
+        return implode(' ', $chunks);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Obtains DBMS specific SQL code portion needed to set an index
      * declaration to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
      * @param string $name  The name of the index.
      * @param Index  $index The index definition.
      *
@@ -3339,16 +4396,39 @@ abstract class AbstractPlatform
         );
 
         return 'TEMPORARY';
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+     * @param Index $index The index definition.
+     *
+     * @return string DBMS specific SQL code portion needed to set an index.
+     */
+    public function getIndexDeclarationSQL(Index $index): string
+    {
+        $columns = $index->getColumns();
+
+        if (count($columns) === 0) {
+            throw new InvalidArgumentException('Incomplete definition. "columns" required.');
+        }
+
+        return $this->getCreateIndexSQLFlags($index) . 'INDEX ' . $index->getQuotedName($this)
+            . ' (' . implode(', ', $index->getQuotedColumns($this)) . ')' . $this->getPartialIndexSQL($index);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Some vendors require temporary table names to be qualified specially.
+<<<<<<< HEAD
      *
      * @param string $tableName
      *
      * @return string
      */
     public function getTemporaryTableName($tableName)
+=======
+     */
+    public function getTemporaryTableName(string $tableName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $tableName;
     }
@@ -3357,10 +4437,19 @@ abstract class AbstractPlatform
      * Obtain DBMS specific SQL code portion needed to set the FOREIGN KEY constraint
      * of a column declaration to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
      * @return string DBMS specific SQL code portion needed to set the FOREIGN KEY constraint
      *                of a column declaration.
      */
     public function getForeignKeyDeclarationSQL(ForeignKeyConstraint $foreignKey)
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+     * @return string DBMS specific SQL code portion needed to set the FOREIGN KEY constraint
+     *                of a column declaration.
+     */
+    public function getForeignKeyDeclarationSQL(ForeignKeyConstraint $foreignKey): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $sql  = $this->getForeignKeyBaseDeclarationSQL($foreignKey);
         $sql .= $this->getAdvancedForeignKeyOptionsSQL($foreignKey);
@@ -3372,11 +4461,19 @@ abstract class AbstractPlatform
      * Returns the FOREIGN KEY query section dealing with non-standard options
      * as MATCH, INITIALLY DEFERRED, ON UPDATE, ...
      *
+<<<<<<< HEAD
      * @param ForeignKeyConstraint $foreignKey The foreign key definition.
      *
      * @return string
      */
     public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey)
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+     * @param ForeignKeyConstraint $foreignKey The foreign key definition.
+     */
+    public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $query = '';
         if ($foreignKey->hasOption('onUpdate')) {
@@ -3393,6 +4490,7 @@ abstract class AbstractPlatform
     /**
      * Returns the given referential action in uppercase if valid, otherwise throws an exception.
      *
+<<<<<<< HEAD
      * @param string $action The foreign key referential action.
      *
      * @return string
@@ -3413,11 +4511,30 @@ abstract class AbstractPlatform
             default:
                 throw new InvalidArgumentException('Invalid foreign key action: ' . $upper);
         }
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+     * @param string $action The foreign key referential action.
+     */
+    public function getForeignKeyReferentialActionSQL(string $action): string
+    {
+        $upper = strtoupper($action);
+
+        return match ($upper) {
+            'CASCADE',
+            'SET NULL',
+            'NO ACTION',
+            'RESTRICT',
+            'SET DEFAULT' => $upper,
+            default => throw new InvalidArgumentException(sprintf('Invalid foreign key action "%s".', $upper)),
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Obtains DBMS specific SQL code portion needed to set the FOREIGN KEY constraint
      * of a column declaration to be used in statements like CREATE TABLE.
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -3427,12 +4544,20 @@ abstract class AbstractPlatform
     {
         $sql = '';
         if (strlen($foreignKey->getName()) > 0) {
+=======
+     */
+    public function getForeignKeyBaseDeclarationSQL(ForeignKeyConstraint $foreignKey): string
+    {
+        $sql = '';
+        if ($foreignKey->getName() !== '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $sql .= 'CONSTRAINT ' . $foreignKey->getQuotedName($this) . ' ';
         }
 
         $sql .= 'FOREIGN KEY (';
 
         if (count($foreignKey->getLocalColumns()) === 0) {
+<<<<<<< HEAD
             throw new InvalidArgumentException("Incomplete definition. 'local' required.");
         }
 
@@ -3442,6 +4567,17 @@ abstract class AbstractPlatform
 
         if (strlen($foreignKey->getForeignTableName()) === 0) {
             throw new InvalidArgumentException("Incomplete definition. 'foreignTable' required.");
+=======
+            throw new InvalidArgumentException('Incomplete definition. "local" required.');
+        }
+
+        if (count($foreignKey->getForeignColumns()) === 0) {
+            throw new InvalidArgumentException('Incomplete definition. "foreign" required.');
+        }
+
+        if (strlen($foreignKey->getForeignTableName()) === 0) {
+            throw new InvalidArgumentException('Incomplete definition. "foreignTable" required.');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $sql . implode(', ', $foreignKey->getQuotedLocalColumns($this))
@@ -3451,6 +4587,7 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Obtains DBMS specific SQL code portion needed to set the UNIQUE constraint
      * of a column declaration to be used in statements like CREATE TABLE.
      *
@@ -3474,12 +4611,23 @@ abstract class AbstractPlatform
      * Obtains DBMS specific SQL code portion needed to set the CHARACTER SET
      * of a column declaration to be used in statements like CREATE TABLE.
      *
+=======
+     * Obtains DBMS specific SQL code portion needed to set the CHARACTER SET
+     * of a column declaration to be used in statements like CREATE TABLE.
+     *
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param string $charset The name of the charset.
      *
      * @return string DBMS specific SQL code portion needed to set the CHARACTER SET
      *                of a column declaration.
      */
+<<<<<<< HEAD
     public function getColumnCharsetDeclarationSQL($charset)
+=======
+    public function getColumnCharsetDeclarationSQL(string $charset): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '';
     }
@@ -3488,17 +4636,27 @@ abstract class AbstractPlatform
      * Obtains DBMS specific SQL code portion needed to set the COLLATION
      * of a column declaration to be used in statements like CREATE TABLE.
      *
+<<<<<<< HEAD
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     *
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param string $collation The name of the collation.
      *
      * @return string DBMS specific SQL code portion needed to set the COLLATION
      *                of a column declaration.
      */
+<<<<<<< HEAD
     public function getColumnCollationDeclarationSQL($collation)
+=======
+    public function getColumnCollationDeclarationSQL(string $collation): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->supportsColumnCollation() ? 'COLLATE ' . $this->quoteSingleIdentifier($collation) : '';
     }
 
     /**
+<<<<<<< HEAD
      * Whether the platform prefers identity columns (eg. autoincrement) for ID generation.
      * Subclasses should override this method to return TRUE if they prefer identity columns.
      *
@@ -3518,6 +4676,8 @@ abstract class AbstractPlatform
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Some platforms need the boolean values to be converted.
      *
      * The default conversion in this implementation converts to integers (false => 0, true => 1).
@@ -3531,7 +4691,11 @@ abstract class AbstractPlatform
      *
      * @return mixed A boolean database value or an array of them.
      */
+<<<<<<< HEAD
     public function convertBooleans($item)
+=======
+    public function convertBooleans(mixed $item): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (is_array($item)) {
             foreach ($item as $k => $value) {
@@ -3559,9 +4723,19 @@ abstract class AbstractPlatform
      *
      * @template T
      */
+<<<<<<< HEAD
     public function convertFromBoolean($item)
     {
         return $item === null ? null : (bool) $item;
+=======
+    public function convertFromBoolean(mixed $item): ?bool
+    {
+        if ($item === null) {
+            return null;
+        }
+
+        return (bool) $item;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -3574,43 +4748,63 @@ abstract class AbstractPlatform
      *
      * @return mixed A boolean database value or an array of them.
      */
+<<<<<<< HEAD
     public function convertBooleansToDatabaseValue($item)
+=======
+    public function convertBooleansToDatabaseValue(mixed $item): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->convertBooleans($item);
     }
 
     /**
      * Returns the SQL specific for the platform to get the current date.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getCurrentDateSQL()
+=======
+     */
+    public function getCurrentDateSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT_DATE';
     }
 
     /**
      * Returns the SQL specific for the platform to get the current time.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getCurrentTimeSQL()
+=======
+     */
+    public function getCurrentTimeSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT_TIME';
     }
 
     /**
      * Returns the SQL specific for the platform to get the current timestamp
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getCurrentTimestampSQL()
+=======
+     */
+    public function getCurrentTimestampSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CURRENT_TIMESTAMP';
     }
 
     /**
      * Returns the SQL for a given transaction isolation level Connection constant.
+<<<<<<< HEAD
      *
      * @param int $level
      *
@@ -3742,12 +4936,36 @@ abstract class AbstractPlatform
         );
 
         throw Exception::notSupported(__METHOD__);
+=======
+     */
+    protected function _getTransactionIsolationLevelSQL(TransactionIsolationLevel $level): string
+    {
+        return match ($level) {
+            TransactionIsolationLevel::READ_UNCOMMITTED => 'READ UNCOMMITTED',
+            TransactionIsolationLevel::READ_COMMITTED => 'READ COMMITTED',
+            TransactionIsolationLevel::REPEATABLE_READ => 'REPEATABLE READ',
+            TransactionIsolationLevel::SERIALIZABLE => 'SERIALIZABLE',
+        };
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListDatabasesSQL(): string
+    {
+        throw NotSupported::new(__METHOD__);
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListSequencesSQL(string $database): string
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to list all views of a database or user.
      *
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
+<<<<<<< HEAD
      *
      * @param string $database
      *
@@ -3805,20 +5023,31 @@ abstract class AbstractPlatform
      * @return string
      */
     public function getCreateViewSQL($name, $sql)
+=======
+     */
+    abstract public function getListViewsSQL(string $database): string;
+
+    public function getCreateViewSQL(string $name, string $sql): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE VIEW ' . $name . ' AS ' . $sql;
     }
 
+<<<<<<< HEAD
     /**
      * @param string $name
      *
      * @return string
      */
     public function getDropViewSQL($name)
+=======
+    public function getDropViewSQL(string $name): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DROP VIEW ' . $name;
     }
 
+<<<<<<< HEAD
     /**
      * @param string $sequence
      *
@@ -3829,12 +5058,18 @@ abstract class AbstractPlatform
     public function getSequenceNextValSQL($sequence)
     {
         throw Exception::notSupported(__METHOD__);
+=======
+    public function getSequenceNextValSQL(string $sequence): string
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL to create a new database.
      *
      * @param string $name The name of the database that should be created.
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -3846,6 +5081,11 @@ abstract class AbstractPlatform
             throw Exception::notSupported(__METHOD__);
         }
 
+=======
+     */
+    public function getCreateDatabaseSQL(string $name): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'CREATE DATABASE ' . $name;
     }
 
@@ -3853,6 +5093,7 @@ abstract class AbstractPlatform
      * Returns the SQL snippet to drop an existing database.
      *
      * @param string $name The name of the database that should be dropped.
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -3862,11 +5103,17 @@ abstract class AbstractPlatform
             throw Exception::notSupported(__METHOD__);
         }
 
+=======
+     */
+    public function getDropDatabaseSQL(string $name): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'DROP DATABASE ' . $name;
     }
 
     /**
      * Returns the SQL to set the transaction isolation level.
+<<<<<<< HEAD
      *
      * @param int $level
      *
@@ -3878,12 +5125,17 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Obtains DBMS specific SQL to be used to create datetime columns in
      * statements like CREATE TABLE.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -3893,15 +5145,24 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract public function getDateTimeTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Obtains DBMS specific SQL to be used to create datetime with timezone offset columns.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getDateTimeTzTypeDeclarationSQL(array $column)
+=======
+     */
+    public function getDateTimeTzTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getDateTimeTypeDeclarationSQL($column);
     }
@@ -3911,6 +5172,7 @@ abstract class AbstractPlatform
      * like CREATE TABLE.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -3920,12 +5182,17 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract public function getDateTypeDeclarationSQL(array $column): string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Obtains DBMS specific SQL to be used to create time columns in statements
      * like CREATE TABLE.
      *
      * @param mixed[] $column
+<<<<<<< HEAD
      *
      * @return string
      *
@@ -3942,10 +5209,18 @@ abstract class AbstractPlatform
      * @return string
      */
     public function getFloatDeclarationSQL(array $column)
+=======
+     */
+    abstract public function getTimeTypeDeclarationSQL(array $column): string;
+
+    /** @param mixed[] $column */
+    public function getFloatDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DOUBLE PRECISION';
     }
 
+<<<<<<< HEAD
     /**
      * Gets the default transaction isolation level of the platform.
      *
@@ -3954,6 +5229,20 @@ abstract class AbstractPlatform
      * @return TransactionIsolationLevel::* The default isolation level.
      */
     public function getDefaultTransactionIsolationLevel()
+=======
+    /** @param mixed[] $column */
+    public function getSmallFloatDeclarationSQL(array $column): string
+    {
+        return 'REAL';
+    }
+
+    /**
+     * Gets the default transaction isolation level of the platform.
+     *
+     * @return TransactionIsolationLevel The default isolation level.
+     */
+    public function getDefaultTransactionIsolationLevel(): TransactionIsolationLevel
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return TransactionIsolationLevel::READ_COMMITTED;
     }
@@ -3962,10 +5251,15 @@ abstract class AbstractPlatform
 
     /**
      * Whether the platform supports sequences.
+<<<<<<< HEAD
      *
      * @return bool
      */
     public function supportsSequences()
+=======
+     */
+    public function supportsSequences(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
@@ -3975,15 +5269,21 @@ abstract class AbstractPlatform
      *
      * Identity columns are columns that receive an auto-generated value from the
      * database on insert of a row.
+<<<<<<< HEAD
      *
      * @return bool
      */
     public function supportsIdentityColumns()
+=======
+     */
+    public function supportsIdentityColumns(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
     /**
+<<<<<<< HEAD
      * Whether the platform emulates identity columns through sequences.
      *
      * Some platforms that do not support identity columns natively
@@ -4049,6 +5349,13 @@ abstract class AbstractPlatform
      * @return bool
      */
     public function supportsPartialIndexes()
+=======
+     * Whether the platform supports partial indexes.
+     *
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     */
+    public function supportsPartialIndexes(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
@@ -4062,6 +5369,7 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Whether the platform supports altering tables.
      *
      * @deprecated All platforms must implement altering tables.
@@ -4103,21 +5411,32 @@ abstract class AbstractPlatform
      * @return bool
      */
     public function supportsSavepoints()
+=======
+     * Whether the platform supports savepoints.
+     */
+    public function supportsSavepoints(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
     /**
      * Whether the platform supports releasing savepoints.
+<<<<<<< HEAD
      *
      * @return bool
      */
     public function supportsReleaseSavepoints()
+=======
+     */
+    public function supportsReleaseSavepoints(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->supportsSavepoints();
     }
 
     /**
+<<<<<<< HEAD
      * Whether the platform supports primary key constraints.
      *
      * @deprecated
@@ -4159,11 +5478,17 @@ abstract class AbstractPlatform
      * @return bool
      */
     public function supportsSchemas()
+=======
+     * Whether the platform supports database schemas.
+     */
+    public function supportsSchemas(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
     /**
+<<<<<<< HEAD
      * Whether this platform can emulate schemas.
      *
      * @deprecated
@@ -4243,6 +5568,13 @@ abstract class AbstractPlatform
      * @return bool
      */
     public function supportsInlineColumnComments()
+=======
+     * Whether this platform support to add inline column comments as postfix.
+     *
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     */
+    public function supportsInlineColumnComments(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
@@ -4250,14 +5582,21 @@ abstract class AbstractPlatform
     /**
      * Whether this platform support the proprietary syntax "COMMENT ON asset".
      *
+<<<<<<< HEAD
      * @return bool
      */
     public function supportsCommentOnStatement()
+=======
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     */
+    public function supportsCommentOnStatement(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
     /**
+<<<<<<< HEAD
      * Does this platform have native guid type.
      *
      * @deprecated
@@ -4319,6 +5658,13 @@ abstract class AbstractPlatform
      * @return bool
      */
     public function supportsColumnCollation()
+=======
+     * Does this platform support column collation?
+     *
+     * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
+     */
+    public function supportsColumnCollation(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
@@ -4329,7 +5675,11 @@ abstract class AbstractPlatform
      *
      * @return string The format string.
      */
+<<<<<<< HEAD
     public function getDateTimeFormatString()
+=======
+    public function getDateTimeFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:s';
     }
@@ -4340,7 +5690,11 @@ abstract class AbstractPlatform
      *
      * @return string The format string.
      */
+<<<<<<< HEAD
     public function getDateTimeTzFormatString()
+=======
+    public function getDateTimeTzFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:s';
     }
@@ -4351,7 +5705,11 @@ abstract class AbstractPlatform
      *
      * @return string The format string.
      */
+<<<<<<< HEAD
     public function getDateFormatString()
+=======
+    public function getDateFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d';
     }
@@ -4362,13 +5720,18 @@ abstract class AbstractPlatform
      *
      * @return string The format string.
      */
+<<<<<<< HEAD
     public function getTimeFormatString()
+=======
+    public function getTimeFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'H:i:s';
     }
 
     /**
      * Adds an driver-specific LIMIT clause to the query.
+<<<<<<< HEAD
      *
      * @param string   $query
      * @param int|null $limit
@@ -4381,10 +5744,19 @@ abstract class AbstractPlatform
         if ($offset < 0) {
             throw new Exception(sprintf(
                 'Offset must be a positive integer or zero, %d given',
+=======
+     */
+    final public function modifyLimitQuery(string $query, ?int $limit, int $offset = 0): string
+    {
+        if ($offset < 0) {
+            throw new InvalidArgumentException(sprintf(
+                'Offset must be a positive integer or zero, %d given.',
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $offset,
             ));
         }
 
+<<<<<<< HEAD
         if ($offset > 0 && ! $this->supportsLimitOffset()) {
             throw new Exception(sprintf(
                 'Platform %s does not support offset values in limit queries.',
@@ -4397,10 +5769,14 @@ abstract class AbstractPlatform
         }
 
         return $this->doModifyLimitQuery($query, $limit, (int) $offset);
+=======
+        return $this->doModifyLimitQuery($query, $limit, $offset);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Adds an platform-specific LIMIT clause to the query.
+<<<<<<< HEAD
      *
      * @param string   $query
      * @param int|null $limit
@@ -4409,6 +5785,10 @@ abstract class AbstractPlatform
      * @return string
      */
     protected function doModifyLimitQuery($query, $limit, $offset)
+=======
+     */
+    protected function doModifyLimitQuery(string $query, ?int $limit, int $offset): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($limit !== null) {
             $query .= sprintf(' LIMIT %d', $limit);
@@ -4422,6 +5802,7 @@ abstract class AbstractPlatform
     }
 
     /**
+<<<<<<< HEAD
      * Whether the database platform support offsets in modify limit clauses.
      *
      * @deprecated All platforms must implement support for offsets in modify limit clauses.
@@ -4446,12 +5827,18 @@ abstract class AbstractPlatform
      * @return int
      */
     public function getMaxIdentifierLength()
+=======
+     * Maximum length of any given database identifier, like tables or column names.
+     */
+    public function getMaxIdentifierLength(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 63;
     }
 
     /**
      * Returns the insert SQL for an empty insert statement.
+<<<<<<< HEAD
      *
      * @param string $quotedTableName
      * @param string $quotedIdentifierColumnName
@@ -4459,6 +5846,10 @@ abstract class AbstractPlatform
      * @return string
      */
     public function getEmptyIdentityInsertSQL($quotedTableName, $quotedIdentifierColumnName)
+=======
+     */
+    public function getEmptyIdentityInsertSQL(string $quotedTableName, string $quotedIdentifierColumnName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INSERT INTO ' . $quotedTableName . ' (' . $quotedIdentifierColumnName . ') VALUES (null)';
     }
@@ -4468,6 +5859,7 @@ abstract class AbstractPlatform
      *
      * Cascade is not supported on many platforms but would optionally cascade the truncate by
      * following the foreign keys.
+<<<<<<< HEAD
      *
      * @param string $tableName
      * @param bool   $cascade
@@ -4475,6 +5867,10 @@ abstract class AbstractPlatform
      * @return string
      */
     public function getTruncateTableSQL($tableName, $cascade = false)
+=======
+     */
+    public function getTruncateTableSQL(string $tableName, bool $cascade = false): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier = new Identifier($tableName);
 
@@ -4483,6 +5879,7 @@ abstract class AbstractPlatform
 
     /**
      * This is for test reasons, many vendors have special requirements for dummy statements.
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -4490,49 +5887,72 @@ abstract class AbstractPlatform
     {
         $expression = func_num_args() > 0 ? func_get_arg(0) : '1';
 
+=======
+     */
+    public function getDummySelectSQL(string $expression = '1'): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return sprintf('SELECT %s', $expression);
     }
 
     /**
      * Returns the SQL to create a new savepoint.
+<<<<<<< HEAD
      *
      * @param string $savepoint
      *
      * @return string
      */
     public function createSavePoint($savepoint)
+=======
+     */
+    public function createSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SAVEPOINT ' . $savepoint;
     }
 
     /**
      * Returns the SQL to release a savepoint.
+<<<<<<< HEAD
      *
      * @param string $savepoint
      *
      * @return string
      */
     public function releaseSavePoint($savepoint)
+=======
+     */
+    public function releaseSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'RELEASE SAVEPOINT ' . $savepoint;
     }
 
     /**
      * Returns the SQL to rollback a savepoint.
+<<<<<<< HEAD
      *
      * @param string $savepoint
      *
      * @return string
      */
     public function rollbackSavePoint($savepoint)
+=======
+     */
+    public function rollbackSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'ROLLBACK TO SAVEPOINT ' . $savepoint;
     }
 
     /**
      * Returns the keyword list instance of this platform.
+<<<<<<< HEAD
      *
      * @throws Exception If no keyword list is specified.
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     final public function getReservedKeywordsList(): KeywordList
     {
@@ -4542,6 +5962,7 @@ abstract class AbstractPlatform
 
     /**
      * Creates an instance of the reserved keyword list of this platform.
+<<<<<<< HEAD
      *
      * This method will become @abstract in DBAL 4.0.0.
      *
@@ -4579,6 +6000,10 @@ abstract class AbstractPlatform
 
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract protected function createReservedKeywordsList(): KeywordList;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Quotes a literal string.
@@ -4590,6 +6015,7 @@ abstract class AbstractPlatform
      *
      * @return string The quoted literal string.
      */
+<<<<<<< HEAD
     public function quoteStringLiteral($str)
     {
         $c = $this->getStringLiteralQuoteCharacter();
@@ -4614,6 +6040,11 @@ abstract class AbstractPlatform
         );
 
         return "'";
+=======
+    public function quoteStringLiteral(string $str): string
+    {
+        return "'" . str_replace("'", "''", $str) . "'";
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -4626,11 +6057,22 @@ abstract class AbstractPlatform
      */
     final public function escapeStringForLike(string $inputString, string $escapeChar): string
     {
+<<<<<<< HEAD
         return preg_replace(
+=======
+        $sql = preg_replace(
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             '~([' . preg_quote($this->getLikeWildcardCharacters() . $escapeChar, '~') . '])~u',
             addcslashes($escapeChar, '\\') . '$1',
             $inputString,
         );
+<<<<<<< HEAD
+=======
+
+        assert(is_string($sql));
+
+        return $sql;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -4639,12 +6081,19 @@ abstract class AbstractPlatform
      */
     private function columnToArray(Column $column): array
     {
+<<<<<<< HEAD
         $name = $column->getQuotedName($this);
 
         return array_merge($column->toArray(), [
             'name' => $name,
             'version' => $column->hasPlatformOption('version') ? $column->getPlatformOption('version') : false,
             'comment' => $this->getColumnComment($column),
+=======
+        return array_merge($column->toArray(), [
+            'name' => $column->getQuotedName($this),
+            'version' => $column->hasPlatformOption('version') ? $column->getPlatformOption('version') : false,
+            'comment' => $column->getComment(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         ]);
     }
 
@@ -4661,8 +6110,11 @@ abstract class AbstractPlatform
 
     /**
      * Compares the definitions of the given columns in the context of this platform.
+<<<<<<< HEAD
      *
      * @throws Exception
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     public function columnsEqual(Column $column1, Column $column2): bool
     {
@@ -4680,15 +6132,19 @@ abstract class AbstractPlatform
             return false;
         }
 
+<<<<<<< HEAD
         if (! $this->columnDeclarationsMatch($column1, $column2)) {
             return false;
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         // If the platform supports inline comments, all comparison is already done above
         if ($this->supportsInlineColumnComments()) {
             return true;
         }
 
+<<<<<<< HEAD
         if ($column1->getComment() !== $column2->getComment()) {
             return false;
         }
@@ -4710,11 +6166,39 @@ abstract class AbstractPlatform
             $column1->hasPlatformOption('declarationMismatch') ||
             $column2->hasPlatformOption('declarationMismatch')
         );
+=======
+        return $column1->getComment() === $column2->getComment();
+    }
+
+    /**
+     * Returns the union select query part surrounded by parenthesis if possible for platform.
+     */
+    public function getUnionSelectPartSQL(string $subQuery): string
+    {
+        return sprintf('(%s)', $subQuery);
+    }
+
+    /**
+     * Returns the `UNION ALL` keyword.
+     */
+    public function getUnionAllSQL(): string
+    {
+        return 'UNION ALL';
+    }
+
+    /**
+     * Returns the compatible `UNION DISTINCT` keyword.
+     */
+    public function getUnionDistinctSQL(): string
+    {
+        return 'UNION';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates the schema manager that can be used to inspect and change the underlying
      * database schema according to the dialect of the platform.
+<<<<<<< HEAD
      *
      * @throws Exception
      *
@@ -4724,4 +6208,8 @@ abstract class AbstractPlatform
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract public function createSchemaManager(Connection $connection): AbstractSchemaManager;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

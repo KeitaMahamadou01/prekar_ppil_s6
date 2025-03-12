@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver;
 
 use Doctrine\DBAL\Connection;
@@ -13,12 +14,24 @@ use Doctrine\DBAL\Schema\SQLServerSchemaManager;
 use Doctrine\Deprecations\Deprecation;
 
 use function assert;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver;
+
+use Doctrine\DBAL\Driver;
+use Doctrine\DBAL\Driver\API\ExceptionConverter as ExceptionConverterInterface;
+use Doctrine\DBAL\Driver\API\SQLSrv\ExceptionConverter;
+use Doctrine\DBAL\Platforms\SQLServerPlatform;
+use Doctrine\DBAL\ServerVersionProvider;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Abstract base implementation of the {@see Driver} interface for Microsoft SQL Server based drivers.
  */
 abstract class AbstractSQLServerDriver implements Driver
 {
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -44,6 +57,11 @@ abstract class AbstractSQLServerDriver implements Driver
         assert($platform instanceof SQLServerPlatform);
 
         return new SQLServerSchemaManager($conn, $platform);
+=======
+    public function getDatabasePlatform(ServerVersionProvider $versionProvider): SQLServerPlatform
+    {
+        return new SQLServerPlatform();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getExceptionConverter(): ExceptionConverterInterface

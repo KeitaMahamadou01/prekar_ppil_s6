@@ -1,9 +1,18 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\SQL\Builder;
 
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Platforms\Exception\NotSupported;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Query\ForUpdate\ConflictResolutionMode;
 use Doctrine\DBAL\Query\SelectQuery;
 
@@ -12,6 +21,7 @@ use function implode;
 
 final class DefaultSelectSQLBuilder implements SelectSQLBuilder
 {
+<<<<<<< HEAD
     private AbstractPlatform $platform;
     private ?string $forUpdateSQL;
     private ?string $skipLockedSQL;
@@ -22,6 +32,14 @@ final class DefaultSelectSQLBuilder implements SelectSQLBuilder
         $this->platform      = $platform;
         $this->forUpdateSQL  = $forUpdateSQL;
         $this->skipLockedSQL = $skipLockedSQL;
+=======
+    /** @internal The SQL builder should be instantiated only by database platforms. */
+    public function __construct(
+        private readonly AbstractPlatform $platform,
+        private readonly ?string $forUpdateSQL,
+        private readonly ?string $skipLockedSQL,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /** @throws Exception */
@@ -76,14 +94,22 @@ final class DefaultSelectSQLBuilder implements SelectSQLBuilder
 
         if ($forUpdate !== null) {
             if ($this->forUpdateSQL === null) {
+<<<<<<< HEAD
                 throw Exception::notSupported('FOR UPDATE');
+=======
+                throw NotSupported::new('FOR UPDATE');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $sql .= ' ' . $this->forUpdateSQL;
 
             if ($forUpdate->getConflictResolutionMode() === ConflictResolutionMode::SKIP_LOCKED) {
                 if ($this->skipLockedSQL === null) {
+<<<<<<< HEAD
                     throw Exception::notSupported('SKIP LOCKED');
+=======
+                    throw NotSupported::new('SKIP LOCKED');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 }
 
                 $sql .= ' ' . $this->skipLockedSQL;

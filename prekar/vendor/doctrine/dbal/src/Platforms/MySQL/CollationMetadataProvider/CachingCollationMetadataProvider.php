@@ -11,6 +11,7 @@ use function array_key_exists;
 /** @internal */
 final class CachingCollationMetadataProvider implements CollationMetadataProvider
 {
+<<<<<<< HEAD
     /** @var CollationMetadataProvider */
     private $collationMetadataProvider;
 
@@ -20,6 +21,13 @@ final class CachingCollationMetadataProvider implements CollationMetadataProvide
     public function __construct(CollationMetadataProvider $collationMetadataProvider)
     {
         $this->collationMetadataProvider = $collationMetadataProvider;
+=======
+    /** @var array<string,?string> */
+    private array $cache = [];
+
+    public function __construct(private readonly CollationMetadataProvider $collationMetadataProvider)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getCollationCharset(string $collation): ?string

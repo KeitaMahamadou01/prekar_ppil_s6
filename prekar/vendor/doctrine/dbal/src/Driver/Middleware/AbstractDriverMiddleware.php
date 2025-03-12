@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\Middleware;
 
 use Doctrine\DBAL\Connection;
@@ -17,6 +18,23 @@ abstract class AbstractDriverMiddleware implements VersionAwarePlatformDriver
     public function __construct(Driver $wrappedDriver)
     {
         $this->wrappedDriver = $wrappedDriver;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\Middleware;
+
+use Doctrine\DBAL\Driver;
+use Doctrine\DBAL\Driver\API\ExceptionConverter;
+use Doctrine\DBAL\Driver\Connection as DriverConnection;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\ServerVersionProvider;
+use SensitiveParameter;
+
+abstract class AbstractDriverMiddleware implements Driver
+{
+    public function __construct(private readonly Driver $wrappedDriver)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -24,6 +42,7 @@ abstract class AbstractDriverMiddleware implements VersionAwarePlatformDriver
      */
     public function connect(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
     ) {
         return $this->wrappedDriver->connect($params);
@@ -52,12 +71,23 @@ abstract class AbstractDriverMiddleware implements VersionAwarePlatformDriver
         );
 
         return $this->wrappedDriver->getSchemaManager($conn, $platform);
+=======
+        array $params,
+    ): DriverConnection {
+        return $this->wrappedDriver->connect($params);
+    }
+
+    public function getDatabasePlatform(ServerVersionProvider $versionProvider): AbstractPlatform
+    {
+        return $this->wrappedDriver->getDatabasePlatform($versionProvider);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getExceptionConverter(): ExceptionConverter
     {
         return $this->wrappedDriver->getExceptionConverter();
     }
+<<<<<<< HEAD
 
     /**
      * {@inheritDoc}
@@ -70,4 +100,6 @@ abstract class AbstractDriverMiddleware implements VersionAwarePlatformDriver
 
         return $this->wrappedDriver->getDatabasePlatform();
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

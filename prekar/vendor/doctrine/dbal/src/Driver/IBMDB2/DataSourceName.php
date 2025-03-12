@@ -8,13 +8,18 @@ use SensitiveParameter;
 
 use function implode;
 use function sprintf;
+<<<<<<< HEAD
 use function strpos;
+=======
+use function str_contains;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * IBM DB2 DSN
  */
 final class DataSourceName
 {
+<<<<<<< HEAD
     private string $string;
 
     private function __construct(
@@ -22,6 +27,12 @@ final class DataSourceName
         string $string
     ) {
         $this->string = $string;
+=======
+    private function __construct(
+        #[SensitiveParameter]
+        private readonly string $string,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function toString(): string
@@ -36,7 +47,11 @@ final class DataSourceName
      */
     public static function fromArray(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
+=======
+        array $params,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): self {
         $chunks = [];
 
@@ -52,11 +67,18 @@ final class DataSourceName
      *
      * @param array<string,mixed> $params
      */
+<<<<<<< HEAD
     public static function fromConnectionParameters(
         #[SensitiveParameter]
         array $params
     ): self {
         if (isset($params['dbname']) && strpos($params['dbname'], '=') !== false) {
+=======
+    public static function fromConnectionParameters(#[SensitiveParameter]
+    array $params,): self
+    {
+        if (isset($params['dbname']) && str_contains($params['dbname'], '=')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return new self($params['dbname']);
         }
 

@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Portability;
 
 use Doctrine\DBAL\ColumnCase;
 use Doctrine\DBAL\Driver as DriverInterface;
+<<<<<<< HEAD
 use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
 use LogicException;
 use PDO;
@@ -30,6 +36,24 @@ final class Driver extends AbstractDriverMiddleware
 
         $this->mode = $mode;
         $this->case = $case;
+=======
+use Doctrine\DBAL\Driver\Connection as ConnectionInterface;
+use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
+use PDO;
+use SensitiveParameter;
+
+use const CASE_LOWER;
+use const CASE_UPPER;
+
+final class Driver extends AbstractDriverMiddleware
+{
+    public function __construct(
+        DriverInterface $driver,
+        private readonly int $mode,
+        private readonly ?ColumnCase $case,
+    ) {
+        parent::__construct($driver);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -37,17 +61,27 @@ final class Driver extends AbstractDriverMiddleware
      */
     public function connect(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
     ) {
         $connection = parent::connect($params);
 
         $portability = (new OptimizeFlags())(
             $this->getDatabasePlatform(),
+=======
+        array $params,
+    ): ConnectionInterface {
+        $connection = parent::connect($params);
+
+        $portability = (new OptimizeFlags())(
+            $this->getDatabasePlatform($connection),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $this->mode,
         );
 
         $case = null;
 
+<<<<<<< HEAD
         if ($this->case !== 0 && ($portability & Connection::PORTABILITY_FIX_CASE) !== 0) {
             $nativeConnection = null;
             if (method_exists($connection, 'getNativeConnection')) {
@@ -65,6 +99,19 @@ final class Driver extends AbstractDriverMiddleware
                 );
             } else {
                 $case = $this->case === ColumnCase::LOWER ? Converter::CASE_LOWER : Converter::CASE_UPPER;
+=======
+        if ($this->case !== null && ($portability & Connection::PORTABILITY_FIX_CASE) !== 0) {
+            $nativeConnection = $connection->getNativeConnection();
+
+            $case = match ($this->case) {
+                ColumnCase::LOWER => CASE_LOWER,
+                ColumnCase::UPPER => CASE_UPPER,
+            };
+
+            if ($nativeConnection instanceof PDO) {
+                $portability &= ~Connection::PORTABILITY_FIX_CASE;
+                $nativeConnection->setAttribute(PDO::ATTR_CASE, $case);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 

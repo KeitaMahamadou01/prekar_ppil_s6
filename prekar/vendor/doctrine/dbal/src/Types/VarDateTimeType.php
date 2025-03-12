@@ -1,10 +1,20 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Types;
 
 use DateTime;
 use DateTimeInterface;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Types;
+
+use DateTime;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Exception;
 
 /**
@@ -17,6 +27,7 @@ use Exception;
 class VarDateTimeType extends DateTimeType
 {
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
      * @param T $value
@@ -26,6 +37,15 @@ class VarDateTimeType extends DateTimeType
      * @template T
      */
     public function convertToPHPValue($value, AbstractPlatform $platform)
+=======
+     * @param T $value
+     *
+     * @return (T is null ? null : DateTime)
+     *
+     * @template T
+     */
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?DateTime
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null || $value instanceof DateTime) {
             return $value;
@@ -34,7 +54,11 @@ class VarDateTimeType extends DateTimeType
         try {
             $dateTime = new DateTime($value);
         } catch (Exception $e) {
+<<<<<<< HEAD
             throw ConversionException::conversionFailed($value, $this->getName(), $e);
+=======
+            throw ValueNotConvertible::new($value, DateTime::class, $e->getMessage(), $e);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $dateTime;

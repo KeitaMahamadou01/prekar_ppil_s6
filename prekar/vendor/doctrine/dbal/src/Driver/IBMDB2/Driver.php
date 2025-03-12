@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\IBMDB2;
 
 use Doctrine\DBAL\Driver\AbstractDB2Driver;
@@ -13,6 +18,7 @@ final class Driver extends AbstractDB2Driver
 {
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      *
      * @return Connection
      */
@@ -20,6 +26,13 @@ final class Driver extends AbstractDB2Driver
         #[SensitiveParameter]
         array $params
     ) {
+=======
+     */
+    public function connect(
+        #[SensitiveParameter]
+        array $params,
+    ): Connection {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $dataSourceName = DataSourceName::fromConnectionParameters($params)->toString();
 
         $username      = $params['user'] ?? '';

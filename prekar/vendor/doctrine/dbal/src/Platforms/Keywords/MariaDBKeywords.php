@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms\Keywords;
 
 use Doctrine\Deprecations\Deprecation;
@@ -18,6 +19,14 @@ class MariaDBKeywords extends MySQLKeywords
         return 'MariaDB';
     }
 
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms\Keywords;
+
+class MariaDBKeywords extends MySQLKeywords
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * {@inheritDoc}
      */

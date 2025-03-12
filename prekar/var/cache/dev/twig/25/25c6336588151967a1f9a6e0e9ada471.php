@@ -42,6 +42,7 @@ class __TwigTemplate_f689eef9bd7131813a41d8577954e960 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "registration/confirmation_email.html.twig"));
 
         // line 1
+<<<<<<< HEAD
         yield "<!DOCTYPE html>
 <html lang=\"fr\">
 <head>
@@ -67,6 +68,26 @@ class __TwigTemplate_f689eef9bd7131813a41d8577954e960 extends Template
 </div>
 </body>
 </html>";
+=======
+        yield "<h1>Hi! Please confirm your email!</h1>
+
+<p>
+    Please confirm your email address by clicking the following link: <br><br>
+    <a href=\"";
+        // line 5
+        yield (isset($context["signedUrl"]) || array_key_exists("signedUrl", $context) ? $context["signedUrl"] : (function () { throw new RuntimeError('Variable "signedUrl" does not exist.', 5, $this->source); })());
+        yield "\">Confirm my Email</a>.
+    This link will expire in ";
+        // line 6
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\TranslationExtension']->trans((isset($context["expiresAtMessageKey"]) || array_key_exists("expiresAtMessageKey", $context) ? $context["expiresAtMessageKey"] : (function () { throw new RuntimeError('Variable "expiresAtMessageKey" does not exist.', 6, $this->source); })()), (isset($context["expiresAtMessageData"]) || array_key_exists("expiresAtMessageData", $context) ? $context["expiresAtMessageData"] : (function () { throw new RuntimeError('Variable "expiresAtMessageData" does not exist.', 6, $this->source); })()), "VerifyEmailBundle"), "html", null, true);
+        yield ".
+</p>
+
+<p>
+    Cheers!
+</p>
+";
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -94,11 +115,16 @@ class __TwigTemplate_f689eef9bd7131813a41d8577954e960 extends Template
      */
     public function getDebugInfo(): array
     {
+<<<<<<< HEAD
         return array (  64 => 15,  58 => 12,  45 => 1,);
+=======
+        return array (  55 => 6,  51 => 5,  45 => 1,);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getSourceContext(): Source
     {
+<<<<<<< HEAD
         return new Source("<!DOCTYPE html>
 <html lang=\"fr\">
 <head>
@@ -118,5 +144,19 @@ class __TwigTemplate_f689eef9bd7131813a41d8577954e960 extends Template
 </div>
 </body>
 </html>", "registration/confirmation_email.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates/registration/confirmation_email.html.twig");
+=======
+        return new Source("<h1>Hi! Please confirm your email!</h1>
+
+<p>
+    Please confirm your email address by clicking the following link: <br><br>
+    <a href=\"{{ signedUrl|raw }}\">Confirm my Email</a>.
+    This link will expire in {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.
+</p>
+
+<p>
+    Cheers!
+</p>
+", "registration/confirmation_email.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates/registration/confirmation_email.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

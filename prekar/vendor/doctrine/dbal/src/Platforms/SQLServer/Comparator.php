@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Platforms\SQLServer;
 
 use Doctrine\DBAL\Platforms\SQLServerPlatform;
@@ -14,6 +19,7 @@ use Doctrine\DBAL\Schema\TableDiff;
  */
 class Comparator extends BaseComparator
 {
+<<<<<<< HEAD
     private string $databaseCollation;
 
     /** @internal The comparator can be only instantiated by a schema manager. */
@@ -40,6 +46,19 @@ class Comparator extends BaseComparator
         return parent::diffTable(
             $this->normalizeColumns($fromTable),
             $this->normalizeColumns($toTable),
+=======
+    /** @internal The comparator can be only instantiated by a schema manager. */
+    public function __construct(SQLServerPlatform $platform, private readonly string $databaseCollation)
+    {
+        parent::__construct($platform);
+    }
+
+    public function compareTables(Table $oldTable, Table $newTable): TableDiff
+    {
+        return parent::compareTables(
+            $this->normalizeColumns($oldTable),
+            $this->normalizeColumns($newTable),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 

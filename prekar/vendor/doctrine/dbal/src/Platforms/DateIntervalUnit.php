@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Doctrine\DBAL\Platforms;
 
+<<<<<<< HEAD
 final class DateIntervalUnit
 {
     public const SECOND = 'SECOND';
@@ -26,4 +27,16 @@ final class DateIntervalUnit
     private function __construct()
     {
     }
+=======
+enum DateIntervalUnit: string
+{
+    case SECOND  = 'SECOND';
+    case MINUTE  = 'MINUTE';
+    case HOUR    = 'HOUR';
+    case DAY     = 'DAY';
+    case WEEK    = 'WEEK';
+    case MONTH   = 'MONTH';
+    case QUARTER = 'QUARTER';
+    case YEAR    = 'YEAR';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

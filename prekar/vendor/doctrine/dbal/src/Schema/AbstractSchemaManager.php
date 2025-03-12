@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Connection;
@@ -12,11 +13,25 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Result;
 use Doctrine\Deprecations\Deprecation;
 use Throwable;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Exception\DatabaseRequired;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Platforms\Exception\NotSupported;
+use Doctrine\DBAL\Result;
+use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function array_filter;
 use function array_intersect;
 use function array_map;
 use function array_values;
+<<<<<<< HEAD
 use function assert;
 use function call_user_func_array;
 use function count;
@@ -25,6 +40,9 @@ use function is_callable;
 use function is_string;
 use function preg_match;
 use function str_replace;
+=======
+use function count;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtolower;
 
 /**
@@ -35,6 +53,7 @@ use function strtolower;
  */
 abstract class AbstractSchemaManager
 {
+<<<<<<< HEAD
     /**
      * Holds instance of the Doctrine connection for this schema manager.
      *
@@ -110,11 +129,17 @@ abstract class AbstractSchemaManager
         } catch (Throwable $e) {
             return false;
         }
+=======
+    /** @param T $platform */
+    public function __construct(protected Connection $connection, protected AbstractPlatform $platform)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Lists the available databases for this connection.
      *
+<<<<<<< HEAD
      * @return string[]
      *
      * @throws Exception
@@ -151,6 +176,19 @@ abstract class AbstractSchemaManager
         $namespaces = $this->_conn->fetchAllAssociative($sql);
 
         return $this->getPortableNamespacesList($namespaces);
+=======
+     * @return array<int, string>
+     *
+     * @throws Exception
+     */
+    public function listDatabases(): array
+    {
+        return array_map(function (array $row): string {
+            return $this->_getPortableDatabaseDefinition($row);
+        }, $this->connection->fetchAllAssociative(
+            $this->platform->getListDatabasesSQL(),
+        ));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -162,12 +200,17 @@ abstract class AbstractSchemaManager
      */
     public function listSchemaNames(): array
     {
+<<<<<<< HEAD
         throw Exception::notSupported(__METHOD__);
+=======
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Lists the available sequences for this connection.
      *
+<<<<<<< HEAD
      * @param string|null $database
      *
      * @return Sequence[]
@@ -191,6 +234,23 @@ abstract class AbstractSchemaManager
         $sequences = $this->_conn->fetchAllAssociative($sql);
 
         return $this->filterAssetNames($this->_getPortableSequencesList($sequences));
+=======
+     * @return array<int, Sequence>
+     *
+     * @throws Exception
+     */
+    public function listSequences(): array
+    {
+        return $this->filterAssetNames(
+            array_map(function (array $row): Sequence {
+                return $this->_getPortableSequenceDefinition($row);
+            }, $this->connection->fetchAllAssociative(
+                $this->platform->getListSequencesSQL(
+                    $this->getDatabase(__METHOD__),
+                ),
+            )),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -203,6 +263,7 @@ abstract class AbstractSchemaManager
      * of a table. Where a RDBMS specifies more details, these are held
      * in the platformDetails array.
      *
+<<<<<<< HEAD
      * @param string      $table    The name of the table.
      * @param string|null $database
      *
@@ -248,6 +309,15 @@ abstract class AbstractSchemaManager
                 'Passing $database to AbstractSchemaManager::doListTableColumns() is deprecated.',
             );
         }
+=======
+     * @return array<string, Column>
+     *
+     * @throws Exception
+     */
+    public function listTableColumns(string $table): array
+    {
+        $database = $this->getDatabase(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this->_getPortableTableColumnList(
             $table,
@@ -262,6 +332,7 @@ abstract class AbstractSchemaManager
      *
      * Keys of the portable indexes list are all lower-cased.
      *
+<<<<<<< HEAD
      * @param string $table The name of the table.
      *
      * @return Index[]
@@ -285,6 +356,13 @@ abstract class AbstractSchemaManager
      * @throws Exception
      */
     protected function doListTableIndexes($table): array
+=======
+     * @return array<string, Index>
+     *
+     * @throws Exception
+     */
+    public function listTableIndexes(string $table): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $database = $this->getDatabase(__METHOD__);
         $table    = $this->normalizeName($table);
@@ -301,6 +379,7 @@ abstract class AbstractSchemaManager
     /**
      * Returns true if all the given tables exist.
      *
+<<<<<<< HEAD
      * The usage of a string $tableNames is deprecated. Pass a one-element array instead.
      *
      * @param string|string[] $names
@@ -321,10 +400,20 @@ abstract class AbstractSchemaManager
         }
 
         $names = array_map('strtolower', (array) $names);
+=======
+     * @param array<int, string> $names
+     *
+     * @throws Exception
+     */
+    public function tablesExist(array $names): bool
+    {
+        $names = array_map('strtolower', $names);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return count($names) === count(array_intersect($names, array_map('strtolower', $this->listTableNames())));
     }
 
+<<<<<<< HEAD
     /**
      * Returns a list of all tables in the current database.
      *
@@ -356,6 +445,28 @@ abstract class AbstractSchemaManager
                 $this->selectTableNames($database)
                     ->fetchAllAssociative(),
             ),
+=======
+    public function tableExists(string $tableName): bool
+    {
+        return $this->tablesExist([$tableName]);
+    }
+
+    /**
+     * Returns a list of all tables in the current database.
+     *
+     * @return array<int, string>
+     *
+     * @throws Exception
+     */
+    public function listTableNames(): array
+    {
+        return $this->filterAssetNames(
+            array_map(function (array $row): string {
+                return $this->_getPortableTableDefinition($row);
+            }, $this->selectTableNames(
+                $this->getDatabase(__METHOD__),
+            )->fetchAllAssociative()),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -363,6 +474,7 @@ abstract class AbstractSchemaManager
      * Filters asset names if they are configured to return only a subset of all
      * the found elements.
      *
+<<<<<<< HEAD
      * @param mixed[] $assetNames
      *
      * @return mixed[]
@@ -373,6 +485,15 @@ abstract class AbstractSchemaManager
         if ($filter === null) {
             return $assetNames;
         }
+=======
+     * @param array<int, mixed> $assetNames
+     *
+     * @return array<int, mixed>
+     */
+    private function filterAssetNames(array $assetNames): array
+    {
+        $filter = $this->connection->getConfiguration()->getSchemaAssetsFilter();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return array_values(array_filter($assetNames, $filter));
     }
@@ -384,6 +505,7 @@ abstract class AbstractSchemaManager
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function listTables()
     {
         $tableNames = $this->listTableNames();
@@ -402,6 +524,9 @@ abstract class AbstractSchemaManager
      * @throws Exception
      */
     protected function doListTables(): array
+=======
+    public function listTables(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $database = $this->getDatabase(__METHOD__);
 
@@ -410,11 +535,19 @@ abstract class AbstractSchemaManager
         $foreignKeyColumnsByTable = $this->fetchForeignKeyColumnsByTable($database);
         $tableOptionsByTable      = $this->fetchTableOptionsByTable($database);
 
+<<<<<<< HEAD
         $filter = $this->_conn->getConfiguration()->getSchemaAssetsFilter();
         $tables = [];
 
         foreach ($tableColumnsByTable as $tableName => $tableColumns) {
             if ($filter !== null && ! $filter($tableName)) {
+=======
+        $filter = $this->connection->getConfiguration()->getSchemaAssetsFilter();
+        $tables = [];
+
+        foreach ($tableColumnsByTable as $tableName => $tableColumns) {
+            if (! $filter($tableName)) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -432,6 +565,7 @@ abstract class AbstractSchemaManager
     }
 
     /**
+<<<<<<< HEAD
      * @deprecated Use {@see introspectTable()} instead.
      *
      * @param string $name
@@ -491,6 +625,8 @@ abstract class AbstractSchemaManager
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * An extension point for those platforms where case sensitivity of the object name depends on whether it's quoted.
      *
      * Such platforms should convert a possibly quoted name into a value of the corresponding case.
@@ -506,6 +642,7 @@ abstract class AbstractSchemaManager
      * Selects names of tables in the specified database.
      *
      * @throws Exception
+<<<<<<< HEAD
      *
      * @abstract
      */
@@ -513,12 +650,17 @@ abstract class AbstractSchemaManager
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract protected function selectTableNames(string $databaseName): Result;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Selects definitions of table columns in the specified database. If the table name is specified, narrows down
      * the selection to this table.
      *
      * @throws Exception
+<<<<<<< HEAD
      *
      * @abstract
      */
@@ -526,6 +668,10 @@ abstract class AbstractSchemaManager
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+     */
+    abstract protected function selectTableColumns(string $databaseName, ?string $tableName = null): Result;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Selects definitions of index columns in the specified database. If the table name is specified, narrows down
@@ -533,10 +679,14 @@ abstract class AbstractSchemaManager
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+    abstract protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Selects definitions of foreign key columns in the specified database. If the table name is specified,
@@ -544,10 +694,14 @@ abstract class AbstractSchemaManager
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+    abstract protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Fetches definitions of table columns in the specified database and returns them grouped by table name.
@@ -582,10 +736,13 @@ abstract class AbstractSchemaManager
      */
     protected function fetchForeignKeyColumnsByTable(string $databaseName): array
     {
+<<<<<<< HEAD
         if (! $this->_platform->supportsForeignKeyConstraints()) {
             return [];
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return $this->fetchAllAssociativeGrouped(
             $this->selectForeignKeyColumns($databaseName),
         );
@@ -599,10 +756,14 @@ abstract class AbstractSchemaManager
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     protected function fetchTableOptionsByTable(string $databaseName, ?string $tableName = null): array
     {
         throw Exception::notSupported(__METHOD__);
     }
+=======
+    abstract protected function fetchTableOptionsByTable(string $databaseName, ?string $tableName = null): array;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Introspects the table with the given name.
@@ -611,6 +772,7 @@ abstract class AbstractSchemaManager
      */
     public function introspectTable(string $name): Table
     {
+<<<<<<< HEAD
         $table = $this->listTableDetails($name);
 
         if ($table->getColumns() === []) {
@@ -618,11 +780,28 @@ abstract class AbstractSchemaManager
         }
 
         return $table;
+=======
+        $columns = $this->listTableColumns($name);
+
+        if ($columns === []) {
+            throw TableDoesNotExist::new($name);
+        }
+
+        return new Table(
+            $name,
+            $columns,
+            $this->listTableIndexes($name),
+            [],
+            $this->listTableForeignKeys($name),
+            $this->getTableOptions($name),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Lists the views this connection has.
      *
+<<<<<<< HEAD
      * @return View[]
      *
      * @throws Exception
@@ -634,11 +813,27 @@ abstract class AbstractSchemaManager
         $views    = $this->_conn->fetchAllAssociative($sql);
 
         return $this->_getPortableViewsList($views);
+=======
+     * @return list<View>
+     *
+     * @throws Exception
+     */
+    public function listViews(): array
+    {
+        return array_map(function (array $row): View {
+            return $this->_getPortableViewDefinition($row);
+        }, $this->connection->fetchAllAssociative(
+            $this->platform->getListViewsSQL(
+                $this->getDatabase(__METHOD__),
+            ),
+        ));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Lists the foreign keys for the given table.
      *
+<<<<<<< HEAD
      * @param string      $table    The name of the table.
      * @param string|null $database
      *
@@ -683,6 +878,15 @@ abstract class AbstractSchemaManager
                 'Passing $database to AbstractSchemaManager::listTableForeignKeys() is deprecated.',
             );
         }
+=======
+     * @return array<int|string, ForeignKeyConstraint>
+     *
+     * @throws Exception
+     */
+    public function listTableForeignKeys(string $table): array
+    {
+        $database = $this->getDatabase(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this->_getPortableTableForeignKeysList(
             $this->selectForeignKeyColumns(
@@ -692,6 +896,24 @@ abstract class AbstractSchemaManager
         );
     }
 
+<<<<<<< HEAD
+=======
+    /**
+     * @return array<string, mixed>
+     *
+     * @throws Exception
+     */
+    private function getTableOptions(string $name): array
+    {
+        $normalizedName = $this->normalizeName($name);
+
+        return $this->fetchTableOptionsByTable(
+            $this->getDatabase(__METHOD__),
+            $normalizedName,
+        )[$normalizedName] ?? [];
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /* drop*() Methods */
 
     /**
@@ -699,6 +921,7 @@ abstract class AbstractSchemaManager
      *
      * NOTE: You can not drop the database this SchemaManager is currently connected to.
      *
+<<<<<<< HEAD
      * @param string $database The name of the database to drop.
      *
      * @return void
@@ -709,6 +932,14 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getDropDatabaseSQL($database),
+=======
+     * @throws Exception
+     */
+    public function dropDatabase(string $database): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropDatabaseSQL($database),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -719,14 +950,20 @@ abstract class AbstractSchemaManager
      */
     public function dropSchema(string $schemaName): void
     {
+<<<<<<< HEAD
         $this->_conn->executeStatement(
             $this->_platform->getDropSchemaSQL($schemaName),
+=======
+        $this->connection->executeStatement(
+            $this->platform->getDropSchemaSQL($schemaName),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Drops the given table.
      *
+<<<<<<< HEAD
      * @param string $name The name of the table to drop.
      *
      * @return void
@@ -737,12 +974,21 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getDropTableSQL($name),
+=======
+     * @throws Exception
+     */
+    public function dropTable(string $name): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropTableSQL($name),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Drops the index from the given table.
      *
+<<<<<<< HEAD
      * @param Index|string $index The name of the index.
      * @param Table|string $table The name of the table.
      *
@@ -776,10 +1022,19 @@ abstract class AbstractSchemaManager
 
         $this->_conn->executeStatement(
             $this->_platform->getDropIndexSQL($index, $table),
+=======
+     * @throws Exception
+     */
+    public function dropIndex(string $index, string $table): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropIndexSQL($index, $table),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
+<<<<<<< HEAD
      * Drops the constraint from the given table.
      *
      * @deprecated Use {@see dropIndex()}, {@see dropForeignKey()} or {@see dropUniqueConstraint()} instead.
@@ -846,12 +1101,23 @@ abstract class AbstractSchemaManager
 
         $this->_conn->executeStatement(
             $this->_platform->getDropForeignKeySQL($foreignKey, $table),
+=======
+     * Drops a foreign key from a table.
+     *
+     * @throws Exception
+     */
+    public function dropForeignKey(string $name, string $table): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropForeignKeySQL($name, $table),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Drops a sequence with a given name.
      *
+<<<<<<< HEAD
      * @param string $name The name of the sequence to drop.
      *
      * @return void
@@ -862,6 +1128,14 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getDropSequenceSQL($name),
+=======
+     * @throws Exception
+     */
+    public function dropSequence(string $name): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropSequenceSQL($name),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -872,14 +1146,20 @@ abstract class AbstractSchemaManager
      */
     public function dropUniqueConstraint(string $name, string $tableName): void
     {
+<<<<<<< HEAD
         $this->_conn->executeStatement(
             $this->_platform->getDropUniqueConstraintSQL($name, $tableName),
+=======
+        $this->connection->executeStatement(
+            $this->platform->getDropUniqueConstraintSQL($name, $tableName),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Drops a view.
      *
+<<<<<<< HEAD
      * @param string $name The name of the view.
      *
      * @return void
@@ -890,6 +1170,14 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getDropViewSQL($name),
+=======
+     * @throws Exception
+     */
+    public function dropView(string $name): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getDropViewSQL($name),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -898,12 +1186,17 @@ abstract class AbstractSchemaManager
     /** @throws Exception */
     public function createSchemaObjects(Schema $schema): void
     {
+<<<<<<< HEAD
         $this->_execSql($schema->toSql($this->_platform));
+=======
+        $this->executeStatements($schema->toSql($this->platform));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates a new database.
      *
+<<<<<<< HEAD
      * @param string $database The name of the database to create.
      *
      * @return void
@@ -914,12 +1207,21 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getCreateDatabaseSQL($database),
+=======
+     * @throws Exception
+     */
+    public function createDatabase(string $database): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getCreateDatabaseSQL($database),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Creates a new table.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
@@ -928,11 +1230,19 @@ abstract class AbstractSchemaManager
     {
         $createFlags = AbstractPlatform::CREATE_INDEXES | AbstractPlatform::CREATE_FOREIGNKEYS;
         $this->_execSql($this->_platform->getCreateTableSQL($table, $createFlags));
+=======
+     * @throws Exception
+     */
+    public function createTable(Table $table): void
+    {
+        $this->executeStatements($this->platform->getCreateTableSQL($table));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates a new sequence.
      *
+<<<<<<< HEAD
      * @param Sequence $sequence
      *
      * @return void
@@ -961,12 +1271,21 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getCreateConstraintSQL($constraint, $table),
+=======
+     * @throws Exception
+     */
+    public function createSequence(Sequence $sequence): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getCreateSequenceSQL($sequence),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Creates a new index on a table.
      *
+<<<<<<< HEAD
      * @param Table|string $table The name of the table on which the index is to be created.
      *
      * @return void
@@ -977,6 +1296,16 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getCreateIndexSQL($index, $table),
+=======
+     * @param string $table The name of the table on which the index is to be created.
+     *
+     * @throws Exception
+     */
+    public function createIndex(Index $index, string $table): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getCreateIndexSQL($index, $table),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -984,6 +1313,7 @@ abstract class AbstractSchemaManager
      * Creates a new foreign key.
      *
      * @param ForeignKeyConstraint $foreignKey The ForeignKey instance.
+<<<<<<< HEAD
      * @param Table|string         $table      The name of the table on which the foreign key is to be created.
      *
      * @return void
@@ -994,6 +1324,16 @@ abstract class AbstractSchemaManager
     {
         $this->_conn->executeStatement(
             $this->_platform->getCreateForeignKeySQL($foreignKey, $table),
+=======
+     * @param string               $table      The name of the table on which the foreign key is to be created.
+     *
+     * @throws Exception
+     */
+    public function createForeignKey(ForeignKeyConstraint $foreignKey, string $table): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getCreateForeignKeySQL($foreignKey, $table),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -1004,14 +1344,20 @@ abstract class AbstractSchemaManager
      */
     public function createUniqueConstraint(UniqueConstraint $uniqueConstraint, string $tableName): void
     {
+<<<<<<< HEAD
         $this->_conn->executeStatement(
             $this->_platform->getCreateUniqueConstraintSQL($uniqueConstraint, $tableName),
+=======
+        $this->connection->executeStatement(
+            $this->platform->getCreateUniqueConstraintSQL($uniqueConstraint, $tableName),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
     /**
      * Creates a new view.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
@@ -1021,11 +1367,21 @@ abstract class AbstractSchemaManager
         $this->_conn->executeStatement(
             $this->_platform->getCreateViewSQL(
                 $view->getQuotedName($this->_platform),
+=======
+     * @throws Exception
+     */
+    public function createView(View $view): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getCreateViewSQL(
+                $view->getQuotedName($this->platform),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $view->getSql(),
             ),
         );
     }
 
+<<<<<<< HEAD
     /* dropAndCreate*() Methods */
 
     /** @throws Exception */
@@ -1204,6 +1560,12 @@ abstract class AbstractSchemaManager
 
         $this->tryMethod('dropView', $view->getQuotedName($this->_platform));
         $this->createView($view);
+=======
+    /** @throws Exception */
+    public function dropSchemaObjects(Schema $schema): void
+    {
+        $this->executeStatements($schema->toDropSql($this->platform));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1213,7 +1575,11 @@ abstract class AbstractSchemaManager
      */
     public function alterSchema(SchemaDiff $schemaDiff): void
     {
+<<<<<<< HEAD
         $this->_execSql($this->_platform->getAlterSchemaSQL($schemaDiff));
+=======
+        $this->executeStatements($this->platform->getAlterSchemaSQL($schemaDiff));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1221,10 +1587,17 @@ abstract class AbstractSchemaManager
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function migrateSchema(Schema $toSchema): void
     {
         $schemaDiff = $this->createComparator()
             ->compareSchemas($this->introspectSchema(), $toSchema);
+=======
+    public function migrateSchema(Schema $newSchema): void
+    {
+        $schemaDiff = $this->createComparator()
+            ->compareSchemas($this->introspectSchema(), $newSchema);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $this->alterSchema($schemaDiff);
     }
@@ -1234,6 +1607,7 @@ abstract class AbstractSchemaManager
     /**
      * Alters an existing tables schema.
      *
+<<<<<<< HEAD
      * @return void
      *
      * @throws Exception
@@ -1241,11 +1615,19 @@ abstract class AbstractSchemaManager
     public function alterTable(TableDiff $tableDiff)
     {
         $this->_execSql($this->_platform->getAlterTableSQL($tableDiff));
+=======
+     * @throws Exception
+     */
+    public function alterTable(TableDiff $tableDiff): void
+    {
+        $this->executeStatements($this->platform->getAlterTableSQL($tableDiff));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Renames a given table to another name.
      *
+<<<<<<< HEAD
      * @param string $name    The current name of the table.
      * @param string $newName The new name of the table.
      *
@@ -1256,6 +1638,15 @@ abstract class AbstractSchemaManager
     public function renameTable($name, $newName)
     {
         $this->_execSql($this->_platform->getRenameTableSQL($name, $newName));
+=======
+     * @throws Exception
+     */
+    public function renameTable(string $name, string $newName): void
+    {
+        $this->connection->executeStatement(
+            $this->platform->getRenameTableSQL($name, $newName),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1263,6 +1654,7 @@ abstract class AbstractSchemaManager
      * the native DBMS data definition to a portable Doctrine definition
      */
 
+<<<<<<< HEAD
     /**
      * @param mixed[] $databases
      *
@@ -1365,6 +1757,18 @@ abstract class AbstractSchemaManager
     protected function _getPortableSequenceDefinition($sequence)
     {
         throw Exception::notSupported('Sequences');
+=======
+    /** @param array<string, string> $database */
+    protected function _getPortableDatabaseDefinition(array $database): string
+    {
+        throw NotSupported::new(__METHOD__);
+    }
+
+    /** @param array<string, mixed> $sequence */
+    protected function _getPortableSequenceDefinition(array $sequence): Sequence
+    {
+        throw NotSupported::new(__METHOD__);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1372,6 +1776,7 @@ abstract class AbstractSchemaManager
      *
      * The name of the created column instance however is kept in its case.
      *
+<<<<<<< HEAD
      * @param string    $table        The name of the table.
      * @param string    $database
      * @param mixed[][] $tableColumns
@@ -1413,6 +1818,21 @@ abstract class AbstractSchemaManager
             }
 
             $name        = strtolower($column->getQuotedName($this->_platform));
+=======
+     * @param array<int, array<string, mixed>> $tableColumns
+     *
+     * @return array<string, Column>
+     *
+     * @throws Exception
+     */
+    protected function _getPortableTableColumnList(string $table, string $database, array $tableColumns): array
+    {
+        $list = [];
+        foreach ($tableColumns as $tableColumn) {
+            $column = $this->_getPortableTableColumnDefinition($tableColumn);
+
+            $name        = strtolower($column->getQuotedName($this->platform));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $list[$name] = $column;
         }
 
@@ -1422,6 +1842,7 @@ abstract class AbstractSchemaManager
     /**
      * Gets Table Column Definition.
      *
+<<<<<<< HEAD
      * @param mixed[] $tableColumn
      *
      * @return Column
@@ -1429,10 +1850,18 @@ abstract class AbstractSchemaManager
      * @throws Exception
      */
     abstract protected function _getPortableTableColumnDefinition($tableColumn);
+=======
+     * @param array<string, mixed> $tableColumn
+     *
+     * @throws Exception
+     */
+    abstract protected function _getPortableTableColumnDefinition(array $tableColumn): Column;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Aggregates and groups the index results according to the required data result.
      *
+<<<<<<< HEAD
      * @param mixed[][]   $tableIndexes
      * @param string|null $tableName
      *
@@ -1441,6 +1870,15 @@ abstract class AbstractSchemaManager
      * @throws Exception
      */
     protected function _getPortableTableIndexesList($tableIndexes, $tableName = null)
+=======
+     * @param array<int, array<string, mixed>> $tableIndexes
+     *
+     * @return array<string, Index>
+     *
+     * @throws Exception
+     */
+    protected function _getPortableTableIndexesList(array $tableIndexes, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $result = [];
         foreach ($tableIndexes as $tableIndex) {
@@ -1474,6 +1912,7 @@ abstract class AbstractSchemaManager
             $result[$keyName]['options']['lengths'][] = $tableIndex['length'] ?? null;
         }
 
+<<<<<<< HEAD
         $eventManager = $this->_platform->getEventManager();
 
         $indexes = [];
@@ -1512,11 +1951,24 @@ abstract class AbstractSchemaManager
             }
 
             $indexes[$indexKey] = $index;
+=======
+        $indexes = [];
+        foreach ($result as $indexKey => $data) {
+            $indexes[$indexKey] = new Index(
+                $data['name'],
+                $data['columns'],
+                $data['unique'],
+                $data['primary'],
+                $data['flags'],
+                $data['options'],
+            );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $indexes;
     }
 
+<<<<<<< HEAD
     /**
      * @param mixed[][] $tables
      *
@@ -1580,6 +2032,20 @@ abstract class AbstractSchemaManager
      * @return ForeignKeyConstraint[]
      */
     protected function _getPortableTableForeignKeysList($tableForeignKeys)
+=======
+    /** @param array<string, string> $table */
+    abstract protected function _getPortableTableDefinition(array $table): string;
+
+    /** @param array<string, mixed> $view */
+    abstract protected function _getPortableViewDefinition(array $view): View;
+
+    /**
+     * @param array<int|string, array<string, mixed>> $tableForeignKeys
+     *
+     * @return array<int, ForeignKeyConstraint>
+     */
+    protected function _getPortableTableForeignKeysList(array $tableForeignKeys): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $list = [];
 
@@ -1590,6 +2056,7 @@ abstract class AbstractSchemaManager
         return $list;
     }
 
+<<<<<<< HEAD
     /**
      * @param mixed $tableForeignKey
      *
@@ -1615,10 +2082,25 @@ abstract class AbstractSchemaManager
     {
         foreach ((array) $sql as $query) {
             $this->_conn->executeStatement($query);
+=======
+    /** @param array<string, mixed> $tableForeignKey */
+    abstract protected function _getPortableTableForeignKeyDefinition(array $tableForeignKey): ForeignKeyConstraint;
+
+    /**
+     * @param array<int, string> $sql
+     *
+     * @throws Exception
+     */
+    private function executeStatements(array $sql): void
+    {
+        foreach ($sql as $query) {
+            $this->connection->executeStatement($query);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
     }
 
     /**
+<<<<<<< HEAD
      * Creates a schema instance for the current database.
      *
      * @deprecated Use {@link introspectSchema()} instead.
@@ -1654,18 +2136,39 @@ abstract class AbstractSchemaManager
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Returns a {@see Schema} instance representing the current database schema.
      *
      * @throws Exception
      */
     public function introspectSchema(): Schema
     {
+<<<<<<< HEAD
         return $this->createSchema();
+=======
+        $schemaNames = [];
+
+        if ($this->platform->supportsSchemas()) {
+            $schemaNames = $this->listSchemaNames();
+        }
+
+        $sequences = [];
+
+        if ($this->platform->supportsSequences()) {
+            $sequences = $this->listSequences();
+        }
+
+        $tables = $this->listTables();
+
+        return new Schema($tables, $sequences, $this->createSchemaConfig(), $schemaNames);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Creates the configuration for this schema.
      *
+<<<<<<< HEAD
      * @return SchemaConfig
      *
      * @throws Exception
@@ -1681,6 +2184,16 @@ abstract class AbstractSchemaManager
         }
 
         $params = $this->_conn->getParams();
+=======
+     * @throws Exception
+     */
+    public function createSchemaConfig(): SchemaConfig
+    {
+        $schemaConfig = new SchemaConfig();
+        $schemaConfig->setMaxIdentifierLength($this->platform->getMaxIdentifierLength());
+
+        $params = $this->connection->getParams();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (! isset($params['defaultTableOptions'])) {
             $params['defaultTableOptions'] = [];
         }
@@ -1694,6 +2207,7 @@ abstract class AbstractSchemaManager
         return $schemaConfig;
     }
 
+<<<<<<< HEAD
     /**
      * The search path for namespaces in the currently connected database.
      *
@@ -1776,6 +2290,12 @@ abstract class AbstractSchemaManager
     private function getDatabase(string $methodName): string
     {
         $database = $this->_conn->getDatabase();
+=======
+    /** @throws Exception */
+    private function getDatabase(string $methodName): string
+    {
+        $database = $this->connection->getDatabase();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if ($database === null) {
             throw DatabaseRequired::new($methodName);
@@ -1786,7 +2306,11 @@ abstract class AbstractSchemaManager
 
     public function createComparator(): Comparator
     {
+<<<<<<< HEAD
         return new Comparator($this->_platform);
+=======
+        return new Comparator($this->platform);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**

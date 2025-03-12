@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -14,6 +19,7 @@ use function substr;
 /**
  * An abstraction class for a foreign key constraint.
  */
+<<<<<<< HEAD
 class ForeignKeyConstraint extends AbstractAsset implements Constraint
 {
     /**
@@ -52,10 +58,33 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * @var mixed[]
      */
     protected $_options;
+=======
+class ForeignKeyConstraint extends AbstractAsset
+{
+    /**
+     * Asset identifier instances of the referencing table column names the foreign key constraint is associated with.
+     *
+     * @var array<string, Identifier>
+     */
+    protected array $_localColumnNames;
+
+    /**
+     * Table or asset identifier instance of the referenced table name the foreign key constraint is associated with.
+     */
+    protected Identifier $_foreignTableName;
+
+    /**
+     * Asset identifier instances of the referenced table column names the foreign key constraint is associated with.
+     *
+     * @var array<string, Identifier>
+     */
+    protected array $_foreignColumnNames;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Initializes the foreign key constraint.
      *
+<<<<<<< HEAD
      * @param string[]     $localColumnNames   Names of the referencing table columns.
      * @param Table|string $foreignTableName   Referenced table.
      * @param string[]     $foreignColumnNames Names of the referenced table columns.
@@ -89,6 +118,33 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * @param string[] $names
      *
      * @return Identifier[]
+=======
+     * @param array<int, string>   $localColumnNames   Names of the referencing table columns.
+     * @param string               $foreignTableName   Referenced table.
+     * @param array<int, string>   $foreignColumnNames Names of the referenced table columns.
+     * @param string               $name               Name of the foreign key constraint.
+     * @param array<string, mixed> $options            Options associated with the foreign key constraint.
+     */
+    public function __construct(
+        array $localColumnNames,
+        string $foreignTableName,
+        array $foreignColumnNames,
+        string $name = '',
+        protected array $options = [],
+    ) {
+        $this->_setName($name);
+
+        $this->_localColumnNames = $this->createIdentifierMap($localColumnNames);
+        $this->_foreignTableName = new Identifier($foreignTableName);
+
+        $this->_foreignColumnNames = $this->createIdentifierMap($foreignColumnNames);
+    }
+
+    /**
+     * @param array<int, string> $names
+     *
+     * @return array<string, Identifier>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     private function createIdentifierMap(array $names): array
     {
@@ -102,6 +158,7 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     }
 
     /**
+<<<<<<< HEAD
      * Returns the name of the referencing table
      * the foreign key constraint is associated with.
      *
@@ -146,6 +203,14 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * @return string[]
      */
     public function getLocalColumns()
+=======
+     * Returns the names of the referencing table columns
+     * the foreign key constraint is associated with.
+     *
+     * @return array<int, string>
+     */
+    public function getLocalColumns(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return array_keys($this->_localColumnNames);
     }
@@ -160,9 +225,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      *
      * @param AbstractPlatform $platform The platform to use for quotation.
      *
+<<<<<<< HEAD
      * @return string[]
      */
     public function getQuotedLocalColumns(AbstractPlatform $platform)
+=======
+     * @return array<int, string>
+     */
+    public function getQuotedLocalColumns(AbstractPlatform $platform): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $columns = [];
 
@@ -176,16 +247,25 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     /**
      * Returns unquoted representation of local table column names for comparison with other FK
      *
+<<<<<<< HEAD
      * @return string[]
      */
     public function getUnquotedLocalColumns()
     {
         return array_map([$this, 'trimQuotes'], $this->getLocalColumns());
+=======
+     * @return array<int, string>
+     */
+    public function getUnquotedLocalColumns(): array
+    {
+        return array_map($this->trimQuotes(...), $this->getLocalColumns());
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns unquoted representation of foreign table column names for comparison with other FK
      *
+<<<<<<< HEAD
      * @return string[]
      */
     public function getUnquotedForeignColumns()
@@ -224,25 +304,42 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     public function getQuotedColumns(AbstractPlatform $platform)
     {
         return $this->getQuotedLocalColumns($platform);
+=======
+     * @return array<int, string>
+     */
+    public function getUnquotedForeignColumns(): array
+    {
+        return array_map($this->trimQuotes(...), $this->getForeignColumns());
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the name of the referenced table
      * the foreign key constraint is associated with.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getForeignTableName()
+=======
+     */
+    public function getForeignTableName(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->_foreignTableName->getName();
     }
 
     /**
      * Returns the non-schema qualified foreign table name.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getUnqualifiedForeignTableName()
+=======
+     */
+    public function getUnqualifiedForeignTableName(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $name     = $this->_foreignTableName->getName();
         $position = strrpos($name, '.');
@@ -263,10 +360,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * Otherwise the plain unquoted value as inserted is returned.
      *
      * @param AbstractPlatform $platform The platform to use for quotation.
+<<<<<<< HEAD
      *
      * @return string
      */
     public function getQuotedForeignTableName(AbstractPlatform $platform)
+=======
+     */
+    public function getQuotedForeignTableName(AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->_foreignTableName->getQuotedName($platform);
     }
@@ -275,9 +377,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * Returns the names of the referenced table columns
      * the foreign key constraint is associated with.
      *
+<<<<<<< HEAD
      * @return string[]
      */
     public function getForeignColumns()
+=======
+     * @return array<int, string>
+     */
+    public function getForeignColumns(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return array_keys($this->_foreignColumnNames);
     }
@@ -292,9 +400,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      *
      * @param AbstractPlatform $platform The platform to use for quotation.
      *
+<<<<<<< HEAD
      * @return string[]
      */
     public function getQuotedForeignColumns(AbstractPlatform $platform)
+=======
+     * @return array<int, string>
+     */
+    public function getQuotedForeignColumns(AbstractPlatform $platform): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $columns = [];
 
@@ -308,6 +422,7 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     /**
      * Returns whether or not a given option
      * is associated with the foreign key constraint.
+<<<<<<< HEAD
      *
      * @param string $name Name of the option to check.
      *
@@ -316,10 +431,17 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     public function hasOption($name)
     {
         return isset($this->_options[$name]);
+=======
+     */
+    public function hasOption(string $name): bool
+    {
+        return isset($this->options[$name]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns an option associated with the foreign key constraint.
+<<<<<<< HEAD
      *
      * @param string $name Name of the option the foreign key constraint is associated with.
      *
@@ -328,25 +450,44 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     public function getOption($name)
     {
         return $this->_options[$name];
+=======
+     */
+    public function getOption(string $name): mixed
+    {
+        return $this->options[$name];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the options associated with the foreign key constraint.
      *
+<<<<<<< HEAD
      * @return mixed[]
      */
     public function getOptions()
     {
         return $this->_options;
+=======
+     * @return array<string, mixed>
+     */
+    public function getOptions(): array
+    {
+        return $this->options;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the referential action for UPDATE operations
      * on the referenced table the foreign key constraint is associated with.
+<<<<<<< HEAD
      *
      * @return string|null
      */
     public function onUpdate()
+=======
+     */
+    public function onUpdate(): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->onEvent('onUpdate');
     }
@@ -354,10 +495,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
     /**
      * Returns the referential action for DELETE operations
      * on the referenced table the foreign key constraint is associated with.
+<<<<<<< HEAD
      *
      * @return string|null
      */
     public function onDelete()
+=======
+     */
+    public function onDelete(): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->onEvent('onDelete');
     }
@@ -368,10 +514,17 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      *
      * @param string $event Name of the database operation/event to return the referential action for.
      */
+<<<<<<< HEAD
     private function onEvent($event): ?string
     {
         if (isset($this->_options[$event])) {
             $onEvent = strtoupper($this->_options[$event]);
+=======
+    private function onEvent(string $event): ?string
+    {
+        if (isset($this->options[$event])) {
+            $onEvent = strtoupper($this->options[$event]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             if ($onEvent !== 'NO ACTION' && $onEvent !== 'RESTRICT') {
                 return $onEvent;
@@ -388,10 +541,15 @@ class ForeignKeyConstraint extends AbstractAsset implements Constraint
      * matches one of the given index's columns, `false` otherwise.
      *
      * @param Index $index The index to be checked against.
+<<<<<<< HEAD
      *
      * @return bool
      */
     public function intersectsIndexColumns(Index $index)
+=======
+     */
+    public function intersectsIndexColumns(Index $index): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         foreach ($index->getColumns() as $indexColumn) {
             foreach ($this->_localColumnNames as $localColumn) {

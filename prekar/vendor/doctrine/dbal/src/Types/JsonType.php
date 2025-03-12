@@ -1,9 +1,19 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Types;
+
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\SerializationFailed;
+use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use JsonException;
 
 use function is_resource;
@@ -22,21 +32,32 @@ class JsonType extends Type
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSQLDeclaration(array $column, AbstractPlatform $platform)
+=======
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $platform->getJsonTypeDeclarationSQL($column);
     }
 
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param T $value
      *
      * @return (T is null ? null : string)
      *
      * @template T
      */
+<<<<<<< HEAD
     public function convertToDatabaseValue($value, AbstractPlatform $platform)
+=======
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return null;
@@ -45,6 +66,7 @@ class JsonType extends Type
         try {
             return json_encode($value, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         } catch (JsonException $e) {
+<<<<<<< HEAD
             throw ConversionException::conversionFailedSerialization($value, 'json', $e->getMessage(), $e);
         }
     }
@@ -53,6 +75,13 @@ class JsonType extends Type
      * {@inheritDoc}
      */
     public function convertToPHPValue($value, AbstractPlatform $platform)
+=======
+            throw SerializationFailed::new($value, 'json', $e->getMessage(), $e);
+        }
+    }
+
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null || $value === '') {
             return null;
@@ -65,6 +94,7 @@ class JsonType extends Type
         try {
             return json_decode($value, true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $e) {
+<<<<<<< HEAD
             throw ConversionException::conversionFailed($value, $this->getName(), $e);
         }
     }
@@ -93,4 +123,9 @@ class JsonType extends Type
 
         return ! $platform->hasNativeJsonType();
     }
+=======
+            throw ValueNotConvertible::new($value, 'json', $e->getMessage(), $e);
+        }
+    }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

@@ -28,6 +28,7 @@ final class ExceptionConverter implements ExceptionConverterInterface
 {
     public function convert(Exception $exception, ?Query $query): DriverException
     {
+<<<<<<< HEAD
         switch ($exception->getCode()) {
             case 102:
                 return new SyntaxErrorException($exception, $query);
@@ -65,5 +66,24 @@ final class ExceptionConverter implements ExceptionConverterInterface
         }
 
         return new DriverException($exception, $query);
+=======
+        return match ($exception->getCode()) {
+            102 => new SyntaxErrorException($exception, $query),
+            207 => new InvalidFieldNameException($exception, $query),
+            208 => new TableNotFoundException($exception, $query),
+            209 => new NonUniqueFieldNameException($exception, $query),
+            515 => new NotNullConstraintViolationException($exception, $query),
+            547,
+            4712 => new ForeignKeyConstraintViolationException($exception, $query),
+            2601,
+            2627 => new UniqueConstraintViolationException($exception, $query),
+            2714 => new TableExistsException($exception, $query),
+            3701,
+            15151 => new DatabaseObjectNotFoundException($exception, $query),
+            11001,
+            18456 => new ConnectionException($exception, $query),
+            default => new DriverException($exception, $query),
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

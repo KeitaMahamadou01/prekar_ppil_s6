@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\PgSQL;
 
 use Doctrine\DBAL\Driver\ServerInfoAwareConnection;
@@ -16,6 +17,19 @@ use function is_object;
 use function is_resource;
 use function pg_close;
 use function pg_escape_bytea;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\PgSQL;
+
+use Doctrine\DBAL\Driver\Connection as ConnectionInterface;
+use Doctrine\DBAL\Driver\Exception\NoIdentityValue;
+use Doctrine\DBAL\SQL\Parser;
+use PgSql\Connection as PgSqlConnection;
+
+use function assert;
+use function pg_close;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function pg_escape_literal;
 use function pg_get_result;
 use function pg_last_error;
@@ -23,6 +37,7 @@ use function pg_result_error;
 use function pg_send_prepare;
 use function pg_send_query;
 use function pg_version;
+<<<<<<< HEAD
 use function sprintf;
 use function uniqid;
 
@@ -46,6 +61,17 @@ final class Connection implements ServerInfoAwareConnection
 
         $this->connection = $connection;
         $this->parser     = new Parser(false);
+=======
+use function uniqid;
+
+final class Connection implements ConnectionInterface
+{
+    private readonly Parser $parser;
+
+    public function __construct(private readonly PgSqlConnection $connection)
+    {
+        $this->parser = new Parser(false);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function __destruct()
@@ -94,6 +120,7 @@ final class Connection implements ServerInfoAwareConnection
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function quote($value, $type = ParameterType::STRING)
     {
         if ($type === ParameterType::BINARY || $type === ParameterType::LARGE_OBJECT) {
@@ -101,6 +128,14 @@ final class Connection implements ServerInfoAwareConnection
         }
 
         return pg_escape_literal($this->connection, $value);
+=======
+    public function quote(string $value): string
+    {
+        $quotedValue = pg_escape_literal($this->connection, $value);
+        assert($quotedValue !== false);
+
+        return $quotedValue;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function exec(string $sql): int
@@ -109,6 +144,7 @@ final class Connection implements ServerInfoAwareConnection
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function lastInsertId($name = null)
     {
         if ($name !== null) {
@@ -146,6 +182,34 @@ final class Connection implements ServerInfoAwareConnection
         $this->exec('ROLLBACK');
 
         return true;
+=======
+    public function lastInsertId(): int|string
+    {
+        try {
+            return $this->query('SELECT LASTVAL()')->fetchOne();
+        } catch (Exception $exception) {
+            if ($exception->getSQLState() === '55000') {
+                throw NoIdentityValue::new($exception);
+            }
+
+            throw $exception;
+        }
+    }
+
+    public function beginTransaction(): void
+    {
+        $this->exec('BEGIN');
+    }
+
+    public function commit(): void
+    {
+        $this->exec('COMMIT');
+    }
+
+    public function rollBack(): void
+    {
+        $this->exec('ROLLBACK');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getServerVersion(): string
@@ -153,8 +217,12 @@ final class Connection implements ServerInfoAwareConnection
         return (string) pg_version($this->connection)['server'];
     }
 
+<<<<<<< HEAD
     /** @return PgSqlConnection|resource */
     public function getNativeConnection()
+=======
+    public function getNativeConnection(): PgSqlConnection
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->connection;
     }

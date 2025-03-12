@@ -21,7 +21,11 @@ final class UnexpectedValue extends UnexpectedValueException implements Exceptio
     }
 
     /** @return null */
+<<<<<<< HEAD
     public function getSQLState()
+=======
+    public function getSQLState(): string|null
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return null;
     }

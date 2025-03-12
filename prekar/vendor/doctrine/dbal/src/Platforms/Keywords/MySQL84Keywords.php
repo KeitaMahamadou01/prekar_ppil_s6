@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Doctrine\DBAL\Platforms\Keywords;
 
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function array_diff;
 use function array_merge;
 
@@ -17,6 +20,7 @@ class MySQL84Keywords extends MySQL80Keywords
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * @deprecated
      */
     public function getName()
@@ -36,6 +40,11 @@ class MySQL84Keywords extends MySQL80Keywords
      * @link https://dev.mysql.com/doc/refman/8.4/en/keywords.html
      */
     protected function getKeywords()
+=======
+     * @link https://dev.mysql.com/doc/refman/8.4/en/keywords.html
+     */
+    protected function getKeywords(): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $keywords = parent::getKeywords();
 

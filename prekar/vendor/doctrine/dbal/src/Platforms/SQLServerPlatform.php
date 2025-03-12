@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\DBAL\Connection;
@@ -9,10 +10,25 @@ use Doctrine\DBAL\Platforms\SQLServer\SQL\Builder\SQLServerSelectSQLBuilder;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\ColumnDiff;
 use Doctrine\DBAL\Schema\ForeignKeyConstraint;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnLengthRequired;
+use Doctrine\DBAL\LockMode;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Platforms\Keywords\SQLServerKeywords;
+use Doctrine\DBAL\Platforms\SQLServer\SQL\Builder\SQLServerSelectSQLBuilder;
+use Doctrine\DBAL\Schema\Column;
+use Doctrine\DBAL\Schema\ColumnDiff;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\Identifier;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\Sequence;
 use Doctrine\DBAL\Schema\SQLServerSchemaManager;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
@@ -30,10 +46,24 @@ use function explode;
 use function func_get_arg;
 use function func_get_args;
 use function func_num_args;
+=======
+use Doctrine\DBAL\Schema\TableDiff;
+use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
+use Doctrine\DBAL\TransactionIsolationLevel;
+use Doctrine\DBAL\Types\Types;
+use InvalidArgumentException;
+
+use function array_map;
+use function array_merge;
+use function array_unique;
+use function array_values;
+use function explode;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function implode;
 use function is_array;
 use function is_bool;
 use function is_numeric;
+<<<<<<< HEAD
 use function is_string;
 use function preg_match;
 use function preg_match_all;
@@ -42,6 +72,15 @@ use function str_ends_with;
 use function str_replace;
 use function str_starts_with;
 use function strpos;
+=======
+use function preg_match;
+use function preg_match_all;
+use function sprintf;
+use function str_contains;
+use function str_ends_with;
+use function str_replace;
+use function str_starts_with;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtoupper;
 use function substr;
 use function substr_count;
@@ -54,23 +93,37 @@ use const PREG_OFFSET_CAPTURE;
  */
 class SQLServerPlatform extends AbstractPlatform
 {
+<<<<<<< HEAD
+=======
+    /** @internal Should be used only from within the {@see AbstractSchemaManager} class hierarchy. */
+    public const OPTION_DEFAULT_CONSTRAINT_NAME = 'default_constraint_name';
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function createSelectSQLBuilder(): SelectSQLBuilder
     {
         return new SQLServerSelectSQLBuilder($this);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCurrentDateSQL()
+=======
+    public function getCurrentDateSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getConvertExpression('date', 'GETDATE()');
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCurrentTimeSQL()
+=======
+    public function getCurrentTimeSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getConvertExpression('time', 'GETDATE()');
     }
@@ -81,22 +134,36 @@ class SQLServerPlatform extends AbstractPlatform
      * @param string $dataType   The target native data type. Alias data types cannot be used.
      * @param string $expression The SQL expression to convert.
      */
+<<<<<<< HEAD
     private function getConvertExpression($dataType, $expression): string
+=======
+    private function getConvertExpression(string $dataType, string $expression): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return sprintf('CONVERT(%s, %s)', $dataType, $expression);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     protected function getDateArithmeticIntervalExpression($date, $operator, $interval, $unit)
     {
+=======
+    protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $factorClause = '';
 
         if ($operator === '-') {
             $factorClause = '-1 * ';
         }
 
+<<<<<<< HEAD
         return 'DATEADD(' . $unit . ', ' . $factorClause . $interval . ', ' . $date . ')';
     }
 
@@ -104,6 +171,12 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getDateDiffExpression($date1, $date2)
+=======
+        return 'DATEADD(' . $unit->value . ', ' . $factorClause . $interval . ', ' . $date . ')';
+    }
+
+    public function getDateDiffExpression(string $date1, string $date2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATEDIFF(day, ' . $date2 . ',' . $date1 . ')';
     }
@@ -111,6 +184,7 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * Microsoft SQL Server prefers "autoincrement" identity columns
      * since sequences can only be emulated with a table.
      *
@@ -133,26 +207,40 @@ class SQLServerPlatform extends AbstractPlatform
      * Microsoft SQL Server supports this through AUTO_INCREMENT columns.
      */
     public function supportsIdentityColumns()
+=======
+     * Microsoft SQL Server supports this through AUTO_INCREMENT columns.
+     */
+    public function supportsIdentityColumns(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsReleaseSavepoints()
+=======
+    public function supportsReleaseSavepoints(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsSchemas()
+=======
+    public function supportsSchemas(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -176,6 +264,10 @@ class SQLServerPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsColumnCollation()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsColumnCollation(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
@@ -199,12 +291,17 @@ class SQLServerPlatform extends AbstractPlatform
             ' MINVALUE ' . $sequence->getInitialValue();
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListSequencesSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListSequencesSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT seq.name,
                        CAST(
@@ -216,14 +313,19 @@ class SQLServerPlatform extends AbstractPlatform
                 FROM   sys.sequences AS seq';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSequenceNextValSQL($sequence)
+=======
+    public function getSequenceNextValSQL(string $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT NEXT VALUE FOR ' . $sequence;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -239,11 +341,22 @@ class SQLServerPlatform extends AbstractPlatform
         );
 
         return true;
+=======
+    public function getDropForeignKeySQL(string $foreignKey, string $table): string
+    {
+        return $this->getDropConstraintSQL($foreignKey, $table);
+    }
+
+    public function getDropIndexSQL(string $name, string $table): string
+    {
+        return 'DROP INDEX ' . $name . ' ON ' . $table;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDropForeignKeySQL($foreignKey, $table)
     {
         if (! $foreignKey instanceof ForeignKeyConstraint) {
@@ -302,6 +415,9 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $defaultConstraintsSql = [];
         $commentsSql           = [];
@@ -321,7 +437,11 @@ class SQLServerPlatform extends AbstractPlatform
             // Build default constraints SQL statements.
             if (isset($column['default'])) {
                 $defaultConstraintsSql[] = 'ALTER TABLE ' . $name .
+<<<<<<< HEAD
                     ' ADD' . $this->getDefaultConstraintDeclarationSQL($name, $column);
+=======
+                    ' ADD' . $this->getDefaultConstraintDeclarationSQL($column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             if (empty($column['comment']) && ! is_numeric($column['comment'])) {
@@ -334,8 +454,13 @@ class SQLServerPlatform extends AbstractPlatform
         $columnListSql = $this->getColumnDeclarationListSQL($columns);
 
         if (isset($options['uniqueConstraints']) && ! empty($options['uniqueConstraints'])) {
+<<<<<<< HEAD
             foreach ($options['uniqueConstraints'] as $constraintName => $definition) {
                 $columnListSql .= ', ' . $this->getUniqueConstraintDeclarationSQL($constraintName, $definition);
+=======
+            foreach ($options['uniqueConstraints'] as $definition) {
+                $columnListSql .= ', ' . $this->getUniqueConstraintDeclarationSQL($definition);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -375,6 +500,7 @@ class SQLServerPlatform extends AbstractPlatform
         return array_merge($sql, $commentsSql, $defaultConstraintsSql);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -394,12 +520,21 @@ class SQLServerPlatform extends AbstractPlatform
         }
 
         $sql = 'ALTER TABLE ' . $identifier . ' ADD PRIMARY KEY';
+=======
+    public function getCreatePrimaryKeySQL(Index $index, string $table): string
+    {
+        $sql = 'ALTER TABLE ' . $table . ' ADD PRIMARY KEY';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if ($index->hasFlag('nonclustered')) {
             $sql .= ' NONCLUSTERED';
         }
 
+<<<<<<< HEAD
         return $sql . ' (' . $this->getIndexFieldDeclarationListSQL($index) . ')';
+=======
+        return $sql . ' (' . implode(', ', $index->getQuotedColumns($this)) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     private function unquoteSingleIdentifier(string $possiblyQuotedName): string
@@ -420,6 +555,7 @@ class SQLServerPlatform extends AbstractPlatform
      * as column comments are stored in the same property there when
      * specifying a column's "Description" attribute.
      *
+<<<<<<< HEAD
      * @param string      $tableName  The quoted table name to which the column belongs.
      * @param string      $columnName The quoted column name to create the comment for.
      * @param string|null $comment    The column's comment.
@@ -429,6 +565,15 @@ class SQLServerPlatform extends AbstractPlatform
     protected function getCreateColumnCommentSQL($tableName, $columnName, $comment)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+     * @param string $tableName  The quoted table name to which the column belongs.
+     * @param string $columnName The quoted column name to create the comment for.
+     * @param string $comment    The column's comment.
+     */
+    protected function getCreateColumnCommentSQL(string $tableName, string $columnName, string $comment): string
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schemaName, $tableName] = explode('.', $tableName);
         } else {
             $schemaName = 'dbo';
@@ -449,6 +594,7 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * Returns the SQL snippet for declaring a default constraint.
      *
+<<<<<<< HEAD
      * @internal The method should be only used from within the SQLServerPlatform class hierarchy.
      *
      * @param string  $table  Name of the table to return the default constraint declaration for.
@@ -462,10 +608,19 @@ class SQLServerPlatform extends AbstractPlatform
     {
         if (! isset($column['default'])) {
             throw new InvalidArgumentException("Incomplete column definition. 'default' required.");
+=======
+     * @param mixed[] $column Column definition.
+     */
+    protected function getDefaultConstraintDeclarationSQL(array $column): string
+    {
+        if (! isset($column['default'])) {
+            throw new InvalidArgumentException('Incomplete column definition. "default" required.');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $columnName = new Identifier($column['name']);
 
+<<<<<<< HEAD
         return ' CONSTRAINT ' .
             $this->generateDefaultConstraintName($table, $column['name']) .
             $this->getDefaultValueDeclarationSQL($column) .
@@ -476,6 +631,12 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getCreateIndexSQL(Index $index, $table)
+=======
+        return $this->getDefaultValueDeclarationSQL($column) . ' FOR ' . $columnName->getQuotedName($this);
+    }
+
+    public function getCreateIndexSQL(Index $index, string $table): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $constraint = parent::getCreateIndexSQL($index, $table);
 
@@ -486,10 +647,14 @@ class SQLServerPlatform extends AbstractPlatform
         return $constraint;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     protected function getCreateIndexSQLFlags(Index $index)
+=======
+    protected function getCreateIndexSQLFlags(Index $index): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $type = '';
         if ($index->isUnique()) {
@@ -507,10 +672,15 @@ class SQLServerPlatform extends AbstractPlatform
 
     /**
      * Extend unique key constraint with required filters
+<<<<<<< HEAD
      *
      * @param string $sql
      */
     private function _appendUniqueConstraintDefinition($sql, Index $index): string
+=======
+     */
+    private function _appendUniqueConstraintDefinition(string $sql, Index $index): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $fields = [];
 
@@ -524,6 +694,7 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getAlterTableSQL(TableDiff $diff)
     {
         $queryParts  = [];
@@ -532,30 +703,52 @@ class SQLServerPlatform extends AbstractPlatform
         $commentsSql = [];
 
         $table = $diff->getOldTable() ?? $diff->getName($this);
+=======
+    public function getAlterTableSQL(TableDiff $diff): array
+    {
+        $queryParts  = [];
+        $sql         = [];
+        $commentsSql = [];
+
+        $table = $diff->getOldTable();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         $tableName = $table->getName();
 
         foreach ($diff->getAddedColumns() as $column) {
+<<<<<<< HEAD
             if ($this->onSchemaAlterTableAddColumn($column, $diff, $columnSql)) {
                 continue;
             }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $columnProperties = $column->toArray();
 
             $addColumnSql = 'ADD ' . $this->getColumnDeclarationSQL($column->getQuotedName($this), $columnProperties);
 
             if (isset($columnProperties['default'])) {
+<<<<<<< HEAD
                 $addColumnSql .= ' CONSTRAINT ' . $this->generateDefaultConstraintName(
                     $tableName,
                     $column->getQuotedName($this),
                 ) . $this->getDefaultValueDeclarationSQL($columnProperties);
+=======
+                $addColumnSql .= $this->getDefaultValueDeclarationSQL($columnProperties);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $queryParts[] = $addColumnSql;
 
+<<<<<<< HEAD
             $comment = $this->getColumnComment($column);
 
             if (empty($comment) && ! is_numeric($comment)) {
+=======
+            $comment = $column->getComment();
+
+            if ($comment === '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -567,13 +760,19 @@ class SQLServerPlatform extends AbstractPlatform
         }
 
         foreach ($diff->getDroppedColumns() as $column) {
+<<<<<<< HEAD
             if ($this->onSchemaAlterTableRemoveColumn($column, $diff, $columnSql)) {
                 continue;
+=======
+            if ($column->getDefault() !== null) {
+                $queryParts[] = $this->getAlterTableDropDefaultConstraintClause($column);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $queryParts[] = 'DROP COLUMN ' . $column->getQuotedName($this);
         }
 
+<<<<<<< HEAD
         foreach ($diff->getModifiedColumns() as $columnDiff) {
             if ($this->onSchemaAlterTableChangeColumn($columnDiff, $diff, $columnSql)) {
                 continue;
@@ -611,12 +810,69 @@ class SQLServerPlatform extends AbstractPlatform
 
             // Do not add query part if only comment has changed.
             if ($columnDiff->hasCommentChanged() && count($columnDiff->changedProperties) === 1) {
+=======
+        $tableNameSQL = $table->getQuotedName($this);
+
+        foreach ($diff->getChangedColumns() as $columnDiff) {
+            $newColumn   = $columnDiff->getNewColumn();
+            $oldColumn   = $columnDiff->getOldColumn();
+            $nameChanged = $columnDiff->hasNameChanged();
+
+            if ($nameChanged) {
+                // sp_rename accepts the old name as a qualified name, so it should be quoted.
+                $oldColumnNameSQL = $oldColumn->getQuotedName($this);
+
+                // sp_rename accepts the new name as a literal value, so it cannot be quoted.
+                $newColumnName = $newColumn->getName();
+
+                $sql = array_merge(
+                    $sql,
+                    $this->getRenameColumnSQL($tableNameSQL, $oldColumnNameSQL, $newColumnName),
+                );
+            }
+
+            $newComment    = $newColumn->getComment();
+            $hasNewComment = $newComment !== '';
+
+                $oldComment    = $oldColumn->getComment();
+                $hasOldComment = $oldComment !== '';
+
+            if ($hasOldComment && $hasNewComment && $oldComment !== $newComment) {
+                $commentsSql[] = $this->getAlterColumnCommentSQL(
+                    $tableName,
+                    $newColumn->getQuotedName($this),
+                    $newComment,
+                );
+            } elseif ($hasOldComment && ! $hasNewComment) {
+                $commentsSql[] = $this->getDropColumnCommentSQL(
+                    $tableName,
+                    $newColumn->getQuotedName($this),
+                );
+            } elseif (! $hasOldComment && $hasNewComment) {
+                $commentsSql[] = $this->getCreateColumnCommentSQL(
+                    $tableName,
+                    $newColumn->getQuotedName($this),
+                    $newComment,
+                );
+            }
+
+            $columnNameSQL = $newColumn->getQuotedName($this);
+
+            $newDeclarationSQL     = $this->getColumnDeclarationSQL($columnNameSQL, $newColumn->toArray());
+            $oldDeclarationSQL     = $this->getColumnDeclarationSQL($columnNameSQL, $oldColumn->toArray());
+            $declarationSQLChanged = $newDeclarationSQL !== $oldDeclarationSQL;
+
+            $defaultChanged = $columnDiff->hasDefaultChanged();
+
+            if (! $declarationSQLChanged && ! $defaultChanged && ! $nameChanged) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
             $requireDropDefaultConstraint = $this->alterColumnRequiresDropDefaultConstraint($columnDiff);
 
             if ($requireDropDefaultConstraint) {
+<<<<<<< HEAD
                 $oldColumn = $columnDiff->getOldColumn();
 
                 if ($oldColumn !== null) {
@@ -636,6 +892,18 @@ class SQLServerPlatform extends AbstractPlatform
             if (
                 ! isset($columnProperties['default'])
                 || (! $requireDropDefaultConstraint && ! $columnDiff->hasDefaultChanged())
+=======
+                $queryParts[] = $this->getAlterTableDropDefaultConstraintClause($oldColumn);
+            }
+
+            if ($declarationSQLChanged) {
+                $queryParts[] = 'ALTER COLUMN ' . $newDeclarationSQL;
+            }
+
+            if (
+                    $newColumn->getDefault() === null
+                    || (! $requireDropDefaultConstraint && ! $defaultChanged)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ) {
                 continue;
             }
@@ -643,6 +911,7 @@ class SQLServerPlatform extends AbstractPlatform
             $queryParts[] = $this->getAlterTableAddDefaultConstraintClause($tableName, $newColumn);
         }
 
+<<<<<<< HEAD
         $tableNameSQL = $table->getQuotedName($this);
 
         foreach ($diff->getRenamedColumns() as $oldColumnName => $newColumn) {
@@ -673,10 +942,13 @@ class SQLServerPlatform extends AbstractPlatform
             return array_merge($tableSql, $columnSql);
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         foreach ($queryParts as $query) {
             $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ' . $query;
         }
 
+<<<<<<< HEAD
         $sql = array_merge($sql, $commentsSql);
 
         $newName = $diff->getNewName();
@@ -731,6 +1003,19 @@ class SQLServerPlatform extends AbstractPlatform
                 $this->quoteStringLiteral($newName),
             ),
         ];
+=======
+        return array_merge(
+            $this->getPreAlterTableIndexForeignKeySQL($diff),
+            $sql,
+            $commentsSql,
+            $this->getPostAlterTableIndexForeignKeySQL($diff),
+        );
+    }
+
+    public function getRenameTableSQL(string $oldName, string $newName): string
+    {
+        return $this->getRenameSQL($oldName, $newName);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -739,16 +1024,25 @@ class SQLServerPlatform extends AbstractPlatform
      * @param string $tableName The name of the table to generate the clause for.
      * @param Column $column    The column to generate the clause for.
      */
+<<<<<<< HEAD
     private function getAlterTableAddDefaultConstraintClause($tableName, Column $column): string
+=======
+    private function getAlterTableAddDefaultConstraintClause(string $tableName, Column $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $columnDef         = $column->toArray();
         $columnDef['name'] = $column->getQuotedName($this);
 
+<<<<<<< HEAD
         return 'ADD' . $this->getDefaultConstraintDeclarationSQL($tableName, $columnDef);
+=======
+        return 'ADD' . $this->getDefaultConstraintDeclarationSQL($columnDef);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL clause for dropping an existing default constraint in an ALTER TABLE statement.
+<<<<<<< HEAD
      *
      * @param string $tableName  The name of the table to generate the clause for.
      * @param string $columnName The name of the column to generate the clause for.
@@ -756,6 +1050,21 @@ class SQLServerPlatform extends AbstractPlatform
     private function getAlterTableDropDefaultConstraintClause($tableName, $columnName): string
     {
         return 'DROP CONSTRAINT ' . $this->generateDefaultConstraintName($tableName, $columnName);
+=======
+     */
+    private function getAlterTableDropDefaultConstraintClause(Column $column): string
+    {
+        if (! $column->hasPlatformOption(self::OPTION_DEFAULT_CONSTRAINT_NAME)) {
+            throw new InvalidArgumentException(
+                'Column ' . $column->getName() . ' was not properly introspected as it has a default value'
+                    . ' but does not have the default constraint name.',
+            );
+        }
+
+        return 'DROP CONSTRAINT ' . $this->quoteIdentifier(
+            $column->getPlatformOption(self::OPTION_DEFAULT_CONSTRAINT_NAME),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -768,6 +1077,7 @@ class SQLServerPlatform extends AbstractPlatform
      */
     private function alterColumnRequiresDropDefaultConstraint(ColumnDiff $columnDiff): bool
     {
+<<<<<<< HEAD
         $oldColumn = $columnDiff->getOldColumn();
 
         // We can only decide whether to drop an existing default constraint
@@ -779,6 +1089,11 @@ class SQLServerPlatform extends AbstractPlatform
         // We only need to drop an existing default constraint if we know the
         // column was defined with a default value before.
         if ($oldColumn->getDefault() === null) {
+=======
+        // We only need to drop an existing default constraint if we know the
+        // column was defined with a default value before.
+        if ($columnDiff->getOldColumn()->getDefault() === null) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             return false;
         }
 
@@ -804,6 +1119,7 @@ class SQLServerPlatform extends AbstractPlatform
      * as column comments are stored in the same property there when
      * specifying a column's "Description" attribute.
      *
+<<<<<<< HEAD
      * @param string      $tableName  The quoted table name to which the column belongs.
      * @param string      $columnName The quoted column name to alter the comment for.
      * @param string|null $comment    The column's comment.
@@ -813,6 +1129,15 @@ class SQLServerPlatform extends AbstractPlatform
     protected function getAlterColumnCommentSQL($tableName, $columnName, $comment)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+     * @param string $tableName  The quoted table name to which the column belongs.
+     * @param string $columnName The quoted column name to alter the comment for.
+     * @param string $comment    The column's comment.
+     */
+    protected function getAlterColumnCommentSQL(string $tableName, string $columnName, string $comment): string
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schemaName, $tableName] = explode('.', $tableName);
         } else {
             $schemaName = 'dbo';
@@ -843,12 +1168,19 @@ class SQLServerPlatform extends AbstractPlatform
      *
      * @param string $tableName  The quoted table name to which the column belongs.
      * @param string $columnName The quoted column name to drop the comment for.
+<<<<<<< HEAD
      *
      * @return string
      */
     protected function getDropColumnCommentSQL($tableName, $columnName)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+     */
+    protected function getDropColumnCommentSQL(string $tableName, string $columnName): string
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schemaName, $tableName] = explode('.', $tableName);
         } else {
             $schemaName = 'dbo';
@@ -868,6 +1200,7 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getRenameIndexSQL($oldIndexName, Index $index, $tableName)
     {
         return [sprintf(
@@ -877,13 +1210,46 @@ class SQLServerPlatform extends AbstractPlatform
             $index->getQuotedName($this),
         ),
         ];
+=======
+    protected function getRenameIndexSQL(string $oldIndexName, Index $index, string $tableName): array
+    {
+        return [$this->getRenameSQL($tableName . '.' . $oldIndexName, $index->getName(), 'INDEX')];
+    }
+
+    /**
+     * Returns the SQL for renaming a column
+     *
+     * @param string $tableName     The table to rename the column on.
+     * @param string $oldColumnName The name of the column we want to rename.
+     * @param string $newColumnName The name we should rename it to.
+     *
+     * @return list<string> The sequence of SQL statements for renaming the given column.
+     */
+    protected function getRenameColumnSQL(string $tableName, string $oldColumnName, string $newColumnName): array
+    {
+        return [$this->getRenameSQL($tableName . '.' . $oldColumnName, $newColumnName)];
+    }
+
+    /**
+     * Returns the SQL statement that will execute sp_rename with the given arguments.
+     */
+    private function getRenameSQL(string ...$arguments): string
+    {
+        return 'EXEC sp_rename '
+             . implode(', ', array_map(function (string $argument): string {
+                return 'N' . $this->quoteStringLiteral($argument);
+             }, $arguments));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the SQL statement for adding an extended property to a database object.
      *
+<<<<<<< HEAD
      * @internal The method should be only used from within the SQLServerPlatform class hierarchy.
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @link http://msdn.microsoft.com/en-us/library/ms180047%28v=sql.90%29.aspx
      *
      * @param string      $name       The name of the property to add.
@@ -894,6 +1260,7 @@ class SQLServerPlatform extends AbstractPlatform
      * @param string|null $level1Name The name of the object at level 1 the property belongs to.
      * @param string|null $level2Type The type of the object at level 2 the property belongs to.
      * @param string|null $level2Name The name of the object at level 2 the property belongs to.
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -907,6 +1274,19 @@ class SQLServerPlatform extends AbstractPlatform
         $level2Type = null,
         $level2Name = null
     ) {
+=======
+     */
+    protected function getAddExtendedPropertySQL(
+        string $name,
+        ?string $value = null,
+        ?string $level0Type = null,
+        ?string $level0Name = null,
+        ?string $level1Type = null,
+        ?string $level1Name = null,
+        ?string $level2Type = null,
+        ?string $level2Name = null,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'EXEC sp_addextendedproperty ' .
             'N' . $this->quoteStringLiteral($name) . ', N' . $this->quoteStringLiteral($value ?? '') . ', ' .
             'N' . $this->quoteStringLiteral($level0Type ?? '') . ', ' . $level0Name . ', ' .
@@ -920,8 +1300,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * Returns the SQL statement for dropping an extended property from a database object.
      *
+<<<<<<< HEAD
      * @internal The method should be only used from within the SQLServerPlatform class hierarchy.
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @link http://technet.microsoft.com/en-gb/library/ms178595%28v=sql.90%29.aspx
      *
      * @param string      $name       The name of the property to drop.
@@ -931,6 +1314,7 @@ class SQLServerPlatform extends AbstractPlatform
      * @param string|null $level1Name The name of the object at level 1 the property belongs to.
      * @param string|null $level2Type The type of the object at level 2 the property belongs to.
      * @param string|null $level2Name The name of the object at level 2 the property belongs to.
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -943,6 +1327,18 @@ class SQLServerPlatform extends AbstractPlatform
         $level2Type = null,
         $level2Name = null
     ) {
+=======
+     */
+    protected function getDropExtendedPropertySQL(
+        string $name,
+        ?string $level0Type = null,
+        ?string $level0Name = null,
+        ?string $level1Type = null,
+        ?string $level1Name = null,
+        ?string $level2Type = null,
+        ?string $level2Name = null,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'EXEC sp_dropextendedproperty ' .
             'N' . $this->quoteStringLiteral($name) . ', ' .
             'N' . $this->quoteStringLiteral($level0Type ?? '') . ', ' . $level0Name . ', ' .
@@ -956,8 +1352,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * Returns the SQL statement for updating an extended property of a database object.
      *
+<<<<<<< HEAD
      * @internal The method should be only used from within the SQLServerPlatform class hierarchy.
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @link http://msdn.microsoft.com/en-us/library/ms186885%28v=sql.90%29.aspx
      *
      * @param string      $name       The name of the property to update.
@@ -968,6 +1367,7 @@ class SQLServerPlatform extends AbstractPlatform
      * @param string|null $level1Name The name of the object at level 1 the property belongs to.
      * @param string|null $level2Type The type of the object at level 2 the property belongs to.
      * @param string|null $level2Name The name of the object at level 2 the property belongs to.
+<<<<<<< HEAD
      *
      * @return string
      */
@@ -981,6 +1381,19 @@ class SQLServerPlatform extends AbstractPlatform
         $level2Type = null,
         $level2Name = null
     ) {
+=======
+     */
+    protected function getUpdateExtendedPropertySQL(
+        string $name,
+        ?string $value = null,
+        ?string $level0Type = null,
+        ?string $level0Name = null,
+        ?string $level1Type = null,
+        ?string $level1Name = null,
+        ?string $level2Type = null,
+        ?string $level2Name = null,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'EXEC sp_updateextendedproperty ' .
             'N' . $this->quoteStringLiteral($name) . ', N' . $this->quoteStringLiteral($value ?? '') . ', ' .
             'N' . $this->quoteStringLiteral($level0Type ?? '') . ', ' . $level0Name . ', ' .
@@ -991,14 +1404,19 @@ class SQLServerPlatform extends AbstractPlatform
             );
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getEmptyIdentityInsertSQL($quotedTableName, $quotedIdentifierColumnName)
+=======
+    public function getEmptyIdentityInsertSQL(string $quotedTableName, string $quotedIdentifierColumnName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INSERT INTO ' . $quotedTableName . ' DEFAULT VALUES';
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -1106,12 +1524,17 @@ class SQLServerPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListViewsSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListViewsSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return "SELECT name, definition FROM sysobjects
                     INNER JOIN sys.sql_modules ON sysobjects.id = sys.sql_modules.object_id
                 WHERE type = 'V' ORDER BY name";
     }
 
+<<<<<<< HEAD
     /**
      * Returns the where clause to filter schema and table name in a query.
      *
@@ -1173,6 +1596,33 @@ class SQLServerPlatform extends AbstractPlatform
             }
 
             return $trimFn . '(' . $str . ')';
+=======
+    public function getLocateExpression(string $string, string $substring, ?string $start = null): string
+    {
+        if ($start === null) {
+            return sprintf('CHARINDEX(%s, %s)', $substring, $string);
+        }
+
+        return sprintf('CHARINDEX(%s, %s, %s)', $substring, $string, $start);
+    }
+
+    public function getModExpression(string $dividend, string $divisor): string
+    {
+        return $dividend . ' % ' . $divisor;
+    }
+
+    public function getTrimExpression(
+        string $str,
+        TrimMode $mode = TrimMode::UNSPECIFIED,
+        ?string $char = null,
+    ): string {
+        if ($char === null) {
+            return match ($mode) {
+                TrimMode::LEADING => 'LTRIM(' . $str . ')',
+                TrimMode::TRAILING => 'RTRIM(' . $str . ')',
+                default => 'LTRIM(RTRIM(' . $str . '))',
+            };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $pattern = "'%[^' + " . $char . " + ']%'";
@@ -1191,6 +1641,7 @@ class SQLServerPlatform extends AbstractPlatform
             . ') - 1, null))) - 1, null))';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1205,10 +1656,20 @@ class SQLServerPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListDatabasesSQL()
+=======
+    public function getConcatExpression(string ...$string): string
+    {
+        return sprintf('CONCAT(%s)', implode(', ', $string));
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListDatabasesSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT * FROM sys.databases';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1244,6 +1705,20 @@ class SQLServerPlatform extends AbstractPlatform
     public function getLengthExpression($column)
     {
         return 'LEN(' . $column . ')';
+=======
+    public function getSubstringExpression(string $string, string $start, ?string $length = null): string
+    {
+        if ($length === null) {
+            return sprintf('SUBSTRING(%s, %s, LEN(%s) - %s + 1)', $string, $start, $string, $start);
+        }
+
+        return sprintf('SUBSTRING(%s, %s, %s)', $string, $start, $length);
+    }
+
+    public function getLengthExpression(string $string): string
+    {
+        return 'LEN(' . $string . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getCurrentDatabaseExpression(): string
@@ -1251,10 +1726,14 @@ class SQLServerPlatform extends AbstractPlatform
         return 'DB_NAME()';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSetTransactionIsolationSQL($level)
+=======
+    public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SET TRANSACTION ISOLATION LEVEL ' . $this->_getTransactionIsolationLevelSQL($level);
     }
@@ -1262,7 +1741,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getIntegerTypeDeclarationSQL(array $column)
+=======
+    public function getIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1270,7 +1753,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBigIntTypeDeclarationSQL(array $column)
+=======
+    public function getBigIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BIGINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1278,7 +1765,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSmallIntTypeDeclarationSQL(array $column)
+=======
+    public function getSmallIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SMALLINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1286,7 +1777,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getGuidTypeDeclarationSQL(array $column)
+=======
+    public function getGuidTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'UNIQUEIDENTIFIER';
     }
@@ -1294,11 +1789,38 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTzTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTzTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATETIMEOFFSET(6)';
     }
 
+<<<<<<< HEAD
+=======
+    protected function getCharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        $sql = 'NCHAR';
+
+        if ($length !== null) {
+            $sql .= sprintf('(%d)', $length);
+        }
+
+        return $sql;
+    }
+
+    protected function getVarcharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        if ($length === null) {
+            throw ColumnLengthRequired::new($this, 'NVARCHAR');
+        }
+
+        return sprintf('NVARCHAR(%d)', $length);
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * {@inheritDoc}
      */
@@ -1307,15 +1829,23 @@ class SQLServerPlatform extends AbstractPlatform
         $length = $column['length'] ?? null;
 
         if (empty($column['fixed'])) {
+<<<<<<< HEAD
             return sprintf('VARCHAR(%d)', $length ?? 255);
         }
 
         return sprintf('CHAR(%d)', $length ?? 255);
+=======
+            return parent::getVarcharTypeDeclarationSQLSnippet($length);
+        }
+
+        return parent::getCharTypeDeclarationSQLSnippet($length);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getVarcharTypeDeclarationSQLSnippet($length, $fixed/*, $lengthOmitted = false*/)
     {
         if ($length <= 0 || (func_num_args() > 2 && func_get_arg(2))) {
@@ -1371,6 +1901,9 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getClobTypeDeclarationSQL(array $column)
+=======
+    public function getClobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'VARCHAR(MAX)';
     }
@@ -1378,7 +1911,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCommonIntegerTypeDeclarationSQL(array $column)
+=======
+    protected function _getCommonIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return ! empty($column['autoincrement']) ? ' IDENTITY' : '';
     }
@@ -1386,7 +1923,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         // 3 - microseconds precision length
         // http://msdn.microsoft.com/en-us/library/ms187819.aspx
@@ -1396,7 +1937,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTypeDeclarationSQL(array $column)
+=======
+    public function getDateTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -1404,7 +1949,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getTimeTypeDeclarationSQL(array $column)
+=======
+    public function getTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIME(0)';
     }
@@ -1412,15 +1961,23 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBooleanTypeDeclarationSQL(array $column)
+=======
+    public function getBooleanTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BIT';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     protected function doModifyLimitQuery($query, $limit, $offset)
+=======
+    protected function doModifyLimitQuery(string $query, ?int $limit, int $offset): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($limit === null && $offset <= 0) {
             return $query;
@@ -1453,10 +2010,14 @@ class SQLServerPlatform extends AbstractPlatform
         return $query;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function convertBooleans($item)
+=======
+    public function convertBooleans(mixed $item): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (is_array($item)) {
             foreach ($item as $key => $value) {
@@ -1473,54 +2034,79 @@ class SQLServerPlatform extends AbstractPlatform
         return $item;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCreateTemporaryTableSnippetSQL()
+=======
+    public function getCreateTemporaryTableSnippetSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE TABLE';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTemporaryTableName($tableName)
+=======
+    public function getTemporaryTableName(string $tableName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '#' . $tableName;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateTimeFormatString()
+=======
+    public function getDateTimeFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:s.u';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateFormatString()
+=======
+    public function getDateFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTimeFormatString()
+=======
+    public function getTimeFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'H:i:s';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateTimeTzFormatString()
+=======
+    public function getDateTimeTzFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:s.u P';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1533,6 +2119,9 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     protected function initializeDoctrineTypeMappings()
+=======
+    protected function initializeDoctrineTypeMappings(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->doctrineTypeMapping = [
             'bigint'           => Types::BIGINT,
@@ -1555,7 +2144,11 @@ class SQLServerPlatform extends AbstractPlatform
             'ntext'            => Types::TEXT,
             'numeric'          => Types::DECIMAL,
             'nvarchar'         => Types::STRING,
+<<<<<<< HEAD
             'real'             => Types::FLOAT,
+=======
+            'real'             => Types::SMALLFLOAT,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'smalldatetime'    => Types::DATETIME_MUTABLE,
             'smallint'         => Types::SMALLINT,
             'smallmoney'       => Types::INTEGER,
@@ -1570,36 +2163,53 @@ class SQLServerPlatform extends AbstractPlatform
         ];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function createSavePoint($savepoint)
+=======
+    public function createSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SAVE TRANSACTION ' . $savepoint;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function releaseSavePoint($savepoint)
+=======
+    public function releaseSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function rollbackSavePoint($savepoint)
+=======
+    public function rollbackSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'ROLLBACK TRANSACTION ' . $savepoint;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function getForeignKeyReferentialActionSQL($action)
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getForeignKeyReferentialActionSQL(string $action): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         // RESTRICT is not supported, therefore falling back to NO ACTION.
         if (strtoupper($action) === 'RESTRICT') {
@@ -1609,6 +2219,7 @@ class SQLServerPlatform extends AbstractPlatform
         return parent::getForeignKeyReferentialActionSQL($action);
     }
 
+<<<<<<< HEAD
     public function appendLockHint(string $fromClause, int $lockMode): string
     {
         switch ($lockMode) {
@@ -1658,14 +2269,36 @@ class SQLServerPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function quoteSingleIdentifier($str)
+=======
+    public function appendLockHint(string $fromClause, LockMode $lockMode): string
+    {
+        return match ($lockMode) {
+            LockMode::NONE,
+            LockMode::OPTIMISTIC => $fromClause,
+            LockMode::PESSIMISTIC_READ => $fromClause . ' WITH (HOLDLOCK, ROWLOCK)',
+            LockMode::PESSIMISTIC_WRITE => $fromClause . ' WITH (UPDLOCK, ROWLOCK)',
+        };
+    }
+
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new SQLServerKeywords();
+    }
+
+    public function quoteSingleIdentifier(string $str): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '[' . str_replace(']', ']]', $str) . ']';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTruncateTableSQL($tableName, $cascade = false)
+=======
+    public function getTruncateTableSQL(string $tableName, bool $cascade = false): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier = new Identifier($tableName);
 
@@ -1675,7 +2308,11 @@ class SQLServerPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBlobTypeDeclarationSQL(array $column)
+=======
+    public function getBlobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'VARBINARY(MAX)';
     }
@@ -1685,16 +2322,24 @@ class SQLServerPlatform extends AbstractPlatform
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
+<<<<<<< HEAD
     public function getColumnDeclarationSQL($name, array $column)
     {
         if (isset($column['columnDefinition'])) {
             $columnDef = $this->getCustomTypeDeclarationSQL($column);
+=======
+    public function getColumnDeclarationSQL(string $name, array $column): string
+    {
+        if (isset($column['columnDefinition'])) {
+            $declaration = $column['columnDefinition'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } else {
             $collation = ! empty($column['collation']) ?
                 ' ' . $this->getColumnCollationDeclarationSQL($column['collation']) : '';
 
             $notnull = ! empty($column['notnull']) ? ' NOT NULL' : '';
 
+<<<<<<< HEAD
             if (! empty($column['unique'])) {
                 Deprecation::trigger(
                     'doctrine/dbal',
@@ -1732,6 +2377,19 @@ class SQLServerPlatform extends AbstractPlatform
      * SQL Server does not support quoting collation identifiers.
      */
     public function getColumnCollationDeclarationSQL($collation)
+=======
+            $typeDecl    = $column['type']->getSQLDeclaration($column, $this);
+            $declaration = $typeDecl . $collation . $notnull;
+        }
+
+        return $name . ' ' . $declaration;
+    }
+
+    /**
+     * SQL Server does not support quoting collation identifiers.
+     */
+    public function getColumnCollationDeclarationSQL(string $collation): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'COLLATE ' . $collation;
     }
@@ -1751,6 +2409,7 @@ class SQLServerPlatform extends AbstractPlatform
         return parent::getLikeWildcardCharacters() . '[]^';
     }
 
+<<<<<<< HEAD
     /**
      * Returns a unique default constraint name for a table and column.
      *
@@ -1776,6 +2435,9 @@ class SQLServerPlatform extends AbstractPlatform
     }
 
     protected function getCommentOnTableSQL(string $tableName, ?string $comment): string
+=======
+    protected function getCommentOnTableSQL(string $tableName, string $comment): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->getAddExtendedPropertySQL(
             'MS_Description',
@@ -1787,6 +2449,7 @@ class SQLServerPlatform extends AbstractPlatform
         );
     }
 
+<<<<<<< HEAD
     /** @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon. */
     public function getListTableMetadataSQL(string $table): string
     {
@@ -1807,6 +2470,9 @@ class SQLServerPlatform extends AbstractPlatform
 
     /** @param string $query */
     private function shouldAddOrderBy($query): bool
+=======
+    private function shouldAddOrderBy(string $query): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         // Find the position of the last instance of ORDER BY and ensure it is not within a parenthetical statement
         // but can be in a newline

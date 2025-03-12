@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Tools;
 
 use Doctrine\DBAL\Driver;
@@ -22,6 +27,7 @@ use function substr;
 /** @phpstan-import-type Params from DriverManager */
 final class DsnParser
 {
+<<<<<<< HEAD
     /** @var array<string, string|class-string<Driver>> */
     private array $schemeMapping;
 
@@ -29,6 +35,12 @@ final class DsnParser
     public function __construct(array $schemeMapping = [])
     {
         $this->schemeMapping = $schemeMapping;
+=======
+    /** @param array<string, string|class-string<Driver>> $schemeMapping An array used to map DSN schemes to DBAL drivers */
+    public function __construct(
+        private readonly array $schemeMapping = [],
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -38,7 +50,11 @@ final class DsnParser
      */
     public function parse(
         #[SensitiveParameter]
+<<<<<<< HEAD
         string $dsn
+=======
+        string $dsn,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): array {
         // (pdo-)?sqlite3?:///... => (pdo-)?sqlite3?://localhost/... or else the URL will be invalid
         $url = preg_replace('#^((?:pdo-)?sqlite3?):///#', '$1://localhost/', $dsn);

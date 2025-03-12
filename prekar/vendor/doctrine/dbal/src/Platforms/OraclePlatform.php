@@ -1,25 +1,43 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnLengthRequired;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Platforms\Keywords\OracleKeywords;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\ForeignKeyConstraint;
 use Doctrine\DBAL\Schema\Identifier;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\OracleSchemaManager;
 use Doctrine\DBAL\Schema\Sequence;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\Table;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\TransactionIsolationLevel;
 use Doctrine\DBAL\Types\BinaryType;
 use Doctrine\DBAL\Types\Types;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use InvalidArgumentException;
 
 use function array_merge;
 use function count;
 use function explode;
+<<<<<<< HEAD
 use function func_get_arg;
 use function func_num_args;
 use function implode;
@@ -27,6 +45,12 @@ use function preg_match;
 use function sprintf;
 use function strlen;
 use function strpos;
+=======
+use function implode;
+use function sprintf;
+use function str_contains;
+use function strlen;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtoupper;
 use function substr;
 
@@ -35,6 +59,7 @@ use function substr;
  */
 class OraclePlatform extends AbstractPlatform
 {
+<<<<<<< HEAD
     /**
      * Assertion for Oracle identifiers.
      *
@@ -108,17 +133,51 @@ class OraclePlatform extends AbstractPlatform
      */
     protected function getDateArithmeticIntervalExpression($date, $operator, $interval, $unit)
     {
+=======
+    public function getSubstringExpression(string $string, string $start, ?string $length = null): string
+    {
+        if ($length === null) {
+            return sprintf('SUBSTR(%s, %s)', $string, $start);
+        }
+
+        return sprintf('SUBSTR(%s, %s, %s)', $string, $start, $length);
+    }
+
+    public function getLocateExpression(string $string, string $substring, ?string $start = null): string
+    {
+        if ($start === null) {
+            return sprintf('INSTR(%s, %s)', $string, $substring);
+        }
+
+        return sprintf('INSTR(%s, %s, %s)', $string, $substring, $start);
+    }
+
+    protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         switch ($unit) {
             case DateIntervalUnit::MONTH:
             case DateIntervalUnit::QUARTER:
             case DateIntervalUnit::YEAR:
                 switch ($unit) {
                     case DateIntervalUnit::QUARTER:
+<<<<<<< HEAD
                         $interval = $this->multiplyInterval((string) $interval, 3);
                         break;
 
                     case DateIntervalUnit::YEAR:
                         $interval = $this->multiplyInterval((string) $interval, 12);
+=======
+                        $interval = $this->multiplyInterval($interval, 3);
+                        break;
+
+                    case DateIntervalUnit::YEAR:
+                        $interval = $this->multiplyInterval($interval, 12);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                         break;
                 }
 
@@ -149,18 +208,26 @@ class OraclePlatform extends AbstractPlatform
         }
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateDiffExpression($date1, $date2)
+=======
+    public function getDateDiffExpression(string $date1, string $date2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return sprintf('TRUNC(%s) - TRUNC(%s)', $date1, $date2);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getBitAndComparisonExpression($value1, $value2)
+=======
+    public function getBitAndComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BITAND(' . $value1 . ', ' . $value2 . ')';
     }
@@ -170,16 +237,21 @@ class OraclePlatform extends AbstractPlatform
         return "SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')";
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getBitOrComparisonExpression($value1, $value2)
+=======
+    public function getBitOrComparisonExpression(string $value1, string $value2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '(' . $value1 . '-' .
                 $this->getBitAndComparisonExpression($value1, $value2)
                 . '+' . $value2 . ')';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -198,6 +270,12 @@ class OraclePlatform extends AbstractPlatform
 
         return 'ALTER TABLE ' . $table . ' ADD CONSTRAINT ' . $index->getQuotedName($this)
             . ' PRIMARY KEY (' . $this->getIndexFieldDeclarationListSQL($index) . ')';
+=======
+    public function getCreatePrimaryKeySQL(Index $index, string $table): string
+    {
+        return 'ALTER TABLE ' . $table . ' ADD CONSTRAINT ' . $index->getQuotedName($this)
+            . ' PRIMARY KEY (' . implode(', ', $index->getQuotedColumns($this)) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -207,7 +285,11 @@ class OraclePlatform extends AbstractPlatform
      * Therefore we can use MINVALUE to be able to get a hint what START WITH was for later introspection
      * in {@see listSequences()}
      */
+<<<<<<< HEAD
     public function getCreateSequenceSQL(Sequence $sequence)
+=======
+    public function getCreateSequenceSQL(Sequence $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE SEQUENCE ' . $sequence->getQuotedName($this) .
                ' START WITH ' . $sequence->getInitialValue() .
@@ -216,10 +298,14 @@ class OraclePlatform extends AbstractPlatform
                $this->getSequenceCacheSQL($sequence);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getAlterSequenceSQL(Sequence $sequence)
+=======
+    public function getAlterSequenceSQL(Sequence $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'ALTER SEQUENCE ' . $sequence->getQuotedName($this) .
                ' INCREMENT BY ' . $sequence->getAllocationSize()
@@ -246,22 +332,31 @@ class OraclePlatform extends AbstractPlatform
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSequenceNextValSQL($sequence)
+=======
+    public function getSequenceNextValSQL(string $sequence): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT ' . $sequence . '.nextval FROM DUAL';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSetTransactionIsolationSQL($level)
+=======
+    public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SET TRANSACTION ISOLATION LEVEL ' . $this->_getTransactionIsolationLevelSQL($level);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -281,12 +376,26 @@ class OraclePlatform extends AbstractPlatform
             default:
                 return parent::_getTransactionIsolationLevelSQL($level);
         }
+=======
+    protected function _getTransactionIsolationLevelSQL(TransactionIsolationLevel $level): string
+    {
+        return match ($level) {
+            TransactionIsolationLevel::READ_UNCOMMITTED => 'READ UNCOMMITTED',
+            TransactionIsolationLevel::READ_COMMITTED => 'READ COMMITTED',
+            TransactionIsolationLevel::REPEATABLE_READ,
+            TransactionIsolationLevel::SERIALIZABLE => 'SERIALIZABLE',
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBooleanTypeDeclarationSQL(array $column)
+=======
+    public function getBooleanTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'NUMBER(1)';
     }
@@ -294,7 +403,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getIntegerTypeDeclarationSQL(array $column)
+=======
+    public function getIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'NUMBER(10)';
     }
@@ -302,7 +415,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBigIntTypeDeclarationSQL(array $column)
+=======
+    public function getBigIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'NUMBER(20)';
     }
@@ -310,7 +427,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSmallIntTypeDeclarationSQL(array $column)
+=======
+    public function getSmallIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'NUMBER(5)';
     }
@@ -318,7 +439,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIMESTAMP(0)';
     }
@@ -326,7 +451,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTzTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTzTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIMESTAMP(0) WITH TIME ZONE';
     }
@@ -334,7 +463,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTypeDeclarationSQL(array $column)
+=======
+    public function getDateTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -342,7 +475,11 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getTimeTypeDeclarationSQL(array $column)
+=======
+    public function getTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -350,11 +487,16 @@ class OraclePlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCommonIntegerTypeDeclarationSQL(array $column)
+=======
+    protected function _getCommonIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -404,26 +546,59 @@ class OraclePlatform extends AbstractPlatform
         );
 
         return 2000;
+=======
+    protected function getVarcharTypeDeclarationSQLSnippet(?int $length): string
+    {
+        if ($length === null) {
+            throw ColumnLengthRequired::new($this, 'VARCHAR2');
+        }
+
+        return sprintf('VARCHAR2(%d)', $length);
+    }
+
+    protected function getBinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        if ($length === null) {
+            throw ColumnLengthRequired::new($this, 'RAW');
+        }
+
+        return sprintf('RAW(%d)', $length);
+    }
+
+    protected function getVarbinaryTypeDeclarationSQLSnippet(?int $length): string
+    {
+        return $this->getBinaryTypeDeclarationSQLSnippet($length);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getClobTypeDeclarationSQL(array $column)
+=======
+    public function getClobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CLOB';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListDatabasesSQL()
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListDatabasesSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT username FROM all_users';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -436,30 +611,55 @@ class OraclePlatform extends AbstractPlatform
 
         return 'SELECT sequence_name, min_value, increment_by FROM sys.all_sequences ' .
                'WHERE SEQUENCE_OWNER = ' . $database;
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListSequencesSQL(string $database): string
+    {
+        return 'SELECT SEQUENCE_NAME, MIN_VALUE, INCREMENT_BY FROM SYS.ALL_SEQUENCES WHERE SEQUENCE_OWNER = '
+            . $this->quoteStringLiteral(
+                $this->normalizeIdentifier($database)->getName(),
+            );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $indexes            = $options['indexes'] ?? [];
         $options['indexes'] = [];
         $sql                = parent::_getCreateTableSQL($name, $columns, $options);
 
+<<<<<<< HEAD
         foreach ($columns as $columnName => $column) {
+=======
+        foreach ($columns as $column) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             if (isset($column['sequence'])) {
                 $sql[] = $this->getCreateSequenceSQL($column['sequence']);
             }
 
             if (
+<<<<<<< HEAD
                 ! isset($column['autoincrement']) || ! $column['autoincrement'] &&
                 (! isset($column['autoinc']) || ! $column['autoinc'])
+=======
+                ! isset($column['autoincrement']) || $column['autoincrement'] === false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ) {
                 continue;
             }
 
+<<<<<<< HEAD
             $sql = array_merge($sql, $this->getCreateAutoincrementSql($columnName, $name));
+=======
+            $sql = array_merge($sql, $this->getCreateAutoincrementSql($column['name'], $name));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         foreach ($indexes as $index) {
@@ -469,6 +669,7 @@ class OraclePlatform extends AbstractPlatform
         return $sql;
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -525,10 +726,15 @@ class OraclePlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListViewsSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListViewsSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT view_name, text FROM sys.user_views';
     }
 
+<<<<<<< HEAD
     /**
      * @internal The method should be only used from within the OraclePlatform class hierarchy.
      *
@@ -539,6 +745,10 @@ class OraclePlatform extends AbstractPlatform
      * @return string[]
      */
     public function getCreateAutoincrementSql($name, $table, $start = 1)
+=======
+    /** @return array<int, string> */
+    protected function getCreateAutoincrementSql(string $name, string $table, int $start = 1): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier   = $this->normalizeIdentifier($table);
         $quotedTableName   = $tableIdentifier->getQuotedName($this);
@@ -562,13 +772,20 @@ BEGIN
    WHERE TABLE_NAME = '" . $unquotedTableName . "'
      AND CONSTRAINT_TYPE = 'P';
   IF constraints_Count = 0 OR constraints_Count = '' THEN
+<<<<<<< HEAD
     EXECUTE IMMEDIATE '" . $this->getCreateConstraintSQL($idx, $quotedTableName) . "';
+=======
+    EXECUTE IMMEDIATE '" . $this->getCreateIndexSQL($idx, $quotedTableName) . "';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
   END IF;
 END;";
 
         $sequenceName = $this->getIdentitySequenceName(
             $tableIdentifier->isQuoted() ? $quotedTableName : $unquotedTableName,
+<<<<<<< HEAD
             $nameIdentifier->isQuoted() ? $quotedName : $unquotedName,
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
         $sequence     = new Sequence($sequenceName, $start);
         $sql[]        = $this->getCreateSequenceSQL($sequence);
@@ -607,13 +824,20 @@ END;';
      *
      * @return string[]
      */
+<<<<<<< HEAD
     public function getDropAutoincrementSql($table)
+=======
+    public function getDropAutoincrementSql(string $table): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table                       = $this->normalizeIdentifier($table);
         $autoincrementIdentifierName = $this->getAutoincrementIdentifierName($table);
         $identitySequenceName        = $this->getIdentitySequenceName(
             $table->isQuoted() ? $table->getQuotedName($this) : $table->getName(),
+<<<<<<< HEAD
             '',
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
 
         return [
@@ -631,7 +855,11 @@ END;';
      *
      * @param string $name The identifier to normalize.
      */
+<<<<<<< HEAD
     private function normalizeIdentifier($name): Identifier
+=======
+    private function normalizeIdentifier(string $name): Identifier
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $identifier = new Identifier($name);
 
@@ -669,6 +897,7 @@ END;';
             : $identifierName;
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
@@ -802,6 +1031,15 @@ SQL
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey)
+=======
+    public function getDropForeignKeySQL(string $foreignKey, string $table): string
+    {
+        return $this->getDropConstraintSQL($foreignKey, $table);
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $referentialAction = '';
 
@@ -816,6 +1054,7 @@ SQL
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -846,14 +1085,35 @@ SQL
      * {@inheritDoc}
      */
     public function getCreateDatabaseSQL($name)
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getForeignKeyReferentialActionSQL(string $action): string
+    {
+        $action = strtoupper($action);
+
+        return match ($action) {
+            'RESTRICT',
+            'NO ACTION' => '',
+            'CASCADE',
+            'SET NULL' => $action,
+            default => throw new InvalidArgumentException(sprintf('Invalid foreign key action "%s".', $action)),
+        };
+    }
+
+    public function getCreateDatabaseSQL(string $name): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE USER ' . $name;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDropDatabaseSQL($name)
+=======
+    public function getDropDatabaseSQL(string $name): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DROP USER ' . $name . ' CASCADE';
     }
@@ -861,6 +1121,7 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getAlterTableSQL(TableDiff $diff)
     {
         $sql         = [];
@@ -880,6 +1141,21 @@ SQL
             $comment  = $this->getColumnComment($column);
 
             if ($comment === null || $comment === '') {
+=======
+    public function getAlterTableSQL(TableDiff $diff): array
+    {
+        $sql          = [];
+        $commentsSQL  = [];
+        $addColumnSQL = [];
+
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+
+        foreach ($diff->getAddedColumns() as $column) {
+            $addColumnSQL[] = $this->getColumnDeclarationSQL($column->getQuotedName($this), $column->toArray());
+            $comment        = $column->getComment();
+
+            if ($comment === '') {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -890,6 +1166,7 @@ SQL
             );
         }
 
+<<<<<<< HEAD
         if (count($fields) > 0) {
             $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ADD (' . implode(', ', $fields) . ')';
         }
@@ -902,13 +1179,40 @@ SQL
 
             $newColumn = $columnDiff->getNewColumn();
 
+=======
+        if (count($addColumnSQL) > 0) {
+            $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' ADD (' . implode(', ', $addColumnSQL) . ')';
+        }
+
+        $modifyColumnSQL = [];
+        foreach ($diff->getChangedColumns() as $columnDiff) {
+            $newColumn = $columnDiff->getNewColumn();
+            $oldColumn = $columnDiff->getOldColumn();
+
+            // Column names in Oracle are case insensitive and automatically uppercased on the server.
+            if ($columnDiff->hasNameChanged()) {
+                $newColumnName = $newColumn->getQuotedName($this);
+                $oldColumnName = $oldColumn->getQuotedName($this);
+
+                $sql = array_merge(
+                    $sql,
+                    $this->getRenameColumnSQL($tableNameSQL, $oldColumnName, $newColumnName),
+                );
+            }
+
+            $countChangedProperties = $columnDiff->countChangedProperties();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             // Do not generate column alteration clause if type is binary and only fixed property has changed.
             // Oracle only supports binary type columns with variable length.
             // Avoids unnecessary table alteration statements.
             if (
                 $newColumn->getType() instanceof BinaryType &&
                 $columnDiff->hasFixedChanged() &&
+<<<<<<< HEAD
                 count($columnDiff->changedProperties) === 1
+=======
+                $countChangedProperties === 1
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ) {
                 continue;
             }
@@ -918,6 +1222,7 @@ SQL
             /**
              * Do not add query part if only comment has changed
              */
+<<<<<<< HEAD
             if (! ($columnHasChangedComment && count($columnDiff->changedProperties) === 1)) {
                 $newColumnProperties = $newColumn->toArray();
 
@@ -929,12 +1234,32 @@ SQL
             }
 
             if (! $columnHasChangedComment) {
+=======
+            if ($countChangedProperties > ($columnHasChangedComment ? 1 : 0)) {
+                $newColumnProperties = $newColumn->toArray();
+
+                $oldSQL = $this->getColumnDeclarationSQL('', $oldColumn->toArray());
+                $newSQL = $this->getColumnDeclarationSQL('', $newColumnProperties);
+
+                if ($newSQL !== $oldSQL) {
+                    if (! $columnDiff->hasNotNullChanged()) {
+                        unset($newColumnProperties['notnull']);
+                        $newSQL = $this->getColumnDeclarationSQL('', $newColumnProperties);
+                    }
+
+                    $modifyColumnSQL[] = $newColumn->getQuotedName($this) . $newSQL;
+                }
+            }
+
+            if (! $columnDiff->hasCommentChanged()) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
             $commentsSQL[] = $this->getCommentOnColumnSQL(
                 $tableNameSQL,
                 $newColumn->getQuotedName($this),
+<<<<<<< HEAD
                 $this->getColumnComment($newColumn),
             );
         }
@@ -997,6 +1322,31 @@ SQL
         }
 
         return array_merge($sql, $tableSql, $columnSql);
+=======
+                $newColumn->getComment(),
+            );
+        }
+
+        if (count($modifyColumnSQL) > 0) {
+            $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' MODIFY (' . implode(', ', $modifyColumnSQL) . ')';
+        }
+
+        $dropColumnSQL = [];
+        foreach ($diff->getDroppedColumns() as $column) {
+            $dropColumnSQL[] = $column->getQuotedName($this);
+        }
+
+        if (count($dropColumnSQL) > 0) {
+            $sql[] = 'ALTER TABLE ' . $tableNameSQL . ' DROP (' . implode(', ', $dropColumnSQL) . ')';
+        }
+
+        return array_merge(
+            $this->getPreAlterTableIndexForeignKeySQL($diff),
+            $sql,
+            $commentsSQL,
+            $this->getPostAlterTableIndexForeignKeySQL($diff),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1004,10 +1354,17 @@ SQL
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
+<<<<<<< HEAD
     public function getColumnDeclarationSQL($name, array $column)
     {
         if (isset($column['columnDefinition'])) {
             $columnDef = $this->getCustomTypeDeclarationSQL($column);
+=======
+    public function getColumnDeclarationSQL(string $name, array $column): string
+    {
+        if (isset($column['columnDefinition'])) {
+            $declaration = $column['columnDefinition'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } else {
             $default = $this->getDefaultValueDeclarationSQL($column);
 
@@ -1017,6 +1374,7 @@ SQL
                 $notnull = $column['notnull'] ? ' NOT NULL' : ' NULL';
             }
 
+<<<<<<< HEAD
             if (! empty($column['unique'])) {
                 Deprecation::trigger(
                     'doctrine/dbal',
@@ -1046,14 +1404,27 @@ SQL
         }
 
         return $name . ' ' . $columnDef;
+=======
+            $typeDecl    = $column['type']->getSQLDeclaration($column, $this);
+            $declaration = $typeDecl . $default . $notnull;
+        }
+
+        return $name . ' ' . $declaration;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getRenameIndexSQL($oldIndexName, Index $index, $tableName)
     {
         if (strpos($tableName, '.') !== false) {
+=======
+    protected function getRenameIndexSQL(string $oldIndexName, Index $index, string $tableName): array
+    {
+        if (str_contains($tableName, '.')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             [$schema]     = explode('.', $tableName);
             $oldIndexName = $schema . '.' . $oldIndexName;
         }
@@ -1061,6 +1432,7 @@ SQL
         return ['ALTER INDEX ' . $oldIndexName . ' RENAME TO ' . $index->getQuotedName($this)];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1084,6 +1456,9 @@ SQL
      * @internal The method should be only used from within the OraclePlatform class hierarchy.
      */
     public function getIdentitySequenceName($tableName, $columnName)
+=======
+    protected function getIdentitySequenceName(string $tableName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table = new Identifier($tableName);
 
@@ -1099,16 +1474,22 @@ SQL
         return $identitySequenceIdentifier->getQuotedName($this);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsCommentOnStatement()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsCommentOnStatement(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1152,43 +1533,70 @@ SQL
             if ($offset > 0) {
                 $query = sprintf('SELECT * FROM (%s) WHERE doctrine_rownum >= %d', $query, $offset + 1);
             }
+=======
+    protected function doModifyLimitQuery(string $query, ?int $limit, int $offset): string
+    {
+        if ($offset > 0) {
+            $query .= sprintf(' OFFSET %d ROWS', $offset);
+        }
+
+        if ($limit !== null) {
+            $query .= sprintf(' FETCH NEXT %d ROWS ONLY', $limit);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $query;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getCreateTemporaryTableSnippetSQL()
+=======
+    public function getCreateTemporaryTableSnippetSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CREATE GLOBAL TEMPORARY TABLE';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateTimeTzFormatString()
+=======
+    public function getDateTimeTzFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d H:i:sP';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDateFormatString()
+=======
+    public function getDateFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'Y-m-d 00:00:00';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTimeFormatString()
+=======
+    public function getTimeFormatString(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '1900-01-01 H:i:s';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1201,28 +1609,45 @@ SQL
      * {@inheritDoc}
      */
     public function supportsSequences()
+=======
+    public function getMaxIdentifierLength(): int
+    {
+        return 128;
+    }
+
+    public function supportsSequences(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function supportsReleaseSavepoints()
+=======
+    public function supportsReleaseSavepoints(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return false;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getTruncateTableSQL($tableName, $cascade = false)
+=======
+    public function getTruncateTableSQL(string $tableName, bool $cascade = false): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableIdentifier = new Identifier($tableName);
 
         return 'TRUNCATE TABLE ' . $tableIdentifier->getQuotedName($this);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1237,6 +1662,14 @@ SQL
      * {@inheritDoc}
      */
     protected function initializeDoctrineTypeMappings()
+=======
+    public function getDummySelectSQL(string $expression = '1'): string
+    {
+        return sprintf('SELECT %s FROM DUAL', $expression);
+    }
+
+    protected function initializeDoctrineTypeMappings(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->doctrineTypeMapping = [
             'binary_double'  => Types::FLOAT,
@@ -1256,6 +1689,10 @@ SQL
             'nvarchar2'      => Types::STRING,
             'pls_integer'    => Types::BOOLEAN,
             'raw'            => Types::BINARY,
+<<<<<<< HEAD
+=======
+            'real'           => Types::SMALLFLOAT,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'rowid'          => Types::STRING,
             'timestamp'      => Types::DATETIME_MUTABLE,
             'timestamptz'    => Types::DATETIMETZ_MUTABLE,
@@ -1265,14 +1702,19 @@ SQL
         ];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function releaseSavePoint($savepoint)
+=======
+    public function releaseSavePoint(string $savepoint): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return '';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1288,16 +1730,26 @@ SQL
         );
 
         return Keywords\OracleKeywords::class;
+=======
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new OracleKeywords();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBlobTypeDeclarationSQL(array $column)
+=======
+    public function getBlobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BLOB';
     }
 
+<<<<<<< HEAD
     /** @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon. */
     public function getListTableCommentsSQL(string $table, ?string $database = null): string
     {
@@ -1322,6 +1774,8 @@ SQL
         );
     }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function createSchemaManager(Connection $connection): OracleSchemaManager
     {
         return new OracleSchemaManager($connection, $this);

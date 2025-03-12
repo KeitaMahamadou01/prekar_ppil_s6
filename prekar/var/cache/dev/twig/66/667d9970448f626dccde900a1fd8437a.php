@@ -679,6 +679,10 @@ class __TwigTemplate_eda8e51cda1301be9897667491dd288d extends Template
 {% block form_group_class -%}
     col-sm-10
 {%- endblock form_group_class %}
+<<<<<<< HEAD
 ", "bootstrap_5_horizontal_layout.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_5_horizontal_layout.html.twig");
+=======
+", "bootstrap_5_horizontal_layout.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/bootstrap_5_horizontal_layout.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

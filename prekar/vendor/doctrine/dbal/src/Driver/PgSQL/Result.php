@@ -1,21 +1,36 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\PgSQL;
 
 use Doctrine\DBAL\Driver\FetchUtils;
 use Doctrine\DBAL\Driver\PgSQL\Exception\UnexpectedValue;
 use Doctrine\DBAL\Driver\Result as ResultInterface;
+<<<<<<< HEAD
 use PgSql\Result as PgSqlResult;
 use TypeError;
+=======
+use Doctrine\DBAL\Exception\InvalidColumnIndex;
+use PgSql\Result as PgSqlResult;
+use ValueError;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function array_keys;
 use function array_map;
 use function assert;
+<<<<<<< HEAD
 use function get_class;
 use function gettype;
 use function hex2bin;
 use function is_object;
 use function is_resource;
+=======
+use function hex2bin;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function pg_affected_rows;
 use function pg_fetch_all;
 use function pg_fetch_all_columns;
@@ -25,7 +40,10 @@ use function pg_field_name;
 use function pg_field_type;
 use function pg_free_result;
 use function pg_num_fields;
+<<<<<<< HEAD
 use function sprintf;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function substr;
 
 use const PGSQL_ASSOC;
@@ -34,6 +52,7 @@ use const PHP_INT_SIZE;
 
 final class Result implements ResultInterface
 {
+<<<<<<< HEAD
     /** @var PgSqlResult|resource|null */
     private $result;
 
@@ -48,6 +67,12 @@ final class Result implements ResultInterface
             ));
         }
 
+=======
+    private ?PgSqlResult $result;
+
+    public function __construct(PgSqlResult $result)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $this->result = $result;
     }
 
@@ -61,7 +86,11 @@ final class Result implements ResultInterface
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function fetchNumeric()
+=======
+    public function fetchNumeric(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->result === null) {
             return false;
@@ -76,7 +105,11 @@ final class Result implements ResultInterface
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function fetchAssociative()
+=======
+    public function fetchAssociative(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->result === null) {
             return false;
@@ -91,7 +124,11 @@ final class Result implements ResultInterface
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function fetchOne()
+=======
+    public function fetchOne(): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return FetchUtils::fetchOne($this);
     }
@@ -103,17 +140,24 @@ final class Result implements ResultInterface
             return [];
         }
 
+<<<<<<< HEAD
         $resultSet = pg_fetch_all($this->result, PGSQL_NUM);
         // On PHP 7.4, pg_fetch_all() might return false for empty result sets.
         if ($resultSet === false) {
             return [];
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $types = $this->fetchNumericColumnTypes();
 
         return array_map(
             fn (array $row) => $this->mapNumericRow($row, $types),
+<<<<<<< HEAD
             $resultSet,
+=======
+            pg_fetch_all($this->result, PGSQL_NUM),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -124,17 +168,24 @@ final class Result implements ResultInterface
             return [];
         }
 
+<<<<<<< HEAD
         $resultSet = pg_fetch_all($this->result, PGSQL_ASSOC);
         // On PHP 7.4, pg_fetch_all() might return false for empty result sets.
         if ($resultSet === false) {
             return [];
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $types = $this->fetchAssociativeColumnTypes();
 
         return array_map(
             fn (array $row) => $this->mapAssociativeRow($row, $types),
+<<<<<<< HEAD
             $resultSet,
+=======
+            pg_fetch_all($this->result, PGSQL_ASSOC),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 
@@ -171,6 +222,22 @@ final class Result implements ResultInterface
         return pg_num_fields($this->result);
     }
 
+<<<<<<< HEAD
+=======
+    public function getColumnName(int $index): string
+    {
+        if ($this->result === null) {
+            throw InvalidColumnIndex::new($index);
+        }
+
+        try {
+            return pg_field_name($this->result, $index);
+        } catch (ValueError) {
+            throw InvalidColumnIndex::new($index);
+        }
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function free(): void
     {
         if ($this->result === null) {
@@ -244,13 +311,18 @@ final class Result implements ResultInterface
         return $mappedRow;
     }
 
+<<<<<<< HEAD
     /** @return string|int|float|bool|null */
     private function mapType(string $postgresType, ?string $value)
+=======
+    private function mapType(string $postgresType, ?string $value): string|int|float|bool|null
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return null;
         }
 
+<<<<<<< HEAD
         switch ($postgresType) {
             case 'bool':
                 switch ($value) {
@@ -278,5 +350,19 @@ final class Result implements ResultInterface
         }
 
         return $value;
+=======
+        return match ($postgresType) {
+            'bool' => match ($value) {
+                't' => true,
+                'f' => false,
+                default => throw UnexpectedValue::new($value, $postgresType),
+            },
+            'bytea' => hex2bin(substr($value, 2)),
+            'float4', 'float8' => (float) $value,
+            'int2', 'int4' => (int) $value,
+            'int8' => PHP_INT_SIZE >= 8 ? (int) $value : $value,
+            default => $value,
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

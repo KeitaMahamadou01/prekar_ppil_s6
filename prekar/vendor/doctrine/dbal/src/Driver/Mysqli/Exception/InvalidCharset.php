@@ -26,12 +26,19 @@ final class InvalidCharset extends AbstractException
     public static function upcast(mysqli_sql_exception $exception, string $charset): self
     {
         $p = new ReflectionProperty(mysqli_sql_exception::class, 'sqlstate');
+<<<<<<< HEAD
         $p->setAccessible(true);
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return new self(
             sprintf('Failed to set charset "%s": %s', $charset, $exception->getMessage()),
             $p->getValue($exception),
+<<<<<<< HEAD
             (int) $exception->getCode(),
+=======
+            $exception->getCode(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $exception,
         );
     }

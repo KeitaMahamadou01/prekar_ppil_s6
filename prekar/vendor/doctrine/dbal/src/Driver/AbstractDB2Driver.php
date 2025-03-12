@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver;
 
 use Doctrine\DBAL\Connection;
@@ -16,20 +17,38 @@ use Doctrine\Deprecations\Deprecation;
 use function assert;
 use function preg_match;
 use function version_compare;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver;
+
+use Doctrine\DBAL\Driver;
+use Doctrine\DBAL\Driver\API\ExceptionConverter as ExceptionConverterInterface;
+use Doctrine\DBAL\Driver\API\IBMDB2\ExceptionConverter;
+use Doctrine\DBAL\Platforms\DB2Platform;
+use Doctrine\DBAL\ServerVersionProvider;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Abstract base implementation of the {@see Driver} interface for IBM DB2 based drivers.
  */
+<<<<<<< HEAD
 abstract class AbstractDB2Driver implements VersionAwarePlatformDriver
 {
     /**
      * {@inheritDoc}
      */
     public function getDatabasePlatform()
+=======
+abstract class AbstractDB2Driver implements Driver
+{
+    public function getDatabasePlatform(ServerVersionProvider $versionProvider): DB2Platform
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new DB2Platform();
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -49,10 +68,13 @@ abstract class AbstractDB2Driver implements VersionAwarePlatformDriver
         return new DB2SchemaManager($conn, $platform);
     }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function getExceptionConverter(): ExceptionConverterInterface
     {
         return new ExceptionConverter();
     }
+<<<<<<< HEAD
 
     /**
      * {@inheritDoc}
@@ -97,4 +119,6 @@ abstract class AbstractDB2Driver implements VersionAwarePlatformDriver
 
         return $versionParts['major'] . '.' . $versionParts['minor'] . '.' . $versionParts['patch'];
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

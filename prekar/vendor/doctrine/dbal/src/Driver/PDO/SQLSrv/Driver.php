@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\PDO\SQLSrv;
 
 use Doctrine\DBAL\Driver\AbstractSQLServerDriver;
@@ -7,14 +12,24 @@ use Doctrine\DBAL\Driver\AbstractSQLServerDriver\Exception\PortWithoutHost;
 use Doctrine\DBAL\Driver\Exception;
 use Doctrine\DBAL\Driver\PDO\Connection as PDOConnection;
 use Doctrine\DBAL\Driver\PDO\Exception as PDOException;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Driver\PDO\Exception\InvalidConfiguration;
+use Doctrine\DBAL\Driver\PDO\PDOConnect;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use PDO;
 use SensitiveParameter;
 
 use function is_int;
+<<<<<<< HEAD
+=======
+use function is_string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function sprintf;
 
 final class Driver extends AbstractSQLServerDriver
 {
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -24,6 +39,17 @@ final class Driver extends AbstractSQLServerDriver
         #[SensitiveParameter]
         array $params
     ) {
+=======
+    use PDOConnect;
+
+    /**
+     * {@inheritDoc}
+     */
+    public function connect(
+        #[SensitiveParameter]
+        array $params,
+    ): Connection {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $driverOptions = $dsnOptions = [];
 
         if (isset($params['driverOptions'])) {
@@ -40,11 +66,25 @@ final class Driver extends AbstractSQLServerDriver
             $driverOptions[PDO::ATTR_PERSISTENT] = true;
         }
 
+<<<<<<< HEAD
         $safeParams = $params;
         unset($safeParams['password'], $safeParams['url']);
 
         try {
             $pdo = new PDO(
+=======
+        foreach (['user', 'password'] as $key) {
+            if (isset($params[$key]) && ! is_string($params[$key])) {
+                throw InvalidConfiguration::notAStringOrNull($key, $params[$key]);
+            }
+        }
+
+        $safeParams = $params;
+        unset($safeParams['password']);
+
+        try {
+            $pdo = $this->doConnect(
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $this->constructDsn($safeParams, $dsnOptions),
                 $params['user'] ?? '',
                 $params['password'] ?? '',

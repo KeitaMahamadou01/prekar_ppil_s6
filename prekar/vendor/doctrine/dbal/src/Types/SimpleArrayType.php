@@ -1,9 +1,17 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Types;
+
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function count;
 use function explode;
@@ -22,11 +30,16 @@ class SimpleArrayType extends Type
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSQLDeclaration(array $column, AbstractPlatform $platform)
+=======
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $platform->getClobTypeDeclarationSQL($column);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -35,6 +48,9 @@ class SimpleArrayType extends Type
      * @return string|null
      */
     public function convertToDatabaseValue($value, AbstractPlatform $platform)
+=======
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! is_array($value) || count($value) === 0) {
             return null;
@@ -43,6 +59,7 @@ class SimpleArrayType extends Type
         return implode(',', $value);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -51,6 +68,10 @@ class SimpleArrayType extends Type
      * @return list<string>
      */
     public function convertToPHPValue($value, AbstractPlatform $platform)
+=======
+    /** @return list<string> */
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($value === null) {
             return [];
@@ -60,6 +81,7 @@ class SimpleArrayType extends Type
 
         return explode(',', $value);
     }
+<<<<<<< HEAD
 
     /**
      * {@inheritDoc}
@@ -85,4 +107,6 @@ class SimpleArrayType extends Type
 
         return true;
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

@@ -1,8 +1,15 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\Deprecations\Deprecation;
 
 use function array_filter;
@@ -15,6 +22,7 @@ use function count;
 class TableDiff
 {
     /**
+<<<<<<< HEAD
      * @deprecated Use {@see getOldTable()} instead.
      *
      * @var string
@@ -135,10 +143,13 @@ class TableDiff
     public $fromTable;
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Constructs a TableDiff object.
      *
      * @internal The diff can be only instantiated by a {@see Comparator}.
      *
+<<<<<<< HEAD
      * @param string                            $tableName
      * @param array<Column>                     $addedColumns
      * @param array<ColumnDiff>                 $modifiedColumns
@@ -260,6 +271,107 @@ class TableDiff
     public function getAddedIndexes(): array
     {
         return array_values($this->addedIndexes);
+=======
+     * @param array<ForeignKeyConstraint> $droppedForeignKeys
+     * @param array<Column>               $addedColumns
+     * @param array<string, ColumnDiff>   $changedColumns
+     * @param array<Column>               $droppedColumns
+     * @param array<Index>                $addedIndexes
+     * @param array<Index>                $modifiedIndexes
+     * @param array<Index>                $droppedIndexes
+     * @param array<string, Index>        $renamedIndexes
+     * @param array<ForeignKeyConstraint> $addedForeignKeys
+     * @param array<ForeignKeyConstraint> $modifiedForeignKeys
+     */
+    public function __construct(
+        private readonly Table $oldTable,
+        private readonly array $addedColumns = [],
+        private readonly array $changedColumns = [],
+        private readonly array $droppedColumns = [],
+        private array $addedIndexes = [],
+        private readonly array $modifiedIndexes = [],
+        private array $droppedIndexes = [],
+        private readonly array $renamedIndexes = [],
+        private readonly array $addedForeignKeys = [],
+        private readonly array $modifiedForeignKeys = [],
+        private readonly array $droppedForeignKeys = [],
+    ) {
+    }
+
+    public function getOldTable(): Table
+    {
+        return $this->oldTable;
+    }
+
+    /** @return array<Column> */
+    public function getAddedColumns(): array
+    {
+        return $this->addedColumns;
+    }
+
+    /** @return array<string, ColumnDiff> */
+    public function getChangedColumns(): array
+    {
+        return $this->changedColumns;
+    }
+
+    /**
+     * @deprecated Use {@see getChangedColumns()} instead.
+     *
+     * @return list<ColumnDiff>
+     */
+    public function getModifiedColumns(): array
+    {
+        Deprecation::triggerIfCalledFromOutside(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/6280',
+            '%s is deprecated, use `getChangedColumns()` instead.',
+            __METHOD__,
+        );
+
+        return array_values(array_filter(
+            $this->getChangedColumns(),
+            static fn (ColumnDiff $diff): bool => $diff->countChangedProperties() > ($diff->hasNameChanged() ? 1 : 0),
+        ));
+    }
+
+    /**
+     * @deprecated Use {@see getChangedColumns()} instead.
+     *
+     * @return array<string,Column>
+     */
+    public function getRenamedColumns(): array
+    {
+        Deprecation::triggerIfCalledFromOutside(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/6280',
+            '%s is deprecated, you should use `getChangedColumns()` instead.',
+            __METHOD__,
+        );
+        $renamed = [];
+        foreach ($this->getChangedColumns() as $diff) {
+            if (! $diff->hasNameChanged()) {
+                continue;
+            }
+
+            $oldColumnName           = $diff->getOldColumn()->getName();
+            $renamed[$oldColumnName] = $diff->getNewColumn();
+        }
+
+        return $renamed;
+    }
+
+    /** @return array<Column> */
+    public function getDroppedColumns(): array
+    {
+        return $this->droppedColumns;
+    }
+
+    /** @return array<Index> */
+    public function getAddedIndexes(): array
+    {
+        return $this->addedIndexes;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -279,6 +391,7 @@ class TableDiff
     /** @return array<Index> */
     public function getModifiedIndexes(): array
     {
+<<<<<<< HEAD
         return array_values($this->changedIndexes);
     }
 
@@ -286,6 +399,15 @@ class TableDiff
     public function getDroppedIndexes(): array
     {
         return array_values($this->removedIndexes);
+=======
+        return $this->modifiedIndexes;
+    }
+
+    /** @return array<Index> */
+    public function getDroppedIndexes(): array
+    {
+        return $this->droppedIndexes;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -294,10 +416,17 @@ class TableDiff
      */
     public function unsetDroppedIndex(Index $index): void
     {
+<<<<<<< HEAD
         $this->removedIndexes = array_filter(
             $this->removedIndexes,
             static function (Index $removedIndex) use ($index): bool {
                 return $removedIndex !== $index;
+=======
+        $this->droppedIndexes = array_filter(
+            $this->droppedIndexes,
+            static function (Index $droppedIndex) use ($index): bool {
+                return $droppedIndex !== $index;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             },
         );
     }
@@ -308,12 +437,17 @@ class TableDiff
         return $this->renamedIndexes;
     }
 
+<<<<<<< HEAD
     /** @return list<ForeignKeyConstraint> */
+=======
+    /** @return array<ForeignKeyConstraint> */
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function getAddedForeignKeys(): array
     {
         return $this->addedForeignKeys;
     }
 
+<<<<<<< HEAD
     /** @return list<ForeignKeyConstraint> */
     public function getModifiedForeignKeys(): array
     {
@@ -339,6 +473,18 @@ class TableDiff
                 return $removedForeignKey !== $foreignKey;
             },
         );
+=======
+    /** @return array<ForeignKeyConstraint> */
+    public function getModifiedForeignKeys(): array
+    {
+        return $this->modifiedForeignKeys;
+    }
+
+    /** @return array<ForeignKeyConstraint> */
+    public function getDroppedForeignKeys(): array
+    {
+        return $this->droppedForeignKeys;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -348,6 +494,7 @@ class TableDiff
     {
         return count($this->addedColumns) === 0
             && count($this->changedColumns) === 0
+<<<<<<< HEAD
             && count($this->removedColumns) === 0
             && count($this->renamedColumns) === 0
             && count($this->addedIndexes) === 0
@@ -357,5 +504,15 @@ class TableDiff
             && count($this->addedForeignKeys) === 0
             && count($this->changedForeignKeys) === 0
             && count($this->removedForeignKeys) === 0;
+=======
+            && count($this->droppedColumns) === 0
+            && count($this->addedIndexes) === 0
+            && count($this->modifiedIndexes) === 0
+            && count($this->droppedIndexes) === 0
+            && count($this->renamedIndexes) === 0
+            && count($this->addedForeignKeys) === 0
+            && count($this->modifiedForeignKeys) === 0
+            && count($this->droppedForeignKeys) === 0;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

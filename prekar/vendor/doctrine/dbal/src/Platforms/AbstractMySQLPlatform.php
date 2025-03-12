@@ -1,19 +1,35 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Platforms;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
+<<<<<<< HEAD
 use Doctrine\DBAL\Schema\AbstractAsset;
 use Doctrine\DBAL\Schema\ForeignKeyConstraint;
 use Doctrine\DBAL\Schema\Identifier;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\MySQLSchemaManager;
 use Doctrine\DBAL\Schema\Table;
+=======
+use Doctrine\DBAL\Exception\InvalidColumnType\ColumnValuesRequired;
+use Doctrine\DBAL\Platforms\Keywords\KeywordList;
+use Doctrine\DBAL\Platforms\Keywords\MySQLKeywords;
+use Doctrine\DBAL\Schema\AbstractAsset;
+use Doctrine\DBAL\Schema\ForeignKeyConstraint;
+use Doctrine\DBAL\Schema\Index;
+use Doctrine\DBAL\Schema\MySQLSchemaManager;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\DBAL\SQL\Builder\DefaultSelectSQLBuilder;
 use Doctrine\DBAL\SQL\Builder\SelectSQLBuilder;
 use Doctrine\DBAL\TransactionIsolationLevel;
+<<<<<<< HEAD
 use Doctrine\DBAL\Types\BlobType;
 use Doctrine\DBAL\Types\TextType;
 use Doctrine\DBAL\Types\Types;
@@ -21,10 +37,16 @@ use Doctrine\Deprecations\Deprecation;
 use InvalidArgumentException;
 
 use function array_diff_key;
+=======
+use Doctrine\DBAL\Types\Types;
+
+use function array_map;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function array_merge;
 use function array_unique;
 use function array_values;
 use function count;
+<<<<<<< HEAD
 use function func_get_arg;
 use function func_get_args;
 use function func_num_args;
@@ -38,12 +60,22 @@ use function strcasecmp;
 use function strtolower;
 use function strtoupper;
 use function trim;
+=======
+use function implode;
+use function in_array;
+use function is_array;
+use function is_numeric;
+use function sprintf;
+use function str_replace;
+use function strtolower;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Provides the base implementation for the lowest versions of supported MySQL-like database platforms.
  */
 abstract class AbstractMySQLPlatform extends AbstractPlatform
 {
+<<<<<<< HEAD
     public const LENGTH_LIMIT_TINYTEXT   = 255;
     public const LENGTH_LIMIT_TEXT       = 65535;
     public const LENGTH_LIMIT_MEDIUMTEXT = 16777215;
@@ -56,6 +88,17 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     protected function doModifyLimitQuery($query, $limit, $offset)
+=======
+    final public const LENGTH_LIMIT_TINYTEXT   = 255;
+    final public const LENGTH_LIMIT_TEXT       = 65535;
+    final public const LENGTH_LIMIT_MEDIUMTEXT = 16777215;
+
+    final public const LENGTH_LIMIT_TINYBLOB   = 255;
+    final public const LENGTH_LIMIT_BLOB       = 65535;
+    final public const LENGTH_LIMIT_MEDIUMBLOB = 16777215;
+
+    protected function doModifyLimitQuery(string $query, ?int $limit, int $offset): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($limit !== null) {
             $query .= sprintf(' LIMIT %d', $limit);
@@ -71,6 +114,7 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
         return $query;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -91,10 +135,19 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getRegexpExpression()
+=======
+    public function quoteSingleIdentifier(string $str): string
+    {
+        return '`' . str_replace('`', '``', $str) . '`';
+    }
+
+    public function getRegexpExpression(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'RLIKE';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -129,6 +182,34 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * {@inheritDoc}
      */
     public function getDateDiffExpression($date1, $date2)
+=======
+    public function getLocateExpression(string $string, string $substring, ?string $start = null): string
+    {
+        if ($start === null) {
+            return sprintf('LOCATE(%s, %s)', $substring, $string);
+        }
+
+        return sprintf('LOCATE(%s, %s, %s)', $substring, $string, $start);
+    }
+
+    public function getConcatExpression(string ...$string): string
+    {
+        return sprintf('CONCAT(%s)', implode(', ', $string));
+    }
+
+    protected function getDateArithmeticIntervalExpression(
+        string $date,
+        string $operator,
+        string $interval,
+        DateIntervalUnit $unit,
+    ): string {
+        $function = $operator === '+' ? 'DATE_ADD' : 'DATE_SUB';
+
+        return $function . '(' . $date . ', INTERVAL ' . $interval . ' ' . $unit->value . ')';
+    }
+
+    public function getDateDiffExpression(string $date1, string $date2): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATEDIFF(' . $date1 . ', ' . $date2 . ')';
     }
@@ -138,6 +219,7 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
         return 'DATABASE()';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -152,10 +234,20 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListDatabasesSQL()
+=======
+    public function getLengthExpression(string $string): string
+    {
+        return 'CHAR_LENGTH(' . $string . ')';
+    }
+
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListDatabasesSQL(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SHOW DATABASES';
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated
      *
@@ -193,11 +285,16 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy.
      */
     public function getListViewsSQL($database)
+=======
+    /** @internal The method should be only used from within the {@see AbstractSchemaManager} class hierarchy. */
+    public function getListViewsSQL(string $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SELECT * FROM information_schema.VIEWS WHERE TABLE_SCHEMA = ' . $this->quoteStringLiteral($database);
     }
 
     /**
+<<<<<<< HEAD
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
      * @param string      $table
@@ -257,6 +354,13 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
         return $fixed
             ? 'BINARY(' . ($length > 0 ? $length : 255) . ')'
             : 'VARBINARY(' . ($length > 0 ? $length : 255) . ')';
+=======
+     * {@inheritDoc}
+     */
+    public function getJsonTypeDeclarationSQL(array $column): string
+    {
+        return 'JSON';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -268,7 +372,11 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      *
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getClobTypeDeclarationSQL(array $column)
+=======
+    public function getClobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! empty($column['length']) && is_numeric($column['length'])) {
             $length = $column['length'];
@@ -292,7 +400,11 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTimeTypeDeclarationSQL(array $column)
+=======
+    public function getDateTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (isset($column['version']) && $column['version'] === true) {
             return 'TIMESTAMP';
@@ -304,7 +416,11 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDateTypeDeclarationSQL(array $column)
+=======
+    public function getDateTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DATE';
     }
@@ -312,7 +428,11 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getTimeTypeDeclarationSQL(array $column)
+=======
+    public function getTimeTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TIME';
     }
@@ -320,7 +440,11 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBooleanTypeDeclarationSQL(array $column)
+=======
+    public function getBooleanTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'TINYINT(1)';
     }
@@ -328,6 +452,7 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     /**
      * {@inheritDoc}
      *
+<<<<<<< HEAD
      * @deprecated
      *
      * MySQL prefers "autoincrement" identity columns since sequences can only
@@ -350,31 +475,47 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
      * MySQL supports this through AUTO_INCREMENT columns.
      */
     public function supportsIdentityColumns()
+=======
+     * MySQL supports this through AUTO_INCREMENT columns.
+     */
+    public function supportsIdentityColumns(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsInlineColumnComments()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsInlineColumnComments(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function supportsColumnCollation()
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function supportsColumnCollation(): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return true;
     }
 
     /**
+<<<<<<< HEAD
      * @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon.
      *
      * {@inheritDoc}
@@ -421,15 +562,22 @@ abstract class AbstractMySQLPlatform extends AbstractPlatform
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * The SQL snippet required to elucidate a column type
      *
      * Returns a column type SELECT snippet string
      */
+<<<<<<< HEAD
     public function getColumnTypeSQLSnippet(string $tableAlias = 'c', ?string $databaseName = null): string
+=======
+    public function getColumnTypeSQLSnippet(string $tableAlias, string $databaseName): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $tableAlias . '.COLUMN_TYPE';
     }
 
+<<<<<<< HEAD
     /** @deprecated The SQL used for schema introspection is an implementation detail and should not be relied upon. */
     public function getListTableMetadataSQL(string $table, ?string $database = null): string
     {
@@ -489,19 +637,35 @@ SQL
      * {@inheritDoc}
      */
     protected function _getCreateTableSQL($name, array $columns, array $options = [])
+=======
+    /**
+     * {@inheritDoc}
+     */
+    protected function _getCreateTableSQL(string $name, array $columns, array $options = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $queryFields = $this->getColumnDeclarationListSQL($columns);
 
         if (isset($options['uniqueConstraints']) && ! empty($options['uniqueConstraints'])) {
+<<<<<<< HEAD
             foreach ($options['uniqueConstraints'] as $constraintName => $definition) {
                 $queryFields .= ', ' . $this->getUniqueConstraintDeclarationSQL($constraintName, $definition);
+=======
+            foreach ($options['uniqueConstraints'] as $definition) {
+                $queryFields .= ', ' . $this->getUniqueConstraintDeclarationSQL($definition);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
         // add all indexes
         if (isset($options['indexes']) && ! empty($options['indexes'])) {
+<<<<<<< HEAD
             foreach ($options['indexes'] as $indexName => $definition) {
                 $queryFields .= ', ' . $this->getIndexDeclarationSQL($indexName, $definition);
+=======
+            foreach ($options['indexes'] as $definition) {
+                $queryFields .= ', ' . $this->getIndexDeclarationSQL($definition);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -511,6 +675,7 @@ SQL
             $queryFields .= ', PRIMARY KEY(' . implode(', ', $keyColumns) . ')';
         }
 
+<<<<<<< HEAD
         $query = 'CREATE ';
 
         if (! empty($options['temporary'])) {
@@ -537,6 +702,31 @@ SQL
                     . ' other than InnoDB is deprecated.'
                     . ' Define foreign key constraints only if they are necessary.',
                 );
+=======
+        $sql = ['CREATE'];
+
+        if (! empty($options['temporary'])) {
+            $sql[] = 'TEMPORARY';
+        }
+
+        $sql[] = 'TABLE ' . $name . ' (' . $queryFields . ')';
+
+        $tableOptions = $this->buildTableOptions($options);
+
+        if ($tableOptions !== '') {
+            $sql[] = $tableOptions;
+        }
+
+        if (isset($options['partition_options'])) {
+            $sql[] = $options['partition_options'];
+        }
+
+        $sql = [implode(' ', $sql)];
+
+        if (isset($options['foreignKeys'])) {
+            foreach ($options['foreignKeys'] as $definition) {
+                $sql[] = $this->getCreateForeignKeySQL($definition, $name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
         }
 
@@ -549,6 +739,7 @@ SQL
     }
 
     /**
+<<<<<<< HEAD
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
@@ -564,6 +755,8 @@ SQL
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Build SQL for table options
      *
      * @param mixed[] $options
@@ -576,6 +769,7 @@ SQL
 
         $tableOptions = [];
 
+<<<<<<< HEAD
         // Charset
         if (! isset($options['charset'])) {
             $options['charset'] = 'utf8';
@@ -606,6 +800,20 @@ SQL
 
         $tableOptions[] = sprintf('ENGINE = %s', $options['engine']);
 
+=======
+        if (isset($options['charset'])) {
+            $tableOptions[] = sprintf('DEFAULT CHARACTER SET %s', $options['charset']);
+        }
+
+        if (isset($options['collation'])) {
+            $tableOptions[] = $this->getColumnCollationDeclarationSQL($options['collation']);
+        }
+
+        if (isset($options['engine'])) {
+            $tableOptions[] = sprintf('ENGINE = %s', $options['engine']);
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         // Auto increment
         if (isset($options['auto_increment'])) {
             $tableOptions[] = sprintf('AUTO_INCREMENT = %s', $options['auto_increment']);
@@ -625,6 +833,7 @@ SQL
     }
 
     /**
+<<<<<<< HEAD
      * Build SQL for partition options.
      *
      * @param mixed[] $options
@@ -668,6 +877,17 @@ SQL
 
             $columnProperties = array_merge($column->toArray(), [
                 'comment' => $this->getColumnComment($column),
+=======
+     * {@inheritDoc}
+     */
+    public function getAlterTableSQL(TableDiff $diff): array
+    {
+        $queryParts = [];
+
+        foreach ($diff->getAddedColumns() as $column) {
+            $columnProperties = array_merge($column->toArray(), [
+                'comment' => $column->getComment(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ]);
 
             $queryParts[] = 'ADD ' . $this->getColumnDeclarationSQL(
@@ -677,6 +897,7 @@ SQL
         }
 
         foreach ($diff->getDroppedColumns() as $column) {
+<<<<<<< HEAD
             if ($this->onSchemaAlterTableRemoveColumn($column, $diff, $columnSql)) {
                 continue;
             }
@@ -696,11 +917,25 @@ SQL
             ]);
 
             $oldColumn = $columnDiff->getOldColumn() ?? $columnDiff->getOldColumnName();
+=======
+            $queryParts[] =  'DROP ' . $column->getQuotedName($this);
+        }
+
+        foreach ($diff->getChangedColumns() as $columnDiff) {
+            $newColumn = $columnDiff->getNewColumn();
+
+            $newColumnProperties = array_merge($newColumn->toArray(), [
+                'comment' => $newColumn->getComment(),
+            ]);
+
+            $oldColumn = $columnDiff->getOldColumn();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
             $queryParts[] =  'CHANGE ' . $oldColumn->getQuotedName($this) . ' '
                 . $this->getColumnDeclarationSQL($newColumn->getQuotedName($this), $newColumnProperties);
         }
 
+<<<<<<< HEAD
         foreach ($diff->getRenamedColumns() as $oldColumnName => $column) {
             if ($this->onSchemaAlterTableRenameColumn($oldColumnName, $column, $diff, $columnSql)) {
                 continue;
@@ -716,12 +951,18 @@ SQL
                 . $this->getColumnDeclarationSQL($column->getQuotedName($this), $columnProperties);
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $addedIndexes    = $this->indexAssetsByLowerCaseName($diff->getAddedIndexes());
         $modifiedIndexes = $this->indexAssetsByLowerCaseName($diff->getModifiedIndexes());
         $diffModified    = false;
 
         if (isset($addedIndexes['primary'])) {
+<<<<<<< HEAD
             $keyColumns   = array_unique(array_values($addedIndexes['primary']->getColumns()));
+=======
+            $keyColumns   = array_values(array_unique($addedIndexes['primary']->getColumns()));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $queryParts[] = 'ADD PRIMARY KEY (' . implode(', ', $keyColumns) . ')';
             unset($addedIndexes['primary']);
             $diffModified = true;
@@ -731,7 +972,11 @@ SQL
             // Necessary in case the new primary key includes a new auto_increment column
             foreach ($modifiedIndexes['primary']->getColumns() as $columnName) {
                 if (isset($addedColumns[$columnName]) && $addedColumns[$columnName]->getAutoincrement()) {
+<<<<<<< HEAD
                     $keyColumns   = array_unique(array_values($modifiedIndexes['primary']->getColumns()));
+=======
+                    $keyColumns   = array_values(array_unique($modifiedIndexes['primary']->getColumns()));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                     $queryParts[] = 'DROP PRIMARY KEY';
                     $queryParts[] = 'ADD PRIMARY KEY (' . implode(', ', $keyColumns) . ')';
                     unset($modifiedIndexes['primary']);
@@ -743,6 +988,7 @@ SQL
 
         if ($diffModified) {
             $diff = new TableDiff(
+<<<<<<< HEAD
                 $diff->name,
                 $diff->getAddedColumns(),
                 $diff->getModifiedColumns(),
@@ -776,16 +1022,52 @@ SQL
         }
 
         return array_merge($sql, $tableSql, $columnSql);
+=======
+                $diff->getOldTable(),
+                addedColumns: $diff->getAddedColumns(),
+                changedColumns: $diff->getChangedColumns(),
+                droppedColumns: $diff->getDroppedColumns(),
+                addedIndexes: array_values($addedIndexes),
+                modifiedIndexes: array_values($modifiedIndexes),
+                droppedIndexes: $diff->getDroppedIndexes(),
+                renamedIndexes: $diff->getRenamedIndexes(),
+                addedForeignKeys: $diff->getAddedForeignKeys(),
+                modifiedForeignKeys: $diff->getModifiedForeignKeys(),
+                droppedForeignKeys: $diff->getDroppedForeignKeys(),
+            );
+        }
+
+        $tableSql = [];
+
+        if (count($queryParts) > 0) {
+            $tableSql[] = 'ALTER TABLE ' . $diff->getOldTable()->getQuotedName($this) . ' '
+                . implode(', ', $queryParts);
+        }
+
+        return array_merge(
+            $this->getPreAlterTableIndexForeignKeySQL($diff),
+            $tableSql,
+            $this->getPostAlterTableIndexForeignKeySQL($diff),
+        );
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function getPreAlterTableIndexForeignKeySQL(TableDiff $diff)
     {
         $sql = [];
 
         $tableNameSQL = ($diff->getOldTable() ?? $diff->getName($this))->getQuotedName($this);
+=======
+    protected function getPreAlterTableIndexForeignKeySQL(TableDiff $diff): array
+    {
+        $sql = [];
+
+        $tableNameSQL = $diff->getOldTable()->getQuotedName($this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         foreach ($diff->getModifiedIndexes() as $changedIndex) {
             $sql = array_merge($sql, $this->getPreAlterTableAlterPrimaryKeySQL($diff, $changedIndex));
@@ -809,7 +1091,11 @@ SQL
 
                 $query  = 'ALTER TABLE ' . $tableNameSQL . ' DROP INDEX ' . $droppedIndex->getName() . ', ';
                 $query .= 'ADD ' . $indexClause;
+<<<<<<< HEAD
                 $query .= ' (' . $this->getIndexFieldDeclarationListSQL($addedIndex) . ')';
+=======
+                $query .= ' (' . implode(', ', $addedIndex->getQuotedColumns($this)) . ')';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
                 $sql[] = $query;
 
@@ -820,6 +1106,7 @@ SQL
             }
         }
 
+<<<<<<< HEAD
         $engine = 'INNODB';
 
         $table = $diff->getOldTable();
@@ -836,17 +1123,27 @@ SQL
         }
 
         $sql = array_merge(
+=======
+        return array_merge(
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             $sql,
             $this->getPreAlterTableAlterIndexForeignKeySQL($diff),
             parent::getPreAlterTableIndexForeignKeySQL($diff),
             $this->getPreAlterTableRenameIndexForeignKeySQL($diff),
         );
+<<<<<<< HEAD
 
         return $sql;
     }
 
     /**
      * @return string[]
+=======
+    }
+
+    /**
+     * @return list<string>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws Exception
      */
@@ -858,6 +1155,7 @@ SQL
 
         $table = $diff->getOldTable();
 
+<<<<<<< HEAD
         if ($table === null) {
             return [];
         }
@@ -865,6 +1163,11 @@ SQL
         $sql = [];
 
         $tableNameSQL = ($diff->getOldTable() ?? $diff->getName($this))->getQuotedName($this);
+=======
+        $sql = [];
+
+        $tableNameSQL = $table->getQuotedName($this);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         // Dropping primary keys requires to unset autoincrement attribute on the particular column first.
         foreach ($index->getColumns() as $columnName) {
@@ -874,7 +1177,11 @@ SQL
 
             $column = $table->getColumn($columnName);
 
+<<<<<<< HEAD
             if ($column->getAutoincrement() !== true) {
+=======
+            if (! $column->getAutoincrement()) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 continue;
             }
 
@@ -893,7 +1200,11 @@ SQL
     /**
      * @param TableDiff $diff The table diff to gather the SQL for.
      *
+<<<<<<< HEAD
      * @return string[]
+=======
+     * @return list<string>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @throws Exception
      */
@@ -901,10 +1212,13 @@ SQL
     {
         $table = $diff->getOldTable();
 
+<<<<<<< HEAD
         if ($table === null) {
             return [];
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $primaryKey = $table->getPrimaryKey();
 
         if ($primaryKey === null) {
@@ -960,6 +1274,7 @@ SQL
     /**
      * @param TableDiff $diff The table diff to gather the SQL for.
      *
+<<<<<<< HEAD
      * @return string[]
      */
     protected function getPreAlterTableRenameIndexForeignKeySQL(TableDiff $diff)
@@ -1063,6 +1378,16 @@ SQL
      * {@inheritDoc}
      */
     protected function getCreateIndexSQLFlags(Index $index)
+=======
+     * @return list<string>
+     */
+    protected function getPreAlterTableRenameIndexForeignKeySQL(TableDiff $diff): array
+    {
+        return [];
+    }
+
+    protected function getCreateIndexSQLFlags(Index $index): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $type = '';
         if ($index->isUnique()) {
@@ -1079,7 +1404,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getIntegerTypeDeclarationSQL(array $column)
+=======
+    public function getIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'INT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1087,7 +1416,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBigIntTypeDeclarationSQL(array $column)
+=======
+    public function getBigIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'BIGINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1095,7 +1428,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getSmallIntTypeDeclarationSQL(array $column)
+=======
+    public function getSmallIntTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SMALLINT' . $this->_getCommonIntegerTypeDeclarationSQL($column);
     }
@@ -1103,7 +1440,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getFloatDeclarationSQL(array $column)
+=======
+    public function getFloatDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'DOUBLE PRECISION' . $this->getUnsignedDeclaration($column);
     }
@@ -1111,12 +1452,42 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getDecimalTypeDeclarationSQL(array $column)
+=======
+    public function getSmallFloatDeclarationSQL(array $column): string
+    {
+        return 'FLOAT' . $this->getUnsignedDeclaration($column);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getDecimalTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return parent::getDecimalTypeDeclarationSQL($column) . $this->getUnsignedDeclaration($column);
     }
 
     /**
+<<<<<<< HEAD
+=======
+     * {@inheritDoc}
+     */
+    public function getEnumDeclarationSQL(array $column): string
+    {
+        if (! isset($column['values']) || ! is_array($column['values']) || $column['values'] === []) {
+            throw ColumnValuesRequired::new($this, 'ENUM');
+        }
+
+        return sprintf('ENUM(%s)', implode(', ', array_map(
+            $this->quoteStringLiteral(...),
+            $column['values'],
+        )));
+    }
+
+    /**
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Get unsigned declaration for a column.
      *
      * @param mixed[] $columnDef
@@ -1129,7 +1500,11 @@ SQL
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getCommonIntegerTypeDeclarationSQL(array $column)
+=======
+    protected function _getCommonIntegerTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $autoinc = '';
         if (! empty($column['autoincrement'])) {
@@ -1139,22 +1514,32 @@ SQL
         return $this->getUnsignedDeclaration($column) . $autoinc;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function getColumnCharsetDeclarationSQL($charset)
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getColumnCharsetDeclarationSQL(string $charset): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'CHARACTER SET ' . $charset;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
      * @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy.
      */
     public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey)
+=======
+    /** @internal The method should be only used from within the {@see AbstractPlatform} class hierarchy. */
+    public function getAdvancedForeignKeyOptionsSQL(ForeignKeyConstraint $foreignKey): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $query = '';
         if ($foreignKey->hasOption('match')) {
@@ -1166,6 +1551,7 @@ SQL
         return $query;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1220,6 +1606,11 @@ SQL
     protected function getDropPrimaryKeySQL($table)
     {
         return 'ALTER TABLE ' . $table . ' DROP PRIMARY KEY';
+=======
+    public function getDropIndexSQL(string $name, string $table): string
+    {
+        return 'DROP INDEX ' . $name . ' ON ' . $table;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1232,14 +1623,19 @@ SQL
         return $this->getDropIndexSQL($name, $tableName);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getSetTransactionIsolationSQL($level)
+=======
+    public function getSetTransactionIsolationSQL(TransactionIsolationLevel $level): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return 'SET SESSION TRANSACTION ISOLATION LEVEL ' . $this->_getTransactionIsolationLevelSQL($level);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -1266,6 +1662,9 @@ SQL
      * {@inheritDoc}
      */
     protected function initializeDoctrineTypeMappings()
+=======
+    protected function initializeDoctrineTypeMappings(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->doctrineTypeMapping = [
             'bigint'     => Types::BIGINT,
@@ -1276,9 +1675,17 @@ SQL
             'datetime'   => Types::DATETIME_MUTABLE,
             'decimal'    => Types::DECIMAL,
             'double'     => Types::FLOAT,
+<<<<<<< HEAD
             'float'      => Types::FLOAT,
             'int'        => Types::INTEGER,
             'integer'    => Types::INTEGER,
+=======
+            'enum'       => Types::ENUM,
+            'float'      => Types::SMALLFLOAT,
+            'int'        => Types::INTEGER,
+            'integer'    => Types::INTEGER,
+            'json'       => Types::JSON,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'longblob'   => Types::BLOB,
             'longtext'   => Types::TEXT,
             'mediumblob' => Types::BLOB,
@@ -1301,6 +1708,7 @@ SQL
         ];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      *
@@ -1348,6 +1756,11 @@ SQL
         );
 
         return Keywords\MySQLKeywords::class;
+=======
+    protected function createReservedKeywordsList(): KeywordList
+    {
+        return new MySQLKeywords();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -1356,6 +1769,7 @@ SQL
      * MySQL commits a transaction implicitly when DROP TABLE is executed, however not
      * if DROP TEMPORARY TABLE is executed.
      */
+<<<<<<< HEAD
     public function getDropTemporaryTableSQL($table)
     {
         if ($table instanceof Table) {
@@ -1373,6 +1787,10 @@ SQL
             );
         }
 
+=======
+    public function getDropTemporaryTableSQL(string $table): string
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return 'DROP TEMPORARY TABLE ' . $table;
     }
 
@@ -1385,7 +1803,11 @@ SQL
      *
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function getBlobTypeDeclarationSQL(array $column)
+=======
+    public function getBlobTypeDeclarationSQL(array $column): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! empty($column['length']) && is_numeric($column['length'])) {
             $length = $column['length'];
@@ -1406,20 +1828,31 @@ SQL
         return 'LONGBLOB';
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function quoteStringLiteral($str)
     {
         $str = str_replace('\\', '\\\\', $str); // MySQL requires backslashes to be escaped
+=======
+    public function quoteStringLiteral(string $str): string
+    {
+        // MySQL requires backslashes to be escaped as well.
+        $str = str_replace('\\', '\\\\', $str);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return parent::quoteStringLiteral($str);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function getDefaultTransactionIsolationLevel()
+=======
+    public function getDefaultTransactionIsolationLevel(): TransactionIsolationLevel
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return TransactionIsolationLevel::REPEATABLE_READ;
     }
@@ -1429,6 +1862,7 @@ SQL
         return true;
     }
 
+<<<<<<< HEAD
     /** @deprecated Will be removed without replacement. */
     protected function getDatabaseNameSQL(?string $databaseName): string
     {
@@ -1446,13 +1880,19 @@ SQL
         return $this->getCurrentDatabaseExpression();
     }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function createSchemaManager(Connection $connection): MySQLSchemaManager
     {
         return new MySQLSchemaManager($connection, $this);
     }
 
     /**
+<<<<<<< HEAD
      * @param list<T> $assets
+=======
+     * @param array<T> $assets
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @return array<string,T>
      *

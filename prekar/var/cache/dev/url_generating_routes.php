@@ -4,6 +4,7 @@
 
 return [
     '_preview_error' => [['code', '_format'], ['_controller' => 'error_controller::preview', '_format' => 'html'], ['code' => '\\d+'], [['variable', '.', '[^/]++', '_format', true], ['variable', '/', '\\d+', 'code', true], ['text', '/_error']], [], [], []],
+<<<<<<< HEAD
     'app_gestion_offre' => [[], ['_controller' => 'App\\Controller\\GestionOffreController::index'], [], [['text', '/gestion/offre']], [], [], []],
     'supprimer_offre' => [['id'], ['_controller' => 'App\\Controller\\GestionOffreController::supprimerOffre'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/offre/supprimer']], [], [], []],
     'app_home_page' => [[], ['_controller' => 'App\\Controller\\HomePageController::index'], [], [['text', '/']], [], [], []],
@@ -20,12 +21,19 @@ return [
     'reservation_new' => [['id'], ['_controller' => 'App\\Controller\\ReservationController::new'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/reservation/new']], [], [], []],
     'reservation_delete' => [['id'], ['_controller' => 'App\\Controller\\ReservationController::delete'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/reservation/delete']], [], [], []],
     'reservation_paiement' => [[], ['_controller' => 'App\\Controller\\ReservationController::paiement'], [], [['text', '/reservation/paiement']], [], [], []],
+=======
+    'app_home_page' => [[], ['_controller' => 'App\\Controller\\HomePageController::index'], [], [['text', '/']], [], [], []],
+    'app_page_profil_utilisateur' => [[], ['_controller' => 'App\\Controller\\PageProfilUtilisateurController::index'], [], [['text', '/profile']], [], [], []],
+    'app_register' => [[], ['_controller' => 'App\\Controller\\RegistrationController::register'], [], [['text', '/register']], [], [], []],
+    'app_verify_email' => [[], ['_controller' => 'App\\Controller\\RegistrationController::verifyUserEmail'], [], [['text', '/verify/email']], [], [], []],
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     'app_login' => [[], ['_controller' => 'App\\Controller\\SecurityController::login'], [], [['text', '/login']], [], [], []],
     'app_logout' => [[], ['_controller' => 'App\\Controller\\SecurityController::logout'], [], [['text', '/logout']], [], [], []],
     'app_session' => [[], ['_controller' => 'App\\Controller\\SessionController::index'], [], [['text', '/session']], [], [], []],
     'set_session' => [[], ['_controller' => 'App\\Controller\\SessionController::incrementSession'], [], [['text', '/set-session']], [], [], []],
     'get_session' => [[], ['_controller' => 'App\\Controller\\SessionController::getSession'], [], [['text', '/get-session']], [], [], []],
     'clear_session' => [[], ['_controller' => 'App\\Controller\\SessionController::clearSession'], [], [['text', '/clear-session']], [], [], []],
+<<<<<<< HEAD
     'add_favorite' => [['id'], ['_controller' => 'App\\Controller\\SessionController::addToFavorites'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/add-favori']], [], [], []],
     'app_session_favoris' => [[], ['_controller' => 'App\\Controller\\SessionController::afficherFavoris'], [], [['text', '/favoris']], [], [], []],
     'remove_favoris' => [['id'], ['_controller' => 'App\\Controller\\SessionController::removeFavorite'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/remove-favori']], [], [], []],
@@ -49,12 +57,19 @@ return [
     'App\Controller\ReservationController::new' => [['id'], ['_controller' => 'App\\Controller\\ReservationController::new'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/reservation/new']], [], [], []],
     'App\Controller\ReservationController::delete' => [['id'], ['_controller' => 'App\\Controller\\ReservationController::delete'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/reservation/delete']], [], [], []],
     'App\Controller\ReservationController::paiement' => [[], ['_controller' => 'App\\Controller\\ReservationController::paiement'], [], [['text', '/reservation/paiement']], [], [], []],
+=======
+    'App\Controller\HomePageController::index' => [[], ['_controller' => 'App\\Controller\\HomePageController::index'], [], [['text', '/']], [], [], []],
+    'App\Controller\PageProfilUtilisateurController::index' => [[], ['_controller' => 'App\\Controller\\PageProfilUtilisateurController::index'], [], [['text', '/profile']], [], [], []],
+    'App\Controller\RegistrationController::register' => [[], ['_controller' => 'App\\Controller\\RegistrationController::register'], [], [['text', '/register']], [], [], []],
+    'App\Controller\RegistrationController::verifyUserEmail' => [[], ['_controller' => 'App\\Controller\\RegistrationController::verifyUserEmail'], [], [['text', '/verify/email']], [], [], []],
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     'App\Controller\SecurityController::login' => [[], ['_controller' => 'App\\Controller\\SecurityController::login'], [], [['text', '/login']], [], [], []],
     'App\Controller\SecurityController::logout' => [[], ['_controller' => 'App\\Controller\\SecurityController::logout'], [], [['text', '/logout']], [], [], []],
     'App\Controller\SessionController::index' => [[], ['_controller' => 'App\\Controller\\SessionController::index'], [], [['text', '/session']], [], [], []],
     'App\Controller\SessionController::incrementSession' => [[], ['_controller' => 'App\\Controller\\SessionController::incrementSession'], [], [['text', '/set-session']], [], [], []],
     'App\Controller\SessionController::getSession' => [[], ['_controller' => 'App\\Controller\\SessionController::getSession'], [], [['text', '/get-session']], [], [], []],
     'App\Controller\SessionController::clearSession' => [[], ['_controller' => 'App\\Controller\\SessionController::clearSession'], [], [['text', '/clear-session']], [], [], []],
+<<<<<<< HEAD
     'App\Controller\SessionController::addToFavorites' => [['id'], ['_controller' => 'App\\Controller\\SessionController::addToFavorites'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/add-favori']], [], [], []],
     'App\Controller\SessionController::afficherFavoris' => [[], ['_controller' => 'App\\Controller\\SessionController::afficherFavoris'], [], [['text', '/favoris']], [], [], []],
     'App\Controller\SessionController::removeFavorite' => [['id'], ['_controller' => 'App\\Controller\\SessionController::removeFavorite'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/remove-favori']], [], [], []],
@@ -62,4 +77,6 @@ return [
     'App\Controller\UserController::excludedPage' => [[], ['_controller' => 'App\\Controller\\UserController::excludedPage'], [], [['text', '/excluded']], [], [], []],
     'App\Controller\VoitureController::index' => [[], ['_controller' => 'App\\Controller\\VoitureController::index'], [], [['text', '/voiture']], [], [], []],
     'App\Controller\VoitureController::ajouter' => [[], ['_controller' => 'App\\Controller\\VoitureController::ajouter'], [], [['text', '/voiture/ajouter']], [], [], []],
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 ];

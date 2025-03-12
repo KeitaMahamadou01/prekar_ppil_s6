@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\SQLSrv;
 
 use Doctrine\DBAL\Driver\Exception;
@@ -11,6 +12,18 @@ use Doctrine\Deprecations\Deprecation;
 
 use function assert;
 use function func_num_args;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\SQLSrv;
+
+use Doctrine\DBAL\Driver\Exception;
+use Doctrine\DBAL\Driver\SQLSrv\Exception\Error;
+use Doctrine\DBAL\Driver\Statement as StatementInterface;
+use Doctrine\DBAL\ParameterType;
+
+use function assert;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function is_int;
 use function sqlsrv_execute;
 use function SQLSRV_PHPTYPE_STREAM;
@@ -26,6 +39,7 @@ use const SQLSRV_PARAM_IN;
 final class Statement implements StatementInterface
 {
     /**
+<<<<<<< HEAD
      * The SQLSRV Resource.
      *
      * @var resource
@@ -38,6 +52,8 @@ final class Statement implements StatementInterface
     private string $sql;
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * The SQLSRV statement resource.
      *
      * @var resource|null
@@ -54,7 +70,11 @@ final class Statement implements StatementInterface
     /**
      * Bound parameter types.
      *
+<<<<<<< HEAD
      * @var array<int, int>
+=======
+     * @var array<int, ParameterType>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     private array $types = [];
 
@@ -67,6 +87,7 @@ final class Statement implements StatementInterface
      * @internal The statement can be only instantiated by its driver connection.
      *
      * @param resource $conn
+<<<<<<< HEAD
      * @param string   $sql
      */
     public function __construct($conn, $sql)
@@ -74,6 +95,13 @@ final class Statement implements StatementInterface
         $this->conn = $conn;
         $this->sql  = $sql;
 
+=======
+     */
+    public function __construct(
+        private readonly mixed $conn,
+        private string $sql,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (stripos($sql, 'INSERT INTO ') !== 0) {
             return;
         }
@@ -81,6 +109,7 @@ final class Statement implements StatementInterface
         $this->sql .= self::LAST_INSERT_ID_SQL;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -159,6 +188,18 @@ final class Statement implements StatementInterface
             }
         }
 
+=======
+    public function bindValue(int|string $param, mixed $value, ParameterType $type): void
+    {
+        assert(is_int($param));
+
+        $this->variables[$param] = $value;
+        $this->types[$param]     = $type;
+    }
+
+    public function execute(): Result
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $this->stmt ??= $this->prepare();
 
         if (! sqlsrv_execute($this->stmt)) {

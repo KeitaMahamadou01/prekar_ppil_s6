@@ -1,8 +1,15 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL;
 
 use Doctrine\Common\EventManager;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Driver\IBMDB2;
 use Doctrine\DBAL\Driver\Mysqli;
 use Doctrine\DBAL\Driver\OCI8;
@@ -10,6 +17,7 @@ use Doctrine\DBAL\Driver\PDO;
 use Doctrine\DBAL\Driver\PgSQL;
 use Doctrine\DBAL\Driver\SQLite3;
 use Doctrine\DBAL\Driver\SQLSrv;
+<<<<<<< HEAD
 use Doctrine\DBAL\Exception\MalformedDsnException;
 use Doctrine\DBAL\Tools\DsnParser;
 use Doctrine\Deprecations\Deprecation;
@@ -17,6 +25,15 @@ use SensitiveParameter;
 
 use function array_keys;
 use function array_merge;
+=======
+use Doctrine\DBAL\Exception\DriverRequired;
+use Doctrine\DBAL\Exception\InvalidDriverClass;
+use Doctrine\DBAL\Exception\InvalidWrapperClass;
+use Doctrine\DBAL\Exception\UnknownDriver;
+use SensitiveParameter;
+
+use function array_keys;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function is_a;
 
 /**
@@ -26,11 +43,16 @@ use function is_a;
  *     application_name?: string,
  *     charset?: string,
  *     dbname?: string,
+<<<<<<< HEAD
  *     default_dbname?: string,
+=======
+ *     defaultTableOptions?: array<string, mixed>,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  *     driver?: key-of<self::DRIVER_MAP>,
  *     driverClass?: class-string<Driver>,
  *     driverOptions?: array<mixed>,
  *     host?: string,
+<<<<<<< HEAD
  *     password?: string,
  *     path?: string,
  *     persistent?: bool,
@@ -40,32 +62,58 @@ use function is_a;
  *     url?: string,
  *     user?: string,
  *     unix_socket?: string,
+=======
+ *     memory?: bool,
+ *     password?: string,
+ *     path?: string,
+ *     persistent?: bool,
+ *     port?: int,
+ *     serverVersion?: string,
+ *     sessionMode?: int,
+ *     user?: string,
+ *     unix_socket?: string,
+ *     wrapperClass?: class-string<Connection>,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  * }
  * @phpstan-type Params = array{
  *     application_name?: string,
  *     charset?: string,
  *     dbname?: string,
  *     defaultTableOptions?: array<string, mixed>,
+<<<<<<< HEAD
  *     default_dbname?: string,
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  *     driver?: key-of<self::DRIVER_MAP>,
  *     driverClass?: class-string<Driver>,
  *     driverOptions?: array<mixed>,
  *     host?: string,
+<<<<<<< HEAD
  *     keepSlave?: bool,
  *     keepReplica?: bool,
  *     master?: OverrideParams,
+=======
+ *     keepReplica?: bool,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  *     memory?: bool,
  *     password?: string,
  *     path?: string,
  *     persistent?: bool,
+<<<<<<< HEAD
  *     platform?: Platforms\AbstractPlatform,
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  *     port?: int,
  *     primary?: OverrideParams,
  *     replica?: array<OverrideParams>,
  *     serverVersion?: string,
+<<<<<<< HEAD
  *     sharding?: array<string,mixed>,
  *     slaves?: array<OverrideParams>,
  *     url?: string,
+=======
+ *     sessionMode?: int,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  *     user?: string,
  *     wrapperClass?: class-string<Connection>,
  *     unix_socket?: string,
@@ -79,6 +127,7 @@ final class DriverManager
      * To add your own driver use the 'driverClass' parameter to {@see DriverManager::getConnection()}.
      */
     private const DRIVER_MAP = [
+<<<<<<< HEAD
         'pdo_mysql'          => PDO\MySQL\Driver::class,
         'pdo_sqlite'         => PDO\SQLite\Driver::class,
         'pdo_pgsql'          => PDO\PgSQL\Driver::class,
@@ -110,6 +159,19 @@ final class DriverManager
         'pgsql'      => 'pdo_pgsql',
         'sqlite'     => 'pdo_sqlite',
         'sqlite3'    => 'pdo_sqlite',
+=======
+        'pdo_mysql'  => PDO\MySQL\Driver::class,
+        'pdo_sqlite' => PDO\SQLite\Driver::class,
+        'pdo_pgsql'  => PDO\PgSQL\Driver::class,
+        'pdo_oci'    => PDO\OCI\Driver::class,
+        'oci8'       => OCI8\Driver::class,
+        'ibm_db2'    => IBMDB2\Driver::class,
+        'pdo_sqlsrv' => PDO\SQLSrv\Driver::class,
+        'mysqli'     => Mysqli\Driver::class,
+        'pgsql'      => PgSQL\Driver::class,
+        'sqlsrv'     => SQLSrv\Driver::class,
+        'sqlite3'    => SQLite3\Driver::class,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ];
 
     /**
@@ -151,20 +213,28 @@ final class DriverManager
      * <b>driverClass</b>:
      * The driver class to use.
      *
+<<<<<<< HEAD
      * @param Configuration|null $config       The configuration to use.
      * @param EventManager|null  $eventManager The event manager to use.
+=======
+     * @param Configuration|null $config The configuration to use.
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @phpstan-param Params $params
      *
      * @phpstan-return ($params is array{wrapperClass: class-string<T>} ? T : Connection)
      *
+<<<<<<< HEAD
      * @throws Exception
      *
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @template T of Connection
      */
     public static function getConnection(
         #[SensitiveParameter]
         array $params,
         ?Configuration $config = null,
+<<<<<<< HEAD
         ?EventManager $eventManager = null
     ): Connection {
         // create default config and event manager, if not set
@@ -184,17 +254,32 @@ final class DriverManager
         }
 
         $driver = self::createDriver($params['driver'] ?? null, $params['driverClass'] ?? null);
+=======
+    ): Connection {
+        $config ??= new Configuration();
+        $driver   = self::createDriver($params['driver'] ?? null, $params['driverClass'] ?? null);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         foreach ($config->getMiddlewares() as $middleware) {
             $driver = $middleware->wrap($driver);
         }
 
+<<<<<<< HEAD
         $wrapperClass = $params['wrapperClass'] ?? Connection::class;
         if (! is_a($wrapperClass, Connection::class, true)) {
             throw Exception::invalidWrapperClass($wrapperClass);
         }
 
         return new $wrapperClass($params, $driver, $config, $eventManager);
+=======
+        /** @var class-string<Connection> $wrapperClass */
+        $wrapperClass = $params['wrapperClass'] ?? Connection::class;
+        if (! is_a($wrapperClass, Connection::class, true)) {
+            throw InvalidWrapperClass::new($wrapperClass);
+        }
+
+        return new $wrapperClass($params, $driver, $config);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -209,29 +294,47 @@ final class DriverManager
     }
 
     /**
+<<<<<<< HEAD
      * @throws Exception
      *
      * @phpstan-assert key-of<self::DRIVER_MAP>|null $driver
      * @phpstan-assert class-string<Driver>|null     $driverClass
+=======
+     * @param class-string<Driver>|null     $driverClass
+     * @param key-of<self::DRIVER_MAP>|null $driver
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     private static function createDriver(?string $driver, ?string $driverClass): Driver
     {
         if ($driverClass === null) {
             if ($driver === null) {
+<<<<<<< HEAD
                 throw Exception::driverRequired();
             }
 
             if (! isset(self::DRIVER_MAP[$driver])) {
                 throw Exception::unknownDriver($driver, array_keys(self::DRIVER_MAP));
+=======
+                throw DriverRequired::new();
+            }
+
+            if (! isset(self::DRIVER_MAP[$driver])) {
+                throw UnknownDriver::new($driver, array_keys(self::DRIVER_MAP));
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $driverClass = self::DRIVER_MAP[$driver];
         } elseif (! is_a($driverClass, Driver::class, true)) {
+<<<<<<< HEAD
             throw Exception::invalidDriverClass($driverClass);
+=======
+            throw InvalidDriverClass::new($driverClass);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return new $driverClass();
     }
+<<<<<<< HEAD
 
     /**
      * Extracts parts from a database URL, if present, and returns an
@@ -285,4 +388,6 @@ final class DriverManager
 
         return $params;
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

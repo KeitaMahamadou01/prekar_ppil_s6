@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Tools\Console\ConnectionProvider;
 
 use Doctrine\DBAL\Connection;
@@ -10,6 +15,7 @@ use function sprintf;
 
 class SingleConnectionProvider implements ConnectionProvider
 {
+<<<<<<< HEAD
     private Connection $connection;
 
     private string $defaultConnectionName;
@@ -18,6 +24,12 @@ class SingleConnectionProvider implements ConnectionProvider
     {
         $this->connection            = $connection;
         $this->defaultConnectionName = $defaultConnectionName;
+=======
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly string $defaultConnectionName = 'default',
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getDefaultConnection(): Connection

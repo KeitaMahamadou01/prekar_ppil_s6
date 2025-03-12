@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Doctrine\DBAL\Platforms;
 
+<<<<<<< HEAD
 final class TrimMode
 {
     public const UNSPECIFIED = 0;
@@ -18,4 +19,12 @@ final class TrimMode
     private function __construct()
     {
     }
+=======
+enum TrimMode
+{
+    case UNSPECIFIED;
+    case LEADING;
+    case TRAILING;
+    case BOTH;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

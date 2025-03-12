@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\PgSQL;
 
 use Doctrine\DBAL\Driver\AbstractPostgreSQLDriver;
@@ -26,10 +31,17 @@ final class Driver extends AbstractPostgreSQLDriver
     /** {@inheritDoc} */
     public function connect(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
     ): Connection {
         set_error_handler(
             static function (int $severity, string $message) {
+=======
+        array $params,
+    ): Connection {
+        set_error_handler(
+            static function (int $severity, string $message): never {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 throw new ErrorException($message, 0, $severity, ...array_slice(func_get_args(), 2, 2));
             },
         );
@@ -62,7 +74,11 @@ final class Driver extends AbstractPostgreSQLDriver
      */
     private function constructConnectionString(
         #[SensitiveParameter]
+<<<<<<< HEAD
         array $params
+=======
+        array $params,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     ): string {
         $components = array_filter(
             [
@@ -74,11 +90,19 @@ final class Driver extends AbstractPostgreSQLDriver
                 'sslmode' => $params['sslmode'] ?? null,
                 'gssencmode' => $params['gssencmode'] ?? null,
             ],
+<<<<<<< HEAD
             static fn ($value) => $value !== '' && $value !== null,
         );
 
         return implode(' ', array_map(
             static fn ($value, string $key) => sprintf("%s='%s'", $key, addslashes($value)),
+=======
+            static fn (int|string|null $value) => $value !== '' && $value !== null,
+        );
+
+        return implode(' ', array_map(
+            static fn (int|string $value, string $key) => sprintf("%s='%s'", $key, addslashes((string) $value)),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             array_values($components),
             array_keys($components),
         ));

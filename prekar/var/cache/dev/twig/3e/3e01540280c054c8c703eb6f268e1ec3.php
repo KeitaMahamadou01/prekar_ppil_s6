@@ -277,6 +277,10 @@ class __TwigTemplate_1fee1a87f45331fd1b8b0a251d79efce extends Template
     {% set attr = attr|merge({class: (attr.class|default('') ~ ' button')|trim}) %}
     {{- parent() -}}
 {%- endblock button_widget %}
+<<<<<<< HEAD
 ", "foundation_6_layout.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/foundation_6_layout.html.twig");
+=======
+", "foundation_6_layout.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Form/foundation_6_layout.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

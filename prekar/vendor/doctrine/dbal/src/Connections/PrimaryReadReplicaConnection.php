@@ -1,23 +1,39 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Connections;
 
 use Doctrine\Common\EventManager;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Connections;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver;
 use Doctrine\DBAL\Driver\Connection as DriverConnection;
 use Doctrine\DBAL\Driver\Exception as DriverException;
 use Doctrine\DBAL\DriverManager;
+<<<<<<< HEAD
 use Doctrine\DBAL\Event\ConnectionEventArgs;
 use Doctrine\DBAL\Events;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Statement;
 use Doctrine\Deprecations\Deprecation;
+=======
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Statement;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use InvalidArgumentException;
 use SensitiveParameter;
 
 use function array_rand;
+<<<<<<< HEAD
+=======
+use function assert;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function count;
 
 /**
@@ -60,6 +76,10 @@ use function count;
  * Instantiation through the DriverManager looks like:
  *
  * @phpstan-import-type Params from DriverManager
+<<<<<<< HEAD
+=======
+ * @phpstan-import-type OverrideParams from DriverManager
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  * @example
  *
  * $conn = DriverManager::getConnection(array(
@@ -80,23 +100,35 @@ class PrimaryReadReplicaConnection extends Connection
     /**
      * Primary and Replica connection (one of the randomly picked replicas).
      *
+<<<<<<< HEAD
      * @var DriverConnection[]|null[]
      */
     protected $connections = ['primary' => null, 'replica' => null];
+=======
+     * @var array<string, DriverConnection|null>
+     */
+    protected array $connections = ['primary' => null, 'replica' => null];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * You can keep the replica connection and then switch back to it
      * during the request if you know what you are doing.
+<<<<<<< HEAD
      *
      * @var bool
      */
     protected $keepReplica = false;
+=======
+     */
+    protected bool $keepReplica = false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Creates Primary Replica Connection.
      *
      * @internal The connection can be only instantiated by the driver manager.
      *
+<<<<<<< HEAD
      * @param array<string,mixed> $params
      * @phpstan-param Params $params
      *
@@ -109,6 +141,13 @@ class PrimaryReadReplicaConnection extends Connection
         ?Configuration $config = null,
         ?EventManager $eventManager = null
     ) {
+=======
+     * @param array<string, mixed> $params
+     * @phpstan-param Params $params
+     */
+    public function __construct(array $params, Driver $driver, ?Configuration $config = null)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (! isset($params['replica'], $params['primary'])) {
             throw new InvalidArgumentException('primary or replica configuration missing');
         }
@@ -125,9 +164,15 @@ class PrimaryReadReplicaConnection extends Connection
             }
         }
 
+<<<<<<< HEAD
         $this->keepReplica = (bool) ($params['keepReplica'] ?? false);
 
         parent::__construct($params, $driver, $config, $eventManager);
+=======
+        $this->keepReplica = ! empty($params['keepReplica']);
+
+        parent::__construct($params, $driver, $config);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -138,12 +183,16 @@ class PrimaryReadReplicaConnection extends Connection
         return $this->_conn !== null && $this->_conn === $this->connections['primary'];
     }
 
+<<<<<<< HEAD
     /**
      * @param string|null $connectionName
      *
      * @return bool
      */
     public function connect($connectionName = null)
+=======
+    public function connect(?string $connectionName = null): DriverConnection
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($connectionName !== null) {
             throw new InvalidArgumentException(
@@ -155,10 +204,17 @@ class PrimaryReadReplicaConnection extends Connection
         return $this->performConnect();
     }
 
+<<<<<<< HEAD
     protected function performConnect(?string $connectionName = null): bool
     {
         $requestedConnectionChange = ($connectionName !== null);
         $connectionName            = $connectionName ?? 'replica';
+=======
+    protected function performConnect(?string $connectionName = null): DriverConnection
+    {
+        $requestedConnectionChange = ($connectionName !== null);
+        $connectionName          ??= 'replica';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if ($connectionName !== 'replica' && $connectionName !== 'primary') {
             throw new InvalidArgumentException('Invalid option to connect(), only primary or replica allowed.');
@@ -168,7 +224,11 @@ class PrimaryReadReplicaConnection extends Connection
         // change request, then abort right here, because we are already done.
         // This prevents writes to the replica in case of "keepReplica" option enabled.
         if ($this->_conn !== null && ! $requestedConnectionChange) {
+<<<<<<< HEAD
             return false;
+=======
+            return $this->_conn;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $forcePrimaryAsReplica = false;
@@ -185,7 +245,11 @@ class PrimaryReadReplicaConnection extends Connection
                 $this->connections['replica'] = $this->_conn;
             }
 
+<<<<<<< HEAD
             return false;
+=======
+            return $this->_conn;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if ($connectionName === 'primary') {
@@ -199,6 +263,7 @@ class PrimaryReadReplicaConnection extends Connection
             $this->connections['replica'] = $this->_conn = $this->connectTo($connectionName);
         }
 
+<<<<<<< HEAD
         if ($this->_eventManager->hasListeners(Events::postConnect)) {
             Deprecation::trigger(
                 'doctrine/dbal',
@@ -212,6 +277,9 @@ class PrimaryReadReplicaConnection extends Connection
         }
 
         return true;
+=======
+        return $this->_conn;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -219,9 +287,15 @@ class PrimaryReadReplicaConnection extends Connection
      *
      * All following statements after this will be executed against the primary node.
      */
+<<<<<<< HEAD
     public function ensureConnectedToPrimary(): bool
     {
         return $this->performConnect('primary');
+=======
+    public function ensureConnectedToPrimary(): void
+    {
+        $this->performConnect('primary');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -231,14 +305,21 @@ class PrimaryReadReplicaConnection extends Connection
      * unless the keepReplica option is set to false and a primary connection
      * was already opened.
      */
+<<<<<<< HEAD
     public function ensureConnectedToReplica(): bool
     {
         return $this->performConnect('replica');
+=======
+    public function ensureConnectedToReplica(): void
+    {
+        $this->performConnect('replica');
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Connects to a specific connection.
      *
+<<<<<<< HEAD
      * @param string $connectionName
      *
      * @return DriverConnection
@@ -253,12 +334,31 @@ class PrimaryReadReplicaConnection extends Connection
 
         try {
             return $this->_driver->connect($connectionParams);
+=======
+     * @throws Exception
+     */
+    protected function connectTo(string $connectionName): DriverConnection
+    {
+        $params = $this->getParams();
+        assert(isset($params['primary']));
+
+        if ($connectionName === 'primary') {
+            $connectionParams = $params['primary'];
+        } else {
+            assert(isset($params['replica']));
+            $connectionParams = $this->chooseReplicaConnectionParameters($params['primary'], $params['replica']);
+        }
+
+        try {
+            return $this->driver->connect($connectionParams);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } catch (DriverException $e) {
             throw $this->convertException($e);
         }
     }
 
     /**
+<<<<<<< HEAD
      * @param string  $connectionName
      * @param mixed[] $params
      *
@@ -280,18 +380,44 @@ class PrimaryReadReplicaConnection extends Connection
         }
 
         return $config;
+=======
+     * @param OverrideParams        $primary
+     * @param array<OverrideParams> $replicas
+     *
+     * @return array<string, mixed>
+     * @phpstan-return OverrideParams
+     */
+    protected function chooseReplicaConnectionParameters(
+        #[SensitiveParameter]
+        array $primary,
+        #[SensitiveParameter]
+        array $replicas,
+    ): array {
+        $params = $replicas[array_rand($replicas)];
+
+        if (! isset($params['charset']) && isset($primary['charset'])) {
+            $params['charset'] = $primary['charset'];
+        }
+
+        return $params;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function executeStatement($sql, array $params = [], array $types = [])
+=======
+    public function executeStatement(string $sql, array $params = [], array $types = []): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->ensureConnectedToPrimary();
 
         return parent::executeStatement($sql, $params, $types);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -326,6 +452,30 @@ class PrimaryReadReplicaConnection extends Connection
      * {@inheritDoc}
      */
     public function close()
+=======
+    public function beginTransaction(): void
+    {
+        $this->ensureConnectedToPrimary();
+
+        parent::beginTransaction();
+    }
+
+    public function commit(): void
+    {
+        $this->ensureConnectedToPrimary();
+
+        parent::commit();
+    }
+
+    public function rollBack(): void
+    {
+        $this->ensureConnectedToPrimary();
+
+        parent::rollBack();
+    }
+
+    public function close(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         unset($this->connections['primary'], $this->connections['replica']);
 
@@ -335,30 +485,42 @@ class PrimaryReadReplicaConnection extends Connection
         $this->connections = ['primary' => null, 'replica' => null];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function createSavepoint($savepoint)
+=======
+    public function createSavepoint(string $savepoint): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->ensureConnectedToPrimary();
 
         parent::createSavepoint($savepoint);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function releaseSavepoint($savepoint)
+=======
+    public function releaseSavepoint(string $savepoint): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->ensureConnectedToPrimary();
 
         parent::releaseSavepoint($savepoint);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function rollbackSavepoint($savepoint)
+=======
+    public function rollbackSavepoint(string $savepoint): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->ensureConnectedToPrimary();
 

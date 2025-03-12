@@ -1,10 +1,23 @@
 parameters:
 	ignoreErrors:
 		-
+<<<<<<< HEAD
 			message: '#^@readonly property cannot have a default value\.$#'
 			identifier: property.readOnlyByPhpDocDefaultValue
 			count: 1
 			path: src/Driver/AbstractException.php
+=======
+			message: '#^Method Doctrine\\DBAL\\Driver\\IBMDB2\\Connection\:\:exec\(\) never returns numeric\-string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Driver/IBMDB2/Connection.php
+
+		-
+			message: '#^Method Doctrine\\DBAL\\Driver\\OCI8\\Connection\:\:exec\(\) never returns numeric\-string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Driver/OCI8/Connection.php
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 		-
 			message: '#^Method Doctrine\\DBAL\\Driver\\OCI8\\Result\:\:fetchAllAssociative\(\) should return list\<array\<string, mixed\>\> but returns array\<mixed\>\.$#'
@@ -19,6 +32,7 @@ parameters:
 			path: src/Driver/OCI8/Result.php
 
 		-
+<<<<<<< HEAD
 			message: '#^@readonly property Doctrine\\DBAL\\Driver\\PDO\\PDOException\:\:\$sqlState is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyByPhpDocAssignNotInConstructor
 			count: 1
@@ -31,6 +45,8 @@ parameters:
 			path: src/Driver/PDO/PDOException.php
 
 		-
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 			message: '#^Method Doctrine\\DBAL\\Driver\\PDO\\Result\:\:fetchAll\(\) should return list\<mixed\> but returns array\.$#'
 			identifier: return.type
 			count: 1
@@ -61,6 +77,7 @@ parameters:
 			path: src/Driver/SQLite3/Result.php
 
 		-
+<<<<<<< HEAD
 			message: '#^Method Doctrine\\DBAL\\Platforms\\AbstractMySQLPlatform\:\:getAlterTableSQL\(\) should return list\<string\> but returns array\<mixed\>\.$#'
 			identifier: return.type
 			count: 1
@@ -146,11 +163,15 @@ parameters:
 
 		-
 			message: '#^Template type T is declared as covariant, but occurs in invariant position in property Doctrine\\DBAL\\Schema\\AbstractSchemaManager\:\:\$_platform\.$#'
+=======
+			message: '#^Template type T is declared as covariant, but occurs in invariant position in property Doctrine\\DBAL\\Schema\\AbstractSchemaManager\:\:\$platform\.$#'
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 			identifier: generics.variance
 			count: 1
 			path: src/Schema/AbstractSchemaManager.php
 
 		-
+<<<<<<< HEAD
 			message: '#^Parameter \#1 \$tables of method Doctrine\\DBAL\\Platforms\\AbstractPlatform\:\:getDropTablesSQL\(\) expects list\<Doctrine\\DBAL\\Schema\\Table\>, array\<Doctrine\\DBAL\\Schema\\Table\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -419,12 +440,37 @@ parameters:
 			identifier: plus.leftNonNumeric
 			count: 1
 			path: tests/Functional/Schema/MySQL/ComparatorTest.php
+=======
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: src/Schema/ColumnDiff.php
+
+		-
+			message: '#^Method Doctrine\\DBAL\\Schema\\SQLiteSchemaManager\:\:addDetailsToTableForeignKeyColumns\(\) should return list\<array\<string, mixed\>\> but returns array\<int\<0, max\>, array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Schema/SQLiteSchemaManager.php
+
+		-
+			message: '#^Offset string might not exist on array\{application_name\?\: string, charset\?\: string, dbname\?\: string, defaultTableOptions\?\: array\<string, mixed\>, driver\?\: ''ibm_db2''\|''mysqli''\|''oci8''\|''pdo_mysql''\|''pdo_oci''\|''pdo_pgsql''\|''pdo_sqlite''\|''pdo_sqlsrv''\|''pgsql''\|''sqlite3''\|''sqlsrv'', driverClass\?\: class\-string\<Doctrine\\DBAL\\Driver\>, driverOptions\?\: array\<mixed\>, host\?\: string, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: tests/DriverManagerTest.php
+
+		-
+			message: '#^Call to new Doctrine\\DBAL\\Driver\\PgSQL\\Result\(\) on a separate line has no effect\.$#'
+			identifier: new.resultUnused
+			count: 1
+			path: tests/Functional/Driver/PgSQL/ResultTest.php
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 		-
 			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
 			identifier: arrayFilter.strict
 			count: 1
 			path: tests/Functional/Schema/MySQL/JsonCollationTest.php
+<<<<<<< HEAD
 
 		-
 			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertTrue\(\)\.$#'
@@ -827,3 +873,5 @@ parameters:
 			identifier: staticMethod.dynamicCall
 			count: 1
 			path: tests/Schema/Visitor/CreateSchemaSqlCollectorTest.php
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)

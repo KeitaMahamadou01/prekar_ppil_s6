@@ -12,6 +12,7 @@ use Psr\Log\LoggerInterface;
 
 final class Connection extends AbstractConnectionMiddleware
 {
+<<<<<<< HEAD
     private LoggerInterface $logger;
 
     /** @internal This connection can be only instantiated by its driver. */
@@ -20,6 +21,12 @@ final class Connection extends AbstractConnectionMiddleware
         parent::__construct($connection);
 
         $this->logger = $logger;
+=======
+    /** @internal This connection can be only instantiated by its driver. */
+    public function __construct(ConnectionInterface $connection, private readonly LoggerInterface $logger)
+    {
+        parent::__construct($connection);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function __destruct()
@@ -43,13 +50,18 @@ final class Connection extends AbstractConnectionMiddleware
         return parent::query($sql);
     }
 
+<<<<<<< HEAD
     public function exec(string $sql): int
+=======
+    public function exec(string $sql): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->logger->debug('Executing statement: {sql}', ['sql' => $sql]);
 
         return parent::exec($sql);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -78,5 +90,26 @@ final class Connection extends AbstractConnectionMiddleware
         $this->logger->debug('Rolling back transaction');
 
         return parent::rollBack();
+=======
+    public function beginTransaction(): void
+    {
+        $this->logger->debug('Beginning transaction');
+
+        parent::beginTransaction();
+    }
+
+    public function commit(): void
+    {
+        $this->logger->debug('Committing transaction');
+
+        parent::commit();
+    }
+
+    public function rollBack(): void
+    {
+        $this->logger->debug('Rolling back transaction');
+
+        parent::rollBack();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

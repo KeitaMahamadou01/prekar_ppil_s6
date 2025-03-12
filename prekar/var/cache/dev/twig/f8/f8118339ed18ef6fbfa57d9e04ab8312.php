@@ -64,7 +64,11 @@ class __TwigTemplate_0b654ce603fb15e58ea3c048907dd866 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
+<<<<<<< HEAD
         yield "Profil de l'Utilisateur";
+=======
+        yield "Hello PageProfilUtilisateurController!";
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -82,6 +86,7 @@ class __TwigTemplate_0b654ce603fb15e58ea3c048907dd866 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
         // line 6
+<<<<<<< HEAD
         yield "
 <h1>Profil de ";
         // line 7
@@ -105,6 +110,20 @@ class __TwigTemplate_0b654ce603fb15e58ea3c048907dd866 extends Template
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::join(CoreExtension::getAttribute($this->env, $this->source, (isset($context["utilisateur"]) || array_key_exists("utilisateur", $context) ? $context["utilisateur"] : (function () { throw new RuntimeError('Variable "utilisateur" does not exist.', 12, $this->source); })()), "roles", [], "any", false, false, false, 12), ", "), "html", null, true);
         yield "</p>
 
+=======
+        yield "<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class=\"example-wrapper\">
+    <h1>Hello ";
+        // line 12
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((isset($context["controller_name"]) || array_key_exists("controller_name", $context) ? $context["controller_name"] : (function () { throw new RuntimeError('Variable "controller_name" does not exist.', 12, $this->source); })()), "html", null, true);
+        yield "! </h1>
+
+</div>
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -133,13 +152,18 @@ class __TwigTemplate_0b654ce603fb15e58ea3c048907dd866 extends Template
      */
     public function getDebugInfo(): array
     {
+<<<<<<< HEAD
         return array (  105 => 12,  101 => 11,  97 => 10,  93 => 9,  88 => 7,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+=======
+        return array (  93 => 12,  85 => 6,  75 => 5,  58 => 3,  41 => 1,);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'base.html.twig' %}
 
+<<<<<<< HEAD
 {% block title %}Profil de l'Utilisateur{% endblock %}
 
 {% block body %}
@@ -153,5 +177,21 @@ class __TwigTemplate_0b654ce603fb15e58ea3c048907dd866 extends Template
 
 {% endblock %}
 ", "page_profil_utilisateur/index.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/templates/page_profil_utilisateur/index.html.twig");
+=======
+{% block title %}Hello PageProfilUtilisateurController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class=\"example-wrapper\">
+    <h1>Hello {{ controller_name }}! </h1>
+
+</div>
+{% endblock %}
+", "page_profil_utilisateur/index.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/templates/page_profil_utilisateur/index.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

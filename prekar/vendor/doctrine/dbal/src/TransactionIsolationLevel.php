@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Doctrine\DBAL;
 
+<<<<<<< HEAD
 final class TransactionIsolationLevel
 {
     /**
@@ -30,4 +31,12 @@ final class TransactionIsolationLevel
     private function __construct()
     {
     }
+=======
+enum TransactionIsolationLevel
+{
+    case READ_UNCOMMITTED;
+    case READ_COMMITTED;
+    case REPEATABLE_READ;
+    case SERIALIZABLE;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

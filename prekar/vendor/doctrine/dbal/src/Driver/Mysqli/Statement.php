@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\Mysqli;
 
 use Doctrine\DBAL\Driver\Exception;
@@ -11,6 +12,18 @@ use Doctrine\DBAL\Driver\Result as ResultInterface;
 use Doctrine\DBAL\Driver\Statement as StatementInterface;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\Mysqli;
+
+use Doctrine\DBAL\Driver\Exception;
+use Doctrine\DBAL\Driver\Mysqli\Exception\FailedReadingStreamOffset;
+use Doctrine\DBAL\Driver\Mysqli\Exception\NonStreamResourceUsedAsLargeObject;
+use Doctrine\DBAL\Driver\Mysqli\Exception\StatementError;
+use Doctrine\DBAL\Driver\Statement as StatementInterface;
+use Doctrine\DBAL\ParameterType;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use mysqli_sql_exception;
 use mysqli_stmt;
 
@@ -19,7 +32,10 @@ use function assert;
 use function count;
 use function feof;
 use function fread;
+<<<<<<< HEAD
 use function func_num_args;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function get_resource_type;
 use function is_int;
 use function is_resource;
@@ -27,6 +43,7 @@ use function str_repeat;
 
 final class Statement implements StatementInterface
 {
+<<<<<<< HEAD
     private const PARAM_TYPE_MAP = [
         ParameterType::ASCII => 's',
         ParameterType::STRING => 's',
@@ -38,6 +55,11 @@ final class Statement implements StatementInterface
     ];
 
     private mysqli_stmt $stmt;
+=======
+    private const PARAMETER_TYPE_STRING  = 's';
+    private const PARAMETER_TYPE_INTEGER = 'i';
+    private const PARAMETER_TYPE_BINARY  = 'b';
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /** @var mixed[] */
     private array $boundValues;
@@ -52,12 +74,19 @@ final class Statement implements StatementInterface
     private array $values = [];
 
     /** @internal The statement can be only instantiated by its driver connection. */
+<<<<<<< HEAD
     public function __construct(mysqli_stmt $stmt)
     {
         $this->stmt = $stmt;
 
         $paramCount        = $this->stmt->param_count;
         $this->types       = str_repeat('s', $paramCount);
+=======
+    public function __construct(private readonly mysqli_stmt $stmt)
+    {
+        $paramCount        = $this->stmt->param_count;
+        $this->types       = str_repeat(self::PARAMETER_TYPE_STRING, $paramCount);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $this->boundValues = array_fill(1, $paramCount, null);
     }
 
@@ -66,6 +95,7 @@ final class Statement implements StatementInterface
         @$this->stmt->close();
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated Use {@see bindValue()} instead.
      *
@@ -156,14 +186,38 @@ final class Statement implements StatementInterface
 
         try {
             $result = $this->stmt->execute();
+=======
+    public function bindValue(int|string $param, mixed $value, ParameterType $type): void
+    {
+        assert(is_int($param));
+
+        $this->types[$param - 1]   = $this->convertParameterType($type);
+        $this->values[$param]      = $value;
+        $this->boundValues[$param] =& $this->values[$param];
+    }
+
+    public function execute(): Result
+    {
+        if (count($this->boundValues) > 0) {
+            $this->bindParameters();
+        }
+
+        try {
+            if (! $this->stmt->execute()) {
+                throw StatementError::new($this->stmt);
+            }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         } catch (mysqli_sql_exception $e) {
             throw StatementError::upcast($e);
         }
 
+<<<<<<< HEAD
         if (! $result) {
             throw StatementError::new($this->stmt);
         }
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return new Result($this->stmt, $this);
     }
 
@@ -172,19 +226,31 @@ final class Statement implements StatementInterface
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     private function bindTypedParameters(): void
+=======
+    private function bindParameters(): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $streams = $values = [];
         $types   = $this->types;
 
         foreach ($this->boundValues as $parameter => $value) {
             assert(is_int($parameter));
+<<<<<<< HEAD
 
             if (! isset($types[$parameter - 1])) {
                 $types[$parameter - 1] = self::PARAM_TYPE_MAP[ParameterType::STRING];
             }
 
             if ($types[$parameter - 1] === self::PARAM_TYPE_MAP[ParameterType::LARGE_OBJECT]) {
+=======
+            if (! isset($types[$parameter - 1])) {
+                $types[$parameter - 1] = self::PARAMETER_TYPE_STRING;
+            }
+
+            if ($types[$parameter - 1] === self::PARAMETER_TYPE_BINARY) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 if (is_resource($value)) {
                     if (get_resource_type($value) !== 'stream') {
                         throw NonStreamResourceUsedAsLargeObject::new($parameter);
@@ -195,7 +261,11 @@ final class Statement implements StatementInterface
                     continue;
                 }
 
+<<<<<<< HEAD
                 $types[$parameter - 1] = self::PARAM_TYPE_MAP[ParameterType::STRING];
+=======
+                $types[$parameter - 1] = self::PARAMETER_TYPE_STRING;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             }
 
             $values[$parameter] = $value;
@@ -232,6 +302,7 @@ final class Statement implements StatementInterface
         }
     }
 
+<<<<<<< HEAD
     /**
      * Binds a array of values to bound parameters.
      *
@@ -240,5 +311,18 @@ final class Statement implements StatementInterface
     private function bindUntypedValues(array $values): bool
     {
         return $this->stmt->bind_param(str_repeat('s', count($values)), ...$values);
+=======
+    private function convertParameterType(ParameterType $type): string
+    {
+        return match ($type) {
+            ParameterType::NULL,
+            ParameterType::STRING,
+            ParameterType::ASCII,
+            ParameterType::BINARY => self::PARAMETER_TYPE_STRING,
+            ParameterType::INTEGER,
+            ParameterType::BOOLEAN => self::PARAMETER_TYPE_INTEGER,
+            ParameterType::LARGE_OBJECT => self::PARAMETER_TYPE_BINARY,
+        };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

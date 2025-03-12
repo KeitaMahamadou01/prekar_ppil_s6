@@ -6,8 +6,15 @@ namespace Doctrine\DBAL\Platforms;
 
 /**
  * Provides the behavior, features and SQL dialect of the PostgreSQL 12.0 database platform.
+<<<<<<< HEAD
  */
 class PostgreSQL120Platform extends PostgreSQL100Platform
+=======
+ *
+ * @deprecated This class will be removed once support for Postgres < 12 is dropped.
+ */
+class PostgreSQL120Platform extends PostgreSQLPlatform
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 {
     public function getDefaultColumnValueSQLSnippet(): string
     {

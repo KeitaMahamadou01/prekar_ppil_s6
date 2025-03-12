@@ -1,10 +1,16 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\PgSQL;
 
 use Doctrine\DBAL\Driver\PgSQL\Exception\UnknownParameter;
 use Doctrine\DBAL\Driver\Statement as StatementInterface;
 use Doctrine\DBAL\ParameterType;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
 use PgSql\Connection as PgSqlConnection;
 use TypeError;
@@ -15,6 +21,11 @@ use function get_class;
 use function gettype;
 use function is_int;
 use function is_object;
+=======
+use PgSql\Connection as PgSqlConnection;
+
+use function assert;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function is_resource;
 use function ksort;
 use function pg_escape_bytea;
@@ -24,11 +35,15 @@ use function pg_last_error;
 use function pg_query;
 use function pg_result_error;
 use function pg_send_execute;
+<<<<<<< HEAD
 use function sprintf;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function stream_get_contents;
 
 final class Statement implements StatementInterface
 {
+<<<<<<< HEAD
     /** @var PgSqlConnection|resource */
     private $connection;
 
@@ -60,6 +75,20 @@ final class Statement implements StatementInterface
         $this->connection   = $connection;
         $this->name         = $name;
         $this->parameterMap = $parameterMap;
+=======
+    /** @var array<int, mixed> */
+    private array $parameters = [];
+
+    /** @phpstan-var array<int, ParameterType> */
+    private array $parameterTypes = [];
+
+    /** @param array<array-key, int> $parameterMap */
+    public function __construct(
+        private readonly PgSqlConnection $connection,
+        private readonly string $name,
+        private readonly array $parameterMap,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function __destruct()
@@ -75,7 +104,11 @@ final class Statement implements StatementInterface
     }
 
     /** {@inheritDoc} */
+<<<<<<< HEAD
     public function bindValue($param, $value, $type = ParameterType::STRING): bool
+=======
+    public function bindValue(int|string $param, mixed $value, ParameterType $type = ParameterType::STRING): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (! isset($this->parameterMap[$param])) {
             throw UnknownParameter::new((string) $param);
@@ -83,6 +116,7 @@ final class Statement implements StatementInterface
 
         $this->parameters[$this->parameterMap[$param]]     = $value;
         $this->parameterTypes[$this->parameterMap[$param]] = $type;
+<<<<<<< HEAD
 
         return true;
     }
@@ -144,10 +178,18 @@ final class Statement implements StatementInterface
             }
         }
 
+=======
+    }
+
+    /** {@inheritDoc} */
+    public function execute(): Result
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         ksort($this->parameters);
 
         $escapedParameters = [];
         foreach ($this->parameters as $parameter => $value) {
+<<<<<<< HEAD
             switch ($this->parameterTypes[$parameter]) {
                 case ParameterType::BINARY:
                 case ParameterType::LARGE_OBJECT:
@@ -159,6 +201,14 @@ final class Statement implements StatementInterface
                 default:
                     $escapedParameters[] = $value;
             }
+=======
+            $escapedParameters[] = match ($this->parameterTypes[$parameter]) {
+                ParameterType::BINARY, ParameterType::LARGE_OBJECT => $value === null
+                    ? null
+                    : pg_escape_bytea($this->connection, is_resource($value) ? stream_get_contents($value) : $value),
+                default => $value,
+            };
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         if (@pg_send_execute($this->connection, $this->name, $escapedParameters) !== true) {

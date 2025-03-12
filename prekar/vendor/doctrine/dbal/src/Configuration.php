@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL;
 
 use Doctrine\Common\Cache\Cache;
@@ -13,6 +14,17 @@ use Psr\Cache\CacheItemPoolInterface;
 
 use function func_num_args;
 
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL;
+
+use Doctrine\DBAL\Driver\Middleware;
+use Doctrine\DBAL\Exception\InvalidArgumentException;
+use Doctrine\DBAL\Schema\SchemaManagerFactory;
+use Psr\Cache\CacheItemPoolInterface;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 /**
  * Configuration container for the Doctrine DBAL.
  */
@@ -22,6 +34,7 @@ class Configuration
     private array $middlewares = [];
 
     /**
+<<<<<<< HEAD
      * The SQL logger in use. If null, SQL logging is disabled.
      *
      * @var SQLLogger|null
@@ -29,11 +42,14 @@ class Configuration
     protected $sqlLogger;
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * The cache driver implementation that is used for query result caching.
      */
     private ?CacheItemPoolInterface $resultCache = null;
 
     /**
+<<<<<<< HEAD
      * The cache driver implementation that is used for query result caching.
      *
      * @deprecated Use {@see $resultCache} instead.
@@ -46,11 +62,17 @@ class Configuration
      * The callable to use to filter schema assets.
      *
      * @var callable|null
+=======
+     * The callable to use to filter schema assets.
+     *
+     * @var callable
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      */
     protected $schemaAssetsFilter;
 
     /**
      * The default auto-commit mode for connections.
+<<<<<<< HEAD
      *
      * @var bool
      */
@@ -63,6 +85,10 @@ class Configuration
      * rather than the deprecated legacy tooling.
      */
     private bool $disableTypeComments = false;
+=======
+     */
+    protected bool $autoCommit = true;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     private ?SchemaManagerFactory $schemaManagerFactory = null;
 
@@ -74,6 +100,7 @@ class Configuration
     }
 
     /**
+<<<<<<< HEAD
      * Sets the SQL logger to use. Defaults to NULL which means SQL logging is disabled.
      *
      * @deprecated Use {@see setMiddlewares()} and {@see \Doctrine\DBAL\Logging\Middleware} instead.
@@ -108,6 +135,8 @@ class Configuration
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Gets the cache driver implementation that is used for query result caching.
      */
     public function getResultCache(): ?CacheItemPoolInterface
@@ -116,6 +145,7 @@ class Configuration
     }
 
     /**
+<<<<<<< HEAD
      * Gets the cache driver implementation that is used for query result caching.
      *
      * @deprecated Use {@see getResultCache()} instead.
@@ -133,10 +163,13 @@ class Configuration
     }
 
     /**
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * Sets the cache driver implementation that is used for query result caching.
      */
     public function setResultCache(CacheItemPoolInterface $cache): void
     {
+<<<<<<< HEAD
         $this->resultCacheImpl = DoctrineProvider::wrap($cache);
         $this->resultCache     = $cache;
     }
@@ -157,11 +190,15 @@ class Configuration
 
         $this->resultCacheImpl = $cacheImpl;
         $this->resultCache     = CacheAdapter::wrap($cacheImpl);
+=======
+        $this->resultCache = $cache;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Sets the callable to use to filter schema assets.
      */
+<<<<<<< HEAD
     public function setSchemaAssetsFilter(?callable $callable = null): void
     {
         if (func_num_args() < 1) {
@@ -181,12 +218,21 @@ class Configuration
         }
 
         $this->schemaAssetsFilter = $callable;
+=======
+    public function setSchemaAssetsFilter(callable $schemaAssetsFilter): void
+    {
+        $this->schemaAssetsFilter = $schemaAssetsFilter;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
      * Returns the callable to use to filter schema assets.
      */
+<<<<<<< HEAD
     public function getSchemaAssetsFilter(): ?callable
+=======
+    public function getSchemaAssetsFilter(): callable
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->schemaAssetsFilter;
     }
@@ -198,7 +244,11 @@ class Configuration
      * transactions. Otherwise, its SQL statements are grouped into transactions that are terminated by a call to either
      * the method commit or the method rollback. By default, new connections are in auto-commit mode.
      *
+<<<<<<< HEAD
      * @see   getAutoCommit
+=======
+     * @see getAutoCommit
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      *
      * @param bool $autoCommit True to enable auto-commit mode; false to disable it
      */
@@ -250,6 +300,7 @@ class Configuration
         return $this;
     }
 
+<<<<<<< HEAD
     public function getDisableTypeComments(): bool
     {
         return $this->disableTypeComments;
@@ -259,6 +310,24 @@ class Configuration
     public function setDisableTypeComments(bool $disableTypeComments): self
     {
         $this->disableTypeComments = $disableTypeComments;
+=======
+    /** @return true */
+    public function getDisableTypeComments(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @param true $disableTypeComments
+     *
+     * @return $this
+     */
+    public function setDisableTypeComments(bool $disableTypeComments): self
+    {
+        if (! $disableTypeComments) {
+            throw new InvalidArgumentException('Column comments cannot be enabled anymore.');
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }

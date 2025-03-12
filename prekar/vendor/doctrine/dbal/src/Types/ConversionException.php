@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
@@ -16,10 +17,18 @@ use function sprintf;
 use function strlen;
 use function substr;
 use function var_export;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Types;
+
+use Doctrine\DBAL\Exception;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Conversion Exception is thrown when the database to PHP conversion fails.
  */
+<<<<<<< HEAD
 class ConversionException extends Exception
 {
     /**
@@ -118,4 +127,8 @@ class ConversionException extends Exception
             $error,
         ));
     }
+=======
+class ConversionException extends \Exception implements Exception
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

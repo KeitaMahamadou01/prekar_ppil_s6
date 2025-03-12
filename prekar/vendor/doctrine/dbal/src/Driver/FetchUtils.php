@@ -7,12 +7,17 @@ namespace Doctrine\DBAL\Driver;
 /** @internal */
 final class FetchUtils
 {
+<<<<<<< HEAD
     /**
      * @return mixed|false
      *
      * @throws Exception
      */
     public static function fetchOne(Result $result)
+=======
+    /** @throws Exception */
+    public static function fetchOne(Result $result): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $row = $result->fetchNumeric();
 

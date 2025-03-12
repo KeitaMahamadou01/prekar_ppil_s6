@@ -14,7 +14,11 @@ class TypeInfoConfig
     private $_usedProperties = [];
 
     /**
+<<<<<<< HEAD
      * @default true
+=======
+     * @default false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
      * @param ParamConfigurator|bool $value
      * @return $this
      */

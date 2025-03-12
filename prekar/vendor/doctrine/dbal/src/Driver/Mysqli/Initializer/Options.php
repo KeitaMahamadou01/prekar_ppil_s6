@@ -12,6 +12,7 @@ use function mysqli_options;
 
 final class Options implements Initializer
 {
+<<<<<<< HEAD
     /** @var array<int,mixed> */
     private array $options;
 
@@ -19,6 +20,11 @@ final class Options implements Initializer
     public function __construct(array $options)
     {
         $this->options = $options;
+=======
+    /** @param array<int,mixed> $options */
+    public function __construct(private readonly array $options)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function initialize(mysqli $connection): void

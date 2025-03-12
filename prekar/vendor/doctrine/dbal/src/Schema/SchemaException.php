@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Exception;
@@ -200,4 +201,14 @@ class SchemaException extends Exception
             sprintf("Alter table change not supported, given '%s'", $changeName),
         );
     }
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+
+use Doctrine\DBAL\Exception;
+
+interface SchemaException extends Exception
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

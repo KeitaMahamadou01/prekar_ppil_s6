@@ -9,7 +9,11 @@ use Doctrine\DBAL\Driver\AbstractException;
 /** @internal */
 final class CannotCreateTemporaryFile extends AbstractException
 {
+<<<<<<< HEAD
     /** @param array{message: string}|null $error */
+=======
+    /** @phpstan-param array{message: string, ...}|null $error */
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public static function new(?array $error): self
     {
         $message = 'Could not create temporary file';

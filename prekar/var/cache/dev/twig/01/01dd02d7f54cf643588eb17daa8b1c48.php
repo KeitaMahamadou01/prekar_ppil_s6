@@ -79,6 +79,10 @@ class __TwigTemplate_231dfa64254e75b4f34b9c38f2ef3375 extends Template
     public function getSourceContext(): Source
     {
         return new Source("{% extends \"@email/zurb_2/notification/body.html.twig\" %}
+<<<<<<< HEAD
 ", "@email/default/notification/body.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email/default/notification/body.html.twig");
+=======
+", "@email/default/notification/body.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/symfony/twig-bridge/Resources/views/Email/default/notification/body.html.twig");
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 }

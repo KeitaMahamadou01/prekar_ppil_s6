@@ -7,11 +7,15 @@ namespace Doctrine\DBAL;
 use Doctrine\DBAL\Driver\Exception as DriverException;
 use Doctrine\DBAL\Driver\Result as DriverResult;
 use Doctrine\DBAL\Exception\NoKeyValue;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use LogicException;
 use Traversable;
 
 use function array_shift;
+<<<<<<< HEAD
 use function func_num_args;
 
 class Result
@@ -24,6 +28,19 @@ class Result
     {
         $this->result     = $result;
         $this->connection = $connection;
+=======
+use function assert;
+use function count;
+use function get_debug_type;
+use function method_exists;
+use function sprintf;
+
+class Result
+{
+    /** @internal The result can be only instantiated by {@see Connection} or {@see Statement}. */
+    public function __construct(private readonly DriverResult $result, private readonly Connection $connection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -33,7 +50,11 @@ class Result
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchNumeric()
+=======
+    public function fetchNumeric(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             return $this->result->fetchNumeric();
@@ -49,7 +70,11 @@ class Result
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchAssociative()
+=======
+    public function fetchAssociative(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             return $this->result->fetchAssociative();
@@ -61,11 +86,17 @@ class Result
     /**
      * Returns the first value of the next row of the result or FALSE if there are no more rows.
      *
+<<<<<<< HEAD
      * @return mixed|false
      *
      * @throws Exception
      */
     public function fetchOne()
+=======
+     * @throws Exception
+     */
+    public function fetchOne(): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             return $this->result->fetchOne();
@@ -119,8 +150,15 @@ class Result
 
         $data = [];
 
+<<<<<<< HEAD
         foreach ($this->fetchAllNumeric() as [$key, $value]) {
             $data[$key] = $value;
+=======
+        foreach ($this->fetchAllNumeric() as $row) {
+            assert(count($row) >= 2);
+            [$key, $value] = $row;
+            $data[$key]    = $value;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $data;
@@ -192,7 +230,14 @@ class Result
     {
         $this->ensureHasKeyValue();
 
+<<<<<<< HEAD
         foreach ($this->iterateNumeric() as [$key, $value]) {
+=======
+        foreach ($this->iterateNumeric() as $row) {
+            assert(count($row) >= 2);
+            [$key, $value] = $row;
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             yield $key => $value;
         }
     }
@@ -224,8 +269,25 @@ class Result
         }
     }
 
+<<<<<<< HEAD
     /** @throws Exception */
     public function rowCount(): int
+=======
+    /**
+     * Returns the number of rows affected by the DELETE, INSERT, or UPDATE statement that produced the result.
+     *
+     * If the statement executed a SELECT query or a similar platform-specific SQL (e.g. DESCRIBE, SHOW, etc.),
+     * some database drivers may return the number of rows returned by that query. However, this behaviour
+     * is not guaranteed for all drivers and should not be relied on in portable applications.
+     *
+     * If the number of rows exceeds {@see PHP_INT_MAX}, it might be returned as string if the driver supports it.
+     *
+     * @return int|numeric-string
+     *
+     * @throws Exception
+     */
+    public function rowCount(): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             return $this->result->rowCount();
@@ -244,6 +306,32 @@ class Result
         }
     }
 
+<<<<<<< HEAD
+=======
+    /**
+     * Returns the name of the column in the result set for the given 0-based index.
+     *
+     * If the index is not a valid column index ({@see columnCount}), an exception will be thrown.
+     *
+     * @throws Exception
+     */
+    public function getColumnName(int $index): string
+    {
+        if (! method_exists($this->result, 'getColumnName')) {
+            throw new LogicException(sprintf(
+                'The driver result %s does not support accessing the column name.',
+                get_debug_type($this->result),
+            ));
+        }
+
+        try {
+            return $this->result->getColumnName($index);
+        } catch (DriverException $e) {
+            throw $this->connection->convertException($e);
+        }
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function free(): void
     {
         $this->result->free();
@@ -258,6 +346,7 @@ class Result
             throw NoKeyValue::fromColumnCount($columnCount);
         }
     }
+<<<<<<< HEAD
 
     /**
      * BC layer for a wide-spread use-case of old DBAL APIs
@@ -336,4 +425,6 @@ class Result
 
         throw new LogicException('Only fetch modes declared on Doctrine\DBAL\FetchMode are supported by legacy API.');
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

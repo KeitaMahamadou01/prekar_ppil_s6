@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Schema;
 
 /**
@@ -7,6 +12,7 @@ namespace Doctrine\DBAL\Schema;
  */
 class View extends AbstractAsset
 {
+<<<<<<< HEAD
     /** @var string */
     private $sql;
 
@@ -22,6 +28,14 @@ class View extends AbstractAsset
 
     /** @return string */
     public function getSql()
+=======
+    public function __construct(string $name, private readonly string $sql)
+    {
+        $this->_setName($name);
+    }
+
+    public function getSql(): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->sql;
     }

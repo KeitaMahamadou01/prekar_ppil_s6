@@ -6,6 +6,11 @@ namespace Doctrine\DBAL\Driver;
 
 /**
  * Driver-level statement execution result.
+<<<<<<< HEAD
+=======
+ *
+ * @method string getColumnName(int $index)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  */
 interface Result
 {
@@ -16,7 +21,11 @@ interface Result
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchNumeric();
+=======
+    public function fetchNumeric(): array|false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the next row of the result as an associative array or FALSE if there are no more rows.
@@ -25,16 +34,26 @@ interface Result
      *
      * @throws Exception
      */
+<<<<<<< HEAD
     public function fetchAssociative();
+=======
+    public function fetchAssociative(): array|false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the first value of the next row of the result or FALSE if there are no more rows.
      *
+<<<<<<< HEAD
      * @return mixed|false
      *
      * @throws Exception
      */
     public function fetchOne();
+=======
+     * @throws Exception
+     */
+    public function fetchOne(): mixed;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns an array containing all of the result rows represented as numeric arrays.
@@ -70,11 +89,21 @@ interface Result
      * some database drivers may return the number of rows returned by that query. However, this behaviour
      * is not guaranteed for all drivers and should not be relied on in portable applications.
      *
+<<<<<<< HEAD
      * @return int The number of rows.
      *
      * @throws Exception
      */
     public function rowCount(): int;
+=======
+     * If the number of rows exceeds {@see PHP_INT_MAX}, it might be returned as string if the driver supports it.
+     *
+     * @return int|numeric-string
+     *
+     * @throws Exception
+     */
+    public function rowCount(): int|string;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Returns the number of columns in the result

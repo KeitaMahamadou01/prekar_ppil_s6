@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -138,4 +139,14 @@ class Exception extends \Exception
             sprintf('Type of the class %s@%s is already registered.', get_class($type), spl_object_hash($type)),
         );
     }
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL;
+
+use Throwable;
+
+interface Exception extends Throwable
+{
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

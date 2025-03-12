@@ -11,12 +11,17 @@ use Doctrine\DBAL\Platforms\MySQL\CollationMetadataProvider;
 /** @internal */
 final class ConnectionCollationMetadataProvider implements CollationMetadataProvider
 {
+<<<<<<< HEAD
     /** @var Connection */
     private $connection;
 
     public function __construct(Connection $connection)
     {
         $this->connection = $connection;
+=======
+    public function __construct(private readonly Connection $connection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /** @throws Exception */

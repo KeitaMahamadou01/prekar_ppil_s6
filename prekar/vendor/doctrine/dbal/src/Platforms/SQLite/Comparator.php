@@ -1,8 +1,16 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Platforms\SQLite;
 
 use Doctrine\DBAL\Platforms\SqlitePlatform;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Platforms\SQLite;
+
+use Doctrine\DBAL\Platforms\SQLitePlatform;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use Doctrine\DBAL\Schema\Comparator as BaseComparator;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Schema\TableDiff;
@@ -17,11 +25,16 @@ use function strcasecmp;
 class Comparator extends BaseComparator
 {
     /** @internal The comparator can be only instantiated by a schema manager. */
+<<<<<<< HEAD
     public function __construct(SqlitePlatform $platform)
+=======
+    public function __construct(SQLitePlatform $platform)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         parent::__construct($platform);
     }
 
+<<<<<<< HEAD
     public function compareTables(Table $fromTable, Table $toTable): TableDiff
     {
         return parent::compareTables(
@@ -38,6 +51,13 @@ class Comparator extends BaseComparator
         return parent::diffTable(
             $this->normalizeColumns($fromTable),
             $this->normalizeColumns($toTable),
+=======
+    public function compareTables(Table $oldTable, Table $newTable): TableDiff
+    {
+        return parent::compareTables(
+            $this->normalizeColumns($oldTable),
+            $this->normalizeColumns($newTable),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         );
     }
 

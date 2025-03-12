@@ -10,11 +10,16 @@ use Psr\Log\LoggerInterface;
 
 final class Middleware implements MiddlewareInterface
 {
+<<<<<<< HEAD
     private LoggerInterface $logger;
 
     public function __construct(LoggerInterface $logger)
     {
         $this->logger = $logger;
+=======
+    public function __construct(private readonly LoggerInterface $logger)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function wrap(DriverInterface $driver): DriverInterface

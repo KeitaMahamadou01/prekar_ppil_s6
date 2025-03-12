@@ -10,6 +10,7 @@ use Doctrine\DBAL\Driver\Middleware as MiddlewareInterface;
 
 final class Middleware implements MiddlewareInterface
 {
+<<<<<<< HEAD
     private int $mode;
 
     /** @var 0|ColumnCase::LOWER|ColumnCase::UPPER */
@@ -25,6 +26,10 @@ final class Middleware implements MiddlewareInterface
     {
         $this->mode = $mode;
         $this->case = $case;
+=======
+    public function __construct(private readonly int $mode, private readonly ?ColumnCase $case)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function wrap(DriverInterface $driver): DriverInterface

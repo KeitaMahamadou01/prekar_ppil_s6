@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\SQL;
 
 use Doctrine\DBAL\SQL\Parser\Exception;
@@ -44,7 +49,11 @@ final class Parser
     private const SPECIAL              = '[' . self::SPECIAL_CHARS . ']';
     private const OTHER                = '[^' . self::SPECIAL_CHARS . ']+';
 
+<<<<<<< HEAD
     private string $sqlPattern;
+=======
+    private readonly string $sqlPattern;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     public function __construct(bool $mySQLStringEscaping)
     {

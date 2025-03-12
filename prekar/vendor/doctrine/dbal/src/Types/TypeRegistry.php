@@ -5,12 +5,23 @@ declare(strict_types=1);
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Types\Exception\TypeAlreadyRegistered;
+use Doctrine\DBAL\Types\Exception\TypeNotFound;
+use Doctrine\DBAL\Types\Exception\TypeNotRegistered;
+use Doctrine\DBAL\Types\Exception\TypesAlreadyExists;
+use Doctrine\DBAL\Types\Exception\UnknownColumnType;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function spl_object_id;
 
 /**
  * The type registry is responsible for holding a map of all known DBAL types.
+<<<<<<< HEAD
  * The types are stored using the flyweight pattern so that one type only exists as exactly one instance.
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
  */
 final class TypeRegistry
 {
@@ -38,7 +49,11 @@ final class TypeRegistry
     {
         $type = $this->instances[$name] ?? null;
         if ($type === null) {
+<<<<<<< HEAD
             throw Exception::unknownColumnType($name);
+=======
+            throw UnknownColumnType::new($name);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $type;
@@ -54,7 +69,11 @@ final class TypeRegistry
         $name = $this->findTypeName($type);
 
         if ($name === null) {
+<<<<<<< HEAD
             throw Exception::typeNotRegistered($type);
+=======
+            throw TypeNotRegistered::new($type);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $name;
@@ -76,11 +95,19 @@ final class TypeRegistry
     public function register(string $name, Type $type): void
     {
         if (isset($this->instances[$name])) {
+<<<<<<< HEAD
             throw Exception::typeExists($name);
         }
 
         if ($this->findTypeName($type) !== null) {
             throw Exception::typeAlreadyRegistered($type);
+=======
+            throw TypesAlreadyExists::new($name);
+        }
+
+        if ($this->findTypeName($type) !== null) {
+            throw TypeAlreadyRegistered::new($type);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         $this->instances[$name]                            = $type;
@@ -96,11 +123,19 @@ final class TypeRegistry
     {
         $origType = $this->instances[$name] ?? null;
         if ($origType === null) {
+<<<<<<< HEAD
             throw Exception::typeNotFound($name);
         }
 
         if (($this->findTypeName($type) ?? $name) !== $name) {
             throw Exception::typeAlreadyRegistered($type);
+=======
+            throw TypeNotFound::new($name);
+        }
+
+        if (($this->findTypeName($type) ?? $name) !== $name) {
+            throw TypeAlreadyRegistered::new($type);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         unset($this->instancesReverseIndex[spl_object_id($origType)]);

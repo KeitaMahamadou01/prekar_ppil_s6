@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Exception;
@@ -15,6 +16,28 @@ use function is_string;
 use function preg_match;
 use function str_replace;
 use function strpos;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Exception\DatabaseObjectNotFoundException;
+use Doctrine\DBAL\Platforms\OraclePlatform;
+use Doctrine\DBAL\Result;
+use Doctrine\DBAL\Types\Type;
+
+use function array_change_key_case;
+use function array_key_exists;
+use function array_values;
+use function assert;
+use function implode;
+use function is_string;
+use function preg_match;
+use function str_contains;
+use function str_replace;
+use function str_starts_with;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtolower;
 use function strtoupper;
 use function trim;
@@ -31,6 +54,7 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function listTableNames()
     {
         return $this->doListTableNames();
@@ -89,6 +113,9 @@ class OracleSchemaManager extends AbstractSchemaManager
      * {@inheritDoc}
      */
     protected function _getPortableViewDefinition($view)
+=======
+    protected function _getPortableViewDefinition(array $view): View
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $view = array_change_key_case($view, CASE_LOWER);
 
@@ -98,7 +125,11 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableDefinition($table)
+=======
+    protected function _getPortableTableDefinition(array $table): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $table = array_change_key_case($table, CASE_LOWER);
 
@@ -108,7 +139,11 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableIndexesList($tableIndexes, $tableName = null)
+=======
+    protected function _getPortableTableIndexesList(array $tableIndexes, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $indexBuffer = [];
         foreach ($tableIndexes as $tableIndex) {
@@ -137,25 +172,45 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableColumnDefinition($tableColumn)
+=======
+    protected function _getPortableTableColumnDefinition(array $tableColumn): Column
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $tableColumn = array_change_key_case($tableColumn, CASE_LOWER);
 
         $dbType = strtolower($tableColumn['data_type']);
+<<<<<<< HEAD
         if (strpos($dbType, 'timestamp(') === 0) {
             if (strpos($dbType, 'with time zone') !== false) {
+=======
+        if (str_starts_with($dbType, 'timestamp(')) {
+            if (str_contains($dbType, 'with time zone')) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $dbType = 'timestamptz';
             } else {
                 $dbType = 'timestamp';
             }
         }
 
+<<<<<<< HEAD
         $unsigned = $fixed = $precision = $scale = $length = null;
+=======
+        $length = $precision = null;
+        $scale  = 0;
+        $fixed  = false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if (! isset($tableColumn['column_name'])) {
             $tableColumn['column_name'] = '';
         }
 
+<<<<<<< HEAD
+=======
+        assert(array_key_exists('data_default', $tableColumn));
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         // Default values returned from database sometimes have trailing spaces.
         if (is_string($tableColumn['data_default'])) {
             $tableColumn['data_default'] = trim($tableColumn['data_default']);
@@ -180,9 +235,13 @@ class OracleSchemaManager extends AbstractSchemaManager
             $scale = (int) $tableColumn['data_scale'];
         }
 
+<<<<<<< HEAD
         $type                    = $this->_platform->getDoctrineTypeMapping($dbType);
         $type                    = $this->extractDoctrineTypeFromComment($tableColumn['comments'], $type);
         $tableColumn['comments'] = $this->removeDoctrineTypeFromComment($tableColumn['comments'], $type);
+=======
+        $type = $this->platform->getDoctrineTypeMapping($dbType);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         switch ($dbType) {
             case 'number':
@@ -198,6 +257,7 @@ class OracleSchemaManager extends AbstractSchemaManager
 
                 break;
 
+<<<<<<< HEAD
             case 'varchar':
             case 'varchar2':
             case 'nvarchar2':
@@ -207,36 +267,74 @@ class OracleSchemaManager extends AbstractSchemaManager
 
             case 'raw':
                 $length = $tableColumn['data_length'];
+=======
+            case 'float':
+                if ($precision === 63) {
+                    $type = 'smallfloat';
+                }
+
+                break;
+
+            case 'varchar':
+            case 'varchar2':
+            case 'nvarchar2':
+                $length = (int) $tableColumn['char_length'];
+                break;
+
+            case 'raw':
+                $length = (int) $tableColumn['data_length'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $fixed  = true;
                 break;
 
             case 'char':
             case 'nchar':
+<<<<<<< HEAD
                 $length = $tableColumn['char_length'];
+=======
+                $length = (int) $tableColumn['char_length'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                 $fixed  = true;
                 break;
         }
 
         $options = [
             'notnull'    => $tableColumn['nullable'] === 'N',
+<<<<<<< HEAD
             'fixed'      => (bool) $fixed,
             'unsigned'   => (bool) $unsigned,
+=======
+            'fixed'      => $fixed,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             'default'    => $tableColumn['data_default'],
             'length'     => $length,
             'precision'  => $precision,
             'scale'      => $scale,
+<<<<<<< HEAD
             'comment'    => isset($tableColumn['comments']) && $tableColumn['comments'] !== ''
                 ? $tableColumn['comments']
                 : null,
         ];
 
+=======
+        ];
+
+        if (isset($tableColumn['comments'])) {
+            $options['comment'] = $tableColumn['comments'];
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         return new Column($this->getQuotedIdentifierName($tableColumn['column_name']), Type::getType($type), $options);
     }
 
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeysList($tableForeignKeys)
+=======
+    protected function _getPortableTableForeignKeysList(array $tableForeignKeys): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $list = [];
         foreach ($tableForeignKeys as $value) {
@@ -268,7 +366,11 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeyDefinition($tableForeignKey): ForeignKeyConstraint
+=======
+    protected function _getPortableTableForeignKeyDefinition(array $tableForeignKey): ForeignKeyConstraint
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new ForeignKeyConstraint(
             array_values($tableForeignKey['local']),
@@ -282,7 +384,11 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableSequenceDefinition($sequence)
+=======
+    protected function _getPortableSequenceDefinition(array $sequence): Sequence
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $sequence = array_change_key_case($sequence, CASE_LOWER);
 
@@ -296,13 +402,18 @@ class OracleSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableDatabaseDefinition($database)
+=======
+    protected function _getPortableDatabaseDefinition(array $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $database = array_change_key_case($database, CASE_LOWER);
 
         return $database['username'];
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -311,11 +422,19 @@ class OracleSchemaManager extends AbstractSchemaManager
         $statement = $this->_platform->getCreateDatabaseSQL($database);
 
         $params = $this->_conn->getParams();
+=======
+    public function createDatabase(string $database): void
+    {
+        $statement = $this->platform->getCreateDatabaseSQL($database);
+
+        $params = $this->connection->getParams();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if (isset($params['password'])) {
             $statement .= ' IDENTIFIED BY ' . $params['password'];
         }
 
+<<<<<<< HEAD
         $this->_conn->executeStatement($statement);
 
         $statement = 'GRANT DBA TO ' . $database;
@@ -336,17 +455,40 @@ class OracleSchemaManager extends AbstractSchemaManager
         $sql = $this->_platform->getDropAutoincrementSql($table);
         foreach ($sql as $query) {
             $this->_conn->executeStatement($query);
+=======
+        $this->connection->executeStatement($statement);
+
+        $statement = 'GRANT DBA TO ' . $database;
+        $this->connection->executeStatement($statement);
+    }
+
+    /** @throws Exception */
+    protected function dropAutoincrement(string $table): bool
+    {
+        $sql = $this->platform->getDropAutoincrementSql($table);
+        foreach ($sql as $query) {
+            $this->connection->executeStatement($query);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return true;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function dropTable($name)
     {
         $this->tryMethod('dropAutoincrement', $name);
+=======
+    public function dropTable(string $name): void
+    {
+        try {
+            $this->dropAutoincrement($name);
+        } catch (DatabaseObjectNotFoundException) {
+        }
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         parent::dropTable($name);
     }
@@ -356,6 +498,7 @@ class OracleSchemaManager extends AbstractSchemaManager
      *
      * Quotes non-uppercase identifiers explicitly to preserve case
      * and thus make references to the particular identifier work.
+<<<<<<< HEAD
      *
      * @param string $identifier The identifier to quote.
      */
@@ -363,6 +506,13 @@ class OracleSchemaManager extends AbstractSchemaManager
     {
         if (preg_match('/[a-z]/', $identifier) === 1) {
             return $this->_platform->quoteIdentifier($identifier);
+=======
+     */
+    private function getQuotedIdentifierName(string $identifier): string
+    {
+        if (preg_match('/[a-z]/', $identifier) === 1) {
+            return $this->platform->quoteIdentifier($identifier);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $identifier;
@@ -377,7 +527,11 @@ WHERE OWNER = :OWNER
 ORDER BY TABLE_NAME
 SQL;
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, ['OWNER' => $databaseName]);
+=======
+        return $this->connection->executeQuery($sql, ['OWNER' => $databaseName]);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectTableColumns(string $databaseName, ?string $tableName = null): Result
@@ -418,7 +572,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY C.COLUMN_ID';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result
@@ -456,7 +614,11 @@ SQL;
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY IND_COL.TABLE_NAME, IND_COL.INDEX_NAME'
             . ', IND_COL.COLUMN_POSITION';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result
@@ -492,7 +654,11 @@ SQL;
         $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY COLS.TABLE_NAME, COLS.CONSTRAINT_NAME'
             . ', COLS.POSITION';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -513,7 +679,11 @@ SQL;
         $sql .= ' FROM ALL_TAB_COMMENTS WHERE ' . implode(' AND ', $conditions);
 
         /** @var array<string,array<string,mixed>> $metadata */
+<<<<<<< HEAD
         $metadata = $this->_conn->executeQuery($sql, $params)
+=======
+        $metadata = $this->connection->executeQuery($sql, $params)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ->fetchAllAssociativeIndexed();
 
         $tableOptions = [];

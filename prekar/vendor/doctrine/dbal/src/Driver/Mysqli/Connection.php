@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Driver\Mysqli;
 
 use Doctrine\DBAL\Driver\Mysqli\Exception\ConnectionError;
@@ -12,12 +13,26 @@ use mysqli;
 use mysqli_sql_exception;
 
 final class Connection implements ServerInfoAwareConnection
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Driver\Mysqli;
+
+use Doctrine\DBAL\Driver\Connection as ConnectionInterface;
+use Doctrine\DBAL\Driver\Exception;
+use Doctrine\DBAL\Driver\Mysqli\Exception\ConnectionError;
+use mysqli;
+use mysqli_sql_exception;
+
+final class Connection implements ConnectionInterface
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 {
     /**
      * Name of the option to set connection flags
      */
     public const OPTION_FLAGS = 'flags';
 
+<<<<<<< HEAD
     private mysqli $connection;
 
     /** @internal The connection can be only instantiated by its driver. */
@@ -43,6 +58,11 @@ final class Connection implements ServerInfoAwareConnection
         );
 
         return $this->getNativeConnection();
+=======
+    /** @internal The connection can be only instantiated by its driver. */
+    public function __construct(private readonly mysqli $connection)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getServerVersion(): string
@@ -50,7 +70,11 @@ final class Connection implements ServerInfoAwareConnection
         return $this->connection->get_server_info();
     }
 
+<<<<<<< HEAD
     public function prepare(string $sql): DriverStatement
+=======
+    public function prepare(string $sql): Statement
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             $stmt = $this->connection->prepare($sql);
@@ -65,20 +89,32 @@ final class Connection implements ServerInfoAwareConnection
         return new Statement($stmt);
     }
 
+<<<<<<< HEAD
     public function query(string $sql): ResultInterface
+=======
+    public function query(string $sql): Result
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->prepare($sql)->execute();
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function quote($value, $type = ParameterType::STRING)
+=======
+    public function quote(string $value): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return "'" . $this->connection->escape_string($value) . "'";
     }
 
+<<<<<<< HEAD
     public function exec(string $sql): int
+=======
+    public function exec(string $sql): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             $result = $this->connection->query($sql);
@@ -93,6 +129,7 @@ final class Connection implements ServerInfoAwareConnection
         return $this->connection->affected_rows;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -104,11 +141,20 @@ final class Connection implements ServerInfoAwareConnection
                 'https://github.com/doctrine/dbal/issues/4687',
                 'The usage of Connection::lastInsertId() with a sequence name is deprecated.',
             );
+=======
+    public function lastInsertId(): int|string
+    {
+        $lastInsertId = $this->connection->insert_id;
+
+        if ($lastInsertId === 0) {
+            throw Exception\NoIdentityValue::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->connection->insert_id;
     }
 
+<<<<<<< HEAD
     public function beginTransaction(): bool
     {
         $this->connection->begin_transaction();
@@ -131,6 +177,32 @@ final class Connection implements ServerInfoAwareConnection
             return $this->connection->rollback();
         } catch (mysqli_sql_exception $e) {
             return false;
+=======
+    public function beginTransaction(): void
+    {
+        $this->connection->begin_transaction();
+    }
+
+    public function commit(): void
+    {
+        try {
+            if (! $this->connection->commit()) {
+                throw ConnectionError::new($this->connection);
+            }
+        } catch (mysqli_sql_exception $e) {
+            throw ConnectionError::upcast($e);
+        }
+    }
+
+    public function rollBack(): void
+    {
+        try {
+            if (! $this->connection->rollback()) {
+                throw ConnectionError::new($this->connection);
+            }
+        } catch (mysqli_sql_exception $e) {
+            throw ConnectionError::upcast($e);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
     }
 

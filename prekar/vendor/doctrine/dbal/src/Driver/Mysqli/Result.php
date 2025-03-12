@@ -8,6 +8,10 @@ use Doctrine\DBAL\Driver\Exception;
 use Doctrine\DBAL\Driver\FetchUtils;
 use Doctrine\DBAL\Driver\Mysqli\Exception\StatementError;
 use Doctrine\DBAL\Driver\Result as ResultInterface;
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Exception\InvalidColumnIndex;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use mysqli_sql_exception;
 use mysqli_stmt;
 
@@ -18,6 +22,7 @@ use function count;
 
 final class Result implements ResultInterface
 {
+<<<<<<< HEAD
     private mysqli_stmt $statement;
 
     /**
@@ -29,11 +34,17 @@ final class Result implements ResultInterface
      */
     private ?Statement $statementReference = null;
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /**
      * Whether the statement result has columns. The property should be used only after the result metadata
      * has been fetched ({@see $metadataFetched}). Otherwise, the property value is undetermined.
      */
+<<<<<<< HEAD
     private bool $hasColumns = false;
+=======
+    private readonly bool $hasColumns;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /**
      * Mapping of statement result column indexes to their names. The property should be used only
@@ -41,7 +52,11 @@ final class Result implements ResultInterface
      *
      * @var array<int,string>
      */
+<<<<<<< HEAD
     private array $columnNames = [];
+=======
+    private readonly array $columnNames;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
     /** @var mixed[] */
     private array $boundValues = [];
@@ -49,6 +64,7 @@ final class Result implements ResultInterface
     /**
      * @internal The result can be only instantiated by its driver connection or statement.
      *
+<<<<<<< HEAD
      * @throws Exception
      */
     public function __construct(
@@ -59,15 +75,34 @@ final class Result implements ResultInterface
         $this->statementReference = $statementReference;
 
         $meta = $statement->result_metadata();
+=======
+     * @param Statement|null $statementReference Maintains a reference to the Statement that generated this result. This
+     *                                           ensures that the lifetime of the Statement is managed in conjunction
+     *                                           with its associated results, so they are destroyed together at the
+     *                                           appropriate time, see {@see Statement::__destruct()}.
+     *
+     * @throws Exception
+     */
+    public function __construct(
+        private readonly mysqli_stmt $statement,
+        private ?Statement $statementReference = null, // @phpstan-ignore property.onlyWritten
+    ) {
+        $meta              = $statement->result_metadata();
+        $this->hasColumns  = $meta !== false;
+        $this->columnNames = $meta !== false ? array_column($meta->fetch_fields(), 'name') : [];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if ($meta === false) {
             return;
         }
 
+<<<<<<< HEAD
         $this->hasColumns = true;
 
         $this->columnNames = array_column($meta->fetch_fields(), 'name');
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         $meta->free();
 
         // Store result of every execution which has it. Otherwise it will be impossible
@@ -96,10 +131,14 @@ final class Result implements ResultInterface
         }
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function fetchNumeric()
+=======
+    public function fetchNumeric(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         try {
             $ret = $this->statement->fetch();
@@ -124,10 +163,14 @@ final class Result implements ResultInterface
         return $values;
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function fetchAssociative()
+=======
+    public function fetchAssociative(): array|false
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $values = $this->fetchNumeric();
 
@@ -138,10 +181,14 @@ final class Result implements ResultInterface
         return array_combine($this->columnNames, $values);
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
     public function fetchOne()
+=======
+    public function fetchOne(): mixed
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return FetchUtils::fetchOne($this);
     }
@@ -170,7 +217,11 @@ final class Result implements ResultInterface
         return FetchUtils::fetchFirstColumn($this);
     }
 
+<<<<<<< HEAD
     public function rowCount(): int
+=======
+    public function rowCount(): int|string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($this->hasColumns) {
             return $this->statement->num_rows;
@@ -184,6 +235,14 @@ final class Result implements ResultInterface
         return $this->statement->field_count;
     }
 
+<<<<<<< HEAD
+=======
+    public function getColumnName(int $index): string
+    {
+        return $this->columnNames[$index] ?? throw InvalidColumnIndex::new($index);
+    }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     public function free(): void
     {
         $this->statement->free_result();

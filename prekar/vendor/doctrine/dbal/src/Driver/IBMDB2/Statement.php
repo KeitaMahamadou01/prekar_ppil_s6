@@ -1,22 +1,35 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Driver\IBMDB2;
 
 use Doctrine\DBAL\Driver\Exception;
 use Doctrine\DBAL\Driver\IBMDB2\Exception\CannotCopyStreamToStream;
 use Doctrine\DBAL\Driver\IBMDB2\Exception\CannotCreateTemporaryFile;
 use Doctrine\DBAL\Driver\IBMDB2\Exception\StatementError;
+<<<<<<< HEAD
 use Doctrine\DBAL\Driver\Result as ResultInterface;
 use Doctrine\DBAL\Driver\Statement as StatementInterface;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\Deprecations\Deprecation;
+=======
+use Doctrine\DBAL\Driver\Statement as StatementInterface;
+use Doctrine\DBAL\ParameterType;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function assert;
 use function db2_bind_param;
 use function db2_execute;
 use function error_get_last;
 use function fclose;
+<<<<<<< HEAD
 use function func_num_args;
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function is_int;
 use function is_resource;
 use function stream_copy_to_stream;
@@ -31,9 +44,12 @@ use const DB2_PARAM_IN;
 
 final class Statement implements StatementInterface
 {
+<<<<<<< HEAD
     /** @var resource */
     private $stmt;
 
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     /** @var mixed[] */
     private array $parameters = [];
 
@@ -50,6 +66,7 @@ final class Statement implements StatementInterface
      *
      * @param resource $stmt
      */
+<<<<<<< HEAD
     public function __construct($stmt)
     {
         $this->stmt = $stmt;
@@ -123,6 +140,33 @@ final class Statement implements StatementInterface
      * @throws Exception
      */
     private function bind($position, &$variable, int $parameterType, int $dataType): void
+=======
+    public function __construct(private readonly mixed $stmt)
+    {
+    }
+
+    public function bindValue(int|string $param, mixed $value, ParameterType $type): void
+    {
+        assert(is_int($param));
+
+        switch ($type) {
+            case ParameterType::INTEGER:
+                $this->bind($param, $value, DB2_PARAM_IN, DB2_LONG);
+                break;
+
+            case ParameterType::LARGE_OBJECT:
+                $this->lobs[$param] = &$value;
+                break;
+
+            default:
+                $this->bind($param, $value, DB2_PARAM_IN, DB2_CHAR);
+                break;
+        }
+    }
+
+    /** @throws Exception */
+    private function bind(int $position, mixed &$variable, int $parameterType, int $dataType): void
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->parameters[$position] =& $variable;
 
@@ -131,6 +175,7 @@ final class Statement implements StatementInterface
         }
     }
 
+<<<<<<< HEAD
     /**
      * {@inheritDoc}
      */
@@ -148,6 +193,13 @@ final class Statement implements StatementInterface
         $handles = $this->bindLobs();
 
         $result = @db2_execute($this->stmt, $params ?? $this->parameters);
+=======
+    public function execute(): Result
+    {
+        $handles = $this->bindLobs();
+
+        $result = @db2_execute($this->stmt, $this->parameters);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         foreach ($handles as $handle) {
             fclose($handle);

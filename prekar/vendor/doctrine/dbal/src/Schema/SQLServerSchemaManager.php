@@ -1,5 +1,10 @@
 <?php
 
+<<<<<<< HEAD
+=======
+declare(strict_types=1);
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Exception;
@@ -7,18 +12,29 @@ use Doctrine\DBAL\Platforms\SQLServer;
 use Doctrine\DBAL\Platforms\SQLServerPlatform;
 use Doctrine\DBAL\Result;
 use Doctrine\DBAL\Types\Type;
+<<<<<<< HEAD
 use Doctrine\Deprecations\Deprecation;
 
 use function array_change_key_case;
 use function assert;
 use function count;
+=======
+
+use function array_change_key_case;
+use function assert;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function explode;
 use function implode;
 use function is_string;
 use function preg_match;
 use function sprintf;
+<<<<<<< HEAD
 use function str_replace;
 use function strpos;
+=======
+use function str_contains;
+use function str_replace;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 use function strtok;
 
 use const CASE_LOWER;
@@ -35,6 +51,7 @@ class SQLServerSchemaManager extends AbstractSchemaManager
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     public function listTableNames()
     {
         return $this->doListTableNames();
@@ -95,6 +112,11 @@ class SQLServerSchemaManager extends AbstractSchemaManager
     public function listSchemaNames(): array
     {
         return $this->_conn->fetchFirstColumn(
+=======
+    public function listSchemaNames(): array
+    {
+        return $this->connection->fetchFirstColumn(
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             <<<'SQL'
 SELECT name
 FROM   sys.schemas
@@ -106,7 +128,11 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableSequenceDefinition($sequence)
+=======
+    protected function _getPortableSequenceDefinition(array $sequence): Sequence
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new Sequence($sequence['name'], (int) $sequence['increment'], (int) $sequence['start_value']);
     }
@@ -114,21 +140,43 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableColumnDefinition($tableColumn)
+=======
+    protected function _getPortableTableColumnDefinition(array $tableColumn): Column
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $dbType = strtok($tableColumn['type'], '(), ');
         assert(is_string($dbType));
 
+<<<<<<< HEAD
         $fixed   = null;
         $length  = (int) $tableColumn['length'];
         $default = $tableColumn['default'];
+=======
+        $length = (int) $tableColumn['length'];
+
+        $precision = null;
+
+        $scale = 0;
+        $fixed = false;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         if (! isset($tableColumn['name'])) {
             $tableColumn['name'] = '';
         }
 
+<<<<<<< HEAD
         if ($default !== null) {
             $default = $this->parseDefaultExpression($default);
+=======
+        if ($tableColumn['scale'] !== null) {
+            $scale = (int) $tableColumn['scale'];
+        }
+
+        if ($tableColumn['precision'] !== null) {
+            $precision = (int) $tableColumn['precision'];
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         switch ($dbType) {
@@ -167,6 +215,7 @@ SQL,
             $fixed = true;
         }
 
+<<<<<<< HEAD
         $type                   = $this->_platform->getDoctrineTypeMapping($dbType);
         $type                   = $this->extractDoctrineTypeFromComment($tableColumn['comment'], $type);
         $tableColumn['comment'] = $this->removeDoctrineTypeFromComment($tableColumn['comment'], $type);
@@ -182,12 +231,41 @@ SQL,
             'comment'       => $tableColumn['comment'] !== '' ? $tableColumn['comment'] : null,
         ];
 
+=======
+        $type = $this->platform->getDoctrineTypeMapping($dbType);
+
+        $options = [
+            'fixed'         => $fixed,
+            'notnull'       => (bool) $tableColumn['notnull'],
+            'scale'         => $scale,
+            'precision'     => $precision,
+            'autoincrement' => (bool) $tableColumn['autoincrement'],
+        ];
+
+        if (isset($tableColumn['comment'])) {
+            $options['comment'] = $tableColumn['comment'];
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if ($length !== 0 && ($type === 'text' || $type === 'string' || $type === 'binary')) {
             $options['length'] = $length;
         }
 
         $column = new Column($tableColumn['name'], Type::getType($type), $options);
 
+<<<<<<< HEAD
+=======
+        if ($tableColumn['default'] !== null) {
+            $default = $this->parseDefaultExpression($tableColumn['default']);
+
+            $column->setDefault($default);
+            $column->setPlatformOption(
+                SQLServerPlatform::OPTION_DEFAULT_CONSTRAINT_NAME,
+                $tableColumn['df_name'],
+            );
+        }
+
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         if (isset($tableColumn['collation']) && $tableColumn['collation'] !== 'NULL') {
             $column->setPlatformOption('collation', $tableColumn['collation']);
         }
@@ -210,7 +288,11 @@ SQL,
         }
 
         if ($value === 'getdate()') {
+<<<<<<< HEAD
             return $this->_platform->getCurrentTimestampSQL();
+=======
+            return $this->platform->getCurrentTimestampSQL();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $value;
@@ -219,7 +301,11 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeysList($tableForeignKeys)
+=======
+    protected function _getPortableTableForeignKeysList(array $tableForeignKeys): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $foreignKeys = [];
 
@@ -249,7 +335,11 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableIndexesList($tableIndexes, $tableName = null)
+=======
+    protected function _getPortableTableIndexesList(array $tableIndexes, string $tableName): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         foreach ($tableIndexes as &$tableIndex) {
             $tableIndex['non_unique'] = (bool) $tableIndex['non_unique'];
@@ -263,7 +353,11 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableForeignKeyDefinition($tableForeignKey)
+=======
+    protected function _getPortableTableForeignKeyDefinition(array $tableForeignKey): ForeignKeyConstraint
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new ForeignKeyConstraint(
             $tableForeignKey['local_columns'],
@@ -277,7 +371,11 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableTableDefinition($table)
+=======
+    protected function _getPortableTableDefinition(array $table): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if ($table['schema_name'] !== 'dbo') {
             return $table['schema_name'] . '.' . $table['table_name'];
@@ -289,13 +387,18 @@ SQL,
     /**
      * {@inheritDoc}
      */
+<<<<<<< HEAD
     protected function _getPortableDatabaseDefinition($database)
+=======
+    protected function _getPortableDatabaseDefinition(array $database): string
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $database['name'];
     }
 
     /**
      * {@inheritDoc}
+<<<<<<< HEAD
      *
      * @deprecated Use {@see listSchemaNames()} instead.
      */
@@ -379,15 +482,33 @@ SQL
     public function createComparator(): Comparator
     {
         return new SQLServer\Comparator($this->_platform, $this->getDatabaseCollation());
+=======
+     */
+    protected function _getPortableViewDefinition(array $view): View
+    {
+        return new View($view['name'], $view['definition']);
+    }
+
+    /** @throws Exception */
+    public function createComparator(): Comparator
+    {
+        return new SQLServer\Comparator($this->platform, $this->getDatabaseCollation());
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /** @throws Exception */
     private function getDatabaseCollation(): string
     {
         if ($this->databaseCollation === null) {
+<<<<<<< HEAD
             $databaseCollation = $this->_conn->fetchOne(
                 'SELECT collation_name FROM sys.databases WHERE name = '
                 . $this->_platform->getCurrentDatabaseExpression(),
+=======
+            $databaseCollation = $this->connection->fetchOne(
+                'SELECT collation_name FROM sys.databases WHERE name = '
+                . $this->platform->getCurrentDatabaseExpression(),
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             );
 
             // a database is always selected, even if omitted in the connection parameters
@@ -411,7 +532,11 @@ WHERE type = 'U'
 ORDER BY name
 SQL;
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql);
+=======
+        return $this->connection->executeQuery($sql);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectTableColumns(string $databaseName, ?string $tableName = null): Result
@@ -428,6 +553,10 @@ SQL;
                           col.max_length AS length,
                           ~col.is_nullable AS notnull,
                           def.definition AS [default],
+<<<<<<< HEAD
+=======
+                          def.name AS df_name,
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
                           col.scale,
                           col.precision,
                           col.is_identity AS autoincrement,
@@ -460,7 +589,11 @@ SQL;
 
         $sql .= ' WHERE ' . implode(' AND ', $conditions);
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectIndexColumns(string $databaseName, ?string $tableName = null): Result
@@ -504,7 +637,11 @@ SQL;
 
         $sql .= ' ORDER BY idx.index_id, idxcol.key_ordinal';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     protected function selectForeignKeyColumns(string $databaseName, ?string $tableName = null): Result
@@ -546,7 +683,11 @@ SQL;
 
         $sql .= ' ORDER BY fc.constraint_column_id';
 
+<<<<<<< HEAD
         return $this->_conn->executeQuery($sql, $params);
+=======
+        return $this->connection->executeQuery($sql, $params);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     /**
@@ -573,7 +714,11 @@ SQL;
         $sql .= ' WHERE ' . implode(' AND ', $conditions);
 
         /** @var array<string,array<string,mixed>> $metadata */
+<<<<<<< HEAD
         $metadata = $this->_conn->executeQuery($sql, $params)
+=======
+        $metadata = $this->connection->executeQuery($sql, $params)
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
             ->fetchAllAssociativeIndexed();
 
         $tableOptions = [];
@@ -595,6 +740,7 @@ SQL;
      * @param string $schemaColumn The name of the column to compare the schema to in the where clause.
      * @param string $tableColumn  The name of the column to compare the table to in the where clause.
      */
+<<<<<<< HEAD
     private function getTableWhereClause($table, $schemaColumn, $tableColumn): string
     {
         if (strpos($table, '.') !== false) {
@@ -604,6 +750,17 @@ SQL;
         } else {
             $schema = 'SCHEMA_NAME()';
             $table  = $this->_platform->quoteStringLiteral($table);
+=======
+    private function getTableWhereClause(string $table, string $schemaColumn, string $tableColumn): string
+    {
+        if (str_contains($table, '.')) {
+            [$schema, $table] = explode('.', $table);
+            $schema           = $this->platform->quoteStringLiteral($schema);
+            $table            = $this->platform->quoteStringLiteral($table);
+        } else {
+            $schema = 'SCHEMA_NAME()';
+            $table  = $this->platform->quoteStringLiteral($table);
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return sprintf('(%s = %s AND %s = %s)', $tableColumn, $table, $schemaColumn, $schema);

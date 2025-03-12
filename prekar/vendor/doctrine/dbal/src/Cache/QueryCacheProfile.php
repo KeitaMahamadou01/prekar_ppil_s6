@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Cache;
 
 use Doctrine\Common\Cache\Cache;
@@ -15,11 +16,25 @@ use function hash;
 use function serialize;
 use function sha1;
 use function sprintf;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Cache;
+
+use Doctrine\DBAL\Cache\Exception\NoCacheKey;
+use Doctrine\DBAL\Connection;
+use Psr\Cache\CacheItemPoolInterface;
+
+use function hash;
+use function serialize;
+use function sha1;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 /**
  * Query Cache Profile handles the data relevant for query caching.
  *
  * It is a value object, setter methods return NEW instances.
+<<<<<<< HEAD
  */
 class QueryCacheProfile
 {
@@ -61,6 +76,18 @@ class QueryCacheProfile
                 get_class($resultCache),
             ));
         }
+=======
+ *
+ * @phpstan-import-type WrapperParameterType from Connection
+ */
+class QueryCacheProfile
+{
+    public function __construct(
+        private readonly int $lifetime = 0,
+        private readonly ?string $cacheKey = null,
+        private readonly ?CacheItemPoolInterface $resultCache = null,
+    ) {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function getResultCache(): ?CacheItemPoolInterface
@@ -68,6 +95,7 @@ class QueryCacheProfile
         return $this->resultCache;
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated Use {@see getResultCache()} instead.
      *
@@ -87,10 +115,14 @@ class QueryCacheProfile
 
     /** @return int */
     public function getLifetime()
+=======
+    public function getLifetime(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->lifetime;
     }
 
+<<<<<<< HEAD
     /**
      * @return string
      *
@@ -100,6 +132,13 @@ class QueryCacheProfile
     {
         if ($this->cacheKey === null) {
             throw CacheException::noCacheKey();
+=======
+    /** @throws CacheException */
+    public function getCacheKey(): string
+    {
+        if ($this->cacheKey === null) {
+            throw NoCacheKey::new();
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
         }
 
         return $this->cacheKey;
@@ -108,6 +147,7 @@ class QueryCacheProfile
     /**
      * Generates the real cache key from query, params, types and connection parameters.
      *
+<<<<<<< HEAD
      * @param string                                                               $sql
      * @param list<mixed>|array<string, mixed>                                     $params
      * @param array<int, Type|int|string|null>|array<string, Type|int|string|null> $types
@@ -116,6 +156,15 @@ class QueryCacheProfile
      * @return array{string, string}
      */
     public function generateCacheKeys($sql, $params, $types, array $connectionParams = [])
+=======
+     * @param list<mixed>|array<string, mixed> $params
+     * @param array<string, mixed>             $connectionParams
+     * @phpstan-param array<int, WrapperParameterType>|array<string, WrapperParameterType> $types
+     *
+     * @return array{string, string}
+     */
+    public function generateCacheKeys(string $sql, array $params, array $types, array $connectionParams = []): array
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         if (isset($connectionParams['password'])) {
             unset($connectionParams['password']);
@@ -137,6 +186,7 @@ class QueryCacheProfile
         return new QueryCacheProfile($this->lifetime, $this->cacheKey, $cache);
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated Use {@see setResultCache()} instead.
      *
@@ -160,16 +210,23 @@ class QueryCacheProfile
      * @return QueryCacheProfile
      */
     public function setCacheKey($cacheKey)
+=======
+    public function setCacheKey(?string $cacheKey): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new QueryCacheProfile($this->lifetime, $cacheKey, $this->resultCache);
     }
 
+<<<<<<< HEAD
     /**
      * @param int $lifetime
      *
      * @return QueryCacheProfile
      */
     public function setLifetime($lifetime)
+=======
+    public function setLifetime(int $lifetime): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return new QueryCacheProfile($lifetime, $this->cacheKey, $this->resultCache);
     }

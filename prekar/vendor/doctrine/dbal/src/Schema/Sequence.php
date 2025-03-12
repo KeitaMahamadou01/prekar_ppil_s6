@@ -1,9 +1,15 @@
 <?php
 
+<<<<<<< HEAD
 namespace Doctrine\DBAL\Schema;
 
 use Doctrine\DBAL\Schema\Visitor\Visitor;
 use Doctrine\Deprecations\Deprecation;
+=======
+declare(strict_types=1);
+
+namespace Doctrine\DBAL\Schema;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
 use function count;
 use function sprintf;
@@ -13,6 +19,7 @@ use function sprintf;
  */
 class Sequence extends AbstractAsset
 {
+<<<<<<< HEAD
     /** @var int */
     protected $allocationSize = 1;
 
@@ -38,22 +45,49 @@ class Sequence extends AbstractAsset
 
     /** @return int */
     public function getAllocationSize()
+=======
+    protected int $allocationSize = 1;
+
+    protected int $initialValue = 1;
+
+    public function __construct(
+        string $name,
+        int $allocationSize = 1,
+        int $initialValue = 1,
+        protected ?int $cache = null,
+    ) {
+        $this->_setName($name);
+        $this->setAllocationSize($allocationSize);
+        $this->setInitialValue($initialValue);
+    }
+
+    public function getAllocationSize(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->allocationSize;
     }
 
+<<<<<<< HEAD
     /** @return int */
     public function getInitialValue()
+=======
+    public function getInitialValue(): int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->initialValue;
     }
 
+<<<<<<< HEAD
     /** @return int|null */
     public function getCache()
+=======
+    public function getCache(): ?int
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         return $this->cache;
     }
 
+<<<<<<< HEAD
     /**
      * @param int $allocationSize
      *
@@ -66,10 +100,16 @@ class Sequence extends AbstractAsset
         } else {
             $this->allocationSize = 1;
         }
+=======
+    public function setAllocationSize(int $allocationSize): self
+    {
+        $this->allocationSize = $allocationSize;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
 
+<<<<<<< HEAD
     /**
      * @param int $initialValue
      *
@@ -82,16 +122,25 @@ class Sequence extends AbstractAsset
         } else {
             $this->initialValue = 1;
         }
+=======
+    public function setInitialValue(int $initialValue): self
+    {
+        $this->initialValue = $initialValue;
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 
         return $this;
     }
 
+<<<<<<< HEAD
     /**
      * @param int $cache
      *
      * @return Sequence
      */
     public function setCache($cache)
+=======
+    public function setCache(int $cache): self
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $this->cache = $cache;
 
@@ -103,10 +152,15 @@ class Sequence extends AbstractAsset
      *
      * This is used inside the comparator to not report sequences as missing,
      * when the "from" schema implicitly creates the sequences.
+<<<<<<< HEAD
      *
      * @return bool
      */
     public function isAutoIncrementsFor(Table $table)
+=======
+     */
+    public function isAutoIncrementsFor(Table $table): bool
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     {
         $primaryKey = $table->getPrimaryKey();
 
@@ -132,6 +186,7 @@ class Sequence extends AbstractAsset
 
         return $tableSequenceName === $sequenceName;
     }
+<<<<<<< HEAD
 
     /**
      * @deprecated
@@ -148,4 +203,6 @@ class Sequence extends AbstractAsset
 
         $visitor->acceptSequence($this);
     }
+=======
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
 }

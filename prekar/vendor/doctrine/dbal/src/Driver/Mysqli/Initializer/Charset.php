@@ -11,11 +11,16 @@ use mysqli_sql_exception;
 
 final class Charset implements Initializer
 {
+<<<<<<< HEAD
     private string $charset;
 
     public function __construct(string $charset)
     {
         $this->charset = $charset;
+=======
+    public function __construct(private readonly string $charset)
+    {
+>>>>>>> f6017e9 (Push des données, clear des var, ajout modifUtilisateur)
     }
 
     public function initialize(mysqli $connection): void
