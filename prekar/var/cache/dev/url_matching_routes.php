@@ -14,6 +14,7 @@ return [
         '/offre' => [[['_route' => 'app_offre_list', '_controller' => 'App\\Controller\\OffreDeLocationController::index'], null, null, null, false, false, null]],
         '/offre/new' => [[['_route' => 'app_offre_create', '_controller' => 'App\\Controller\\OffreDeLocationController::new'], null, null, null, false, false, null]],
         '/profile' => [[['_route' => 'app_page_profil_utilisateur', '_controller' => 'App\\Controller\\PageProfilUtilisateurController::index'], null, null, null, false, false, null]],
+        '/profile/permis' => [[['_route' => 'app_permis_upload', '_controller' => 'App\\Controller\\PermisController::upload'], null, null, null, false, false, null]],
         '/register' => [[['_route' => 'app_register', '_controller' => 'App\\Controller\\RegistrationController::register'], null, null, null, false, false, null]],
         '/verify/email' => [[['_route' => 'app_verify_email', '_controller' => 'App\\Controller\\RegistrationController::verifyUserEmail'], null, null, null, false, false, null]],
         '/reservation' => [[['_route' => 'reservation_index', '_controller' => 'App\\Controller\\ReservationController::index'], null, ['GET' => 0], null, false, false, null]],
@@ -24,8 +25,7 @@ return [
         '/set-session' => [[['_route' => 'set_session', '_controller' => 'App\\Controller\\SessionController::incrementSession'], null, null, null, false, false, null]],
         '/get-session' => [[['_route' => 'get_session', '_controller' => 'App\\Controller\\SessionController::getSession'], null, null, null, false, false, null]],
         '/clear-session' => [[['_route' => 'clear_session', '_controller' => 'App\\Controller\\SessionController::clearSession'], null, null, null, false, false, null]],
-        '/get-favorites' => [[['_route' => 'get_favorites', '_controller' => 'App\\Controller\\SessionController::getFavorites'], null, null, null, false, false, null]],
-        '/clear-favorites' => [[['_route' => 'clear_favorites', '_controller' => 'App\\Controller\\SessionController::clearFavorites'], null, null, null, false, false, null]],
+        '/favoris' => [[['_route' => 'app_session_favoris', '_controller' => 'App\\Controller\\SessionController::afficherFavoris'], null, null, null, false, false, null]],
         '/tableau/de/bord' => [[['_route' => 'app_tableau_de_bord', '_controller' => 'App\\Controller\\TableauDeBordController::index'], null, null, null, false, false, null]],
         '/excluded' => [[['_route' => 'user_excluded', '_controller' => 'App\\Controller\\UserController::excludedPage'], null, null, null, false, false, null]],
         '/voiture' => [[['_route' => 'app_voiture', '_controller' => 'App\\Controller\\VoitureController::index'], null, null, null, false, false, null]],
@@ -51,9 +51,9 @@ return [
                         .'|new/([^/]++)(*:207)'
                         .'|delete/([^/]++)(*:230)'
                     .')'
-                    .'|move\\-favorite/([^/]++)(*:262)'
+                    .'|move\\-favori/([^/]++)(*:260)'
                 .')'
-                .'|/add\\-favorite/([^/]++)(*:294)'
+                .'|/add\\-favori/([^/]++)(*:290)'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
@@ -66,9 +66,9 @@ return [
         166 => [[['_route' => 'app_offre_add_to_favorites', '_controller' => 'App\\Controller\\OffreDeLocationController::addToFavorites'], ['id'], null, null, false, false, null]],
         207 => [[['_route' => 'reservation_new', '_controller' => 'App\\Controller\\ReservationController::new'], ['id'], ['GET' => 0, 'POST' => 1], null, false, true, null]],
         230 => [[['_route' => 'reservation_delete', '_controller' => 'App\\Controller\\ReservationController::delete'], ['id'], ['POST' => 0], null, false, true, null]],
-        262 => [[['_route' => 'remove_favorite', '_controller' => 'App\\Controller\\SessionController::removeFavorite'], ['id'], null, null, false, true, null]],
-        294 => [
-            [['_route' => 'add_favorite', '_controller' => 'App\\Controller\\SessionController::addFavorite'], ['id'], null, null, false, true, null],
+        260 => [[['_route' => 'remove_favoris', '_controller' => 'App\\Controller\\SessionController::removeFavorite'], ['id'], null, null, false, true, null]],
+        290 => [
+            [['_route' => 'add_favorite', '_controller' => 'App\\Controller\\SessionController::addToFavorites'], ['id'], null, null, false, true, null],
             [null, null, null, null, false, false, 0],
         ],
     ],
