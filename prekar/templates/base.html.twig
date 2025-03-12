@@ -29,6 +29,22 @@
             {% endif %}
         </ul>
     </nav>
+    {% if app.user %}
+        {% set permis = app.user.numPermis %}
+        {% if permis is null %}
+            <div class="alert alert-danger text-center">
+                Votre permis n'est pas authentifié. <a href="{{ path('app_permis_upload') }}">Authentifier maintenant</a>
+            </div>
+        {% elseif permis.etat == 'en attente' %}
+            <div class="alert alert-warning text-center">
+                Votre permis est en cours de validation.
+            </div>
+        {% elseif permis.etat == 'refuse' %}
+            <div class="alert alert-danger text-center">
+                Votre permis n'a pas été validé. Veuillez réessayer.
+            </div>
+        {% endif %}
+    {% endif %}
 </header>
 
 <main>
@@ -38,5 +54,33 @@
 <footer>
     <p>© 2025 Prekar - Tous droits réservés</p>
 </footer>
+
+{% if app.user and (app.user.numPermis is null or app.user.numPermis.etat != 'valide') %}
+    <!-- Modal d'authentification du permis -->
+    <div class="modal fade" id="permisModal" tabindex="-1" aria-labelledby="permisModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="permisModalLabel">Authentification du Permis</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Pour accéder à toutes les fonctionnalités, veuillez authentifier votre permis.
+                </div>
+                <div class="modal-footer">
+                    <a href="{{ path('app_permis_upload') }}" class="btn btn-primary">Authentifier maintenant</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Passer cette étape</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            var permisModal = new bootstrap.Modal(document.getElementById('permisModal'), {});
+            permisModal.show();
+        });
+    </script>
+{% endif %}
 </body>
 </html>
