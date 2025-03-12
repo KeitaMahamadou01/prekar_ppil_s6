@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Livraison - {{ offer.title }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier l'option de livraison</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Enregistrer</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('offer_list') }}">⬅ Retour aux offres</a>
+{% endblock %}

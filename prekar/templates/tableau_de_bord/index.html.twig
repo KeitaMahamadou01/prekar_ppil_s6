@@ -52,7 +52,33 @@
                 {% endfor %}
             </table>
         </div>
-        <h3>Mes Locations :</h3>
+        <h3>Mes Réservations :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Offre</th>
+                        <th>Prix</th>
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for location in reservations %}
+                        <tr>
+                            <td>{{ location.id }}</td>
+                            <td>{{ location.idOffreDeLocation.idVoiture.id }}</td>
+                            <td>{{ location.tarif }}</td>
+                            <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                            <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucune réservation.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     {% elseif isLoueur %}
         <h3>Mon solde : {{user.montant}}</h3>
         <div>
