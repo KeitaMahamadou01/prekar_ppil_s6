@@ -70,7 +70,7 @@
             {% for offre in offres %}
                 <tr>
                     <td>{{ offre.id }}</td>
-                    <td>{{ offre.idVoiture ? offre.idVoiture.id : '' }}</td>
+                    <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
                     <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
                     <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
                     <td>{{ offre.prixMin }}</td>

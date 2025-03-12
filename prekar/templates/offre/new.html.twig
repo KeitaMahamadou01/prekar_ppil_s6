@@ -5,9 +5,63 @@
 {% block body %}
     <div class="container">
         <h1>Créer une offre de location</h1>
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
         {{ form_start(form) }}
-        {{ form_widget(form) }}
+        <div class="form-group">
+            {{ form_label(form.Voiture) }}
+            {{ form_widget(form.Voiture) }}
+            {% if form.Voiture.vars.value %}
+                {% set voiture = form.Voiture.vars.value %}
+                <p>Informations : Année {{ voiture.anneeModele ? voiture.anneeModele|date('Y') : 'N/A' }}, Kilométrage {{ voiture.kmActuel ?? 0 }} km</p>
+                <p id="prix-estime-container" style="display: block;">
+                    Prix proposé (estimation) : <span id="prix-estime"></span> €/jour
+                </p>
+            {% else %}
+                <p id="prix-estime-container" style="display: none;">
+                    Prix proposé (estimation) : <span id="prix-estime">Non calculé</span> €/jour
+                </p>
+            {% endif %}
+        </div>
+        {# Rendre les autres champs du formulaire (comme prixFinal) #}
+        {{ form_rest(form) }}
         <button type="submit" class="btn btn-success">Créer</button>
         {{ form_end(form) }}
     </div>
+
+    <script>
+        document.getElementById('offre_de_location_Voiture').addEventListener('change', function() {
+            const select = this;
+            const prixEstimeContainer = document.getElementById('prix-estime-container');
+            const prixEstime = document.getElementById('prix-estime');
+            const voiture = select.value;
+
+            if (voiture) {
+                fetch(`/offre/estimate-prix/${voiture}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        prixEstimeContainer.style.display = 'block';
+                        prixEstime.textContent = data.prix; // Mettre à jour uniquement la valeur du prix
+                    })
+                    .catch(error => console.error('Erreur:', error));
+            } else {
+                prixEstimeContainer.style.display = 'none';
+            }
+        });
+
+        // Initialisation si une voiture est pré-sélectionnée
+        const initialVoiture = document.getElementById('offre_de_location_Voiture').value;
+        if (initialVoiture) {
+            fetch(`/offre/estimate-prix/${initialVoiture}`)
+                .then(response => response.json())
+                .then(data => {
+                    const prixEstimeContainer = document.getElementById('prix-estime-container');
+                    const prixEstime = document.getElementById('prix-estime');
+                    prixEstimeContainer.style.display = 'block';
+                    prixEstime.textContent = data.prix; // Mettre à jour uniquement la valeur du prix
+                })
+                .catch(error => console.error('Erreur:', error));
+        }
+    </script>
 {% endblock %}
