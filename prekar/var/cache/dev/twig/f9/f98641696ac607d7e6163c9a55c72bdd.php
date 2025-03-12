@@ -180,6 +180,6 @@ class __TwigTemplate_7a33a6d737d71f1a14160330839d495f extends Template
         {%- endfor -%}
     </pre>
 {% endif %}
-", "@Doctrine/Collector/explain.html.twig", "/home/keita/Bureau/Cours/S6/PPIL/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-bundle/templates/Collector/explain.html.twig");
+", "@Doctrine/Collector/explain.html.twig", "/home/sofiane/work/S6/prekar/prekar_ppil_s6/prekar/vendor/doctrine/doctrine-bundle/templates/Collector/explain.html.twig");
     }
 }

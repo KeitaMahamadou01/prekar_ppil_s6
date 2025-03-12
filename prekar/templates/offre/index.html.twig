@@ -76,22 +76,15 @@
                     <td>{{ offre.prixMin }}</td>
                     <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                     <td>{{ offre.garage }}</td>
-
-                    <td>
-                        {% if offre.livraisonDisponible %}
-                             Lieu : {{ offre.lieuLivraison }} <br>
-                             Prix : {{ offre.prixLivraison }} €
-                        {% else %}
-                             Pas de livraison
-                        {% endif %}
-                    </td>
-
+                    <td>{{ offre.livraison }}</td>
                     <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
                     <td>
     {% if not isLoueur %}
                         <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
+                        <a href="{{ path('reservation_new', {'id': offre.id}) }}" class="btn btn-primary">Réserver</a>
     {% endif %}
                         <a href="{{ path('app_offre_details', {'id': offre.id}) }}" class="btn btn-success">Détails</a>
+
 
                     </td>
                 </tr>
