@@ -5,8 +5,6 @@ namespace App\Entity;
 use App\Repository\LocationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LocationRepository::class)]
 class Location
@@ -21,12 +19,9 @@ class Location
     private ?OffreDeLocation $id_OffreDeLocation = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotNull]
     private ?\DateTimeInterface $dateDebut = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotNull]
-
     private ?\DateTimeInterface $dateFin = null;
 
     #[ORM\Column]
@@ -101,15 +96,6 @@ class Location
         $this->tarif = $tarif;
 
         return $this;
-    }
-    #[Assert\Callback]
-    public function validateDates(ExecutionContextInterface $context): void
-    {
-        if ($this->dateDebut && $this->dateFin && $this->dateDebut >= $this->dateFin) {
-            $context->buildViolation('La date de début doit être antérieure à la date de fin.')
-                ->atPath('dateDebut')
-                ->addViolation();
-        }
     }
 
     public function getKmParcourus(): ?int

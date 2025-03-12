@@ -90,15 +90,8 @@
                     <td>
     {% if not isLoueur %}
                         <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
-                        <a href="{{ path('reservation_new', {'id': offre.id}) }}" class="btn btn-primary">Réserver</a>
     {% endif %}
                         <a href="{{ path('app_offre_details', {'id': offre.id}) }}" class="btn btn-success">Détails</a>
-
-
-     {% if isLoueur %}
-                        <a href="{{ path('offer_livraison', {'id': offre.id}) }}" class="btn btn-warning">Modifier livraison</a>
-     {% endif %}
-
 
                     </td>
                 </tr>

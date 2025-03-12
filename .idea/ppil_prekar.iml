@@ -4,7 +4,6 @@
     <content url="file://$MODULE_DIR$">
       <sourceFolder url="file://$MODULE_DIR$/prekar/src" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/prekar/tests" isTestSource="true" packagePrefix="App\Tests\" />
-      <sourceFolder url="file://$MODULE_DIR$/prekar/tests" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/prekar/vendor/composer" />
       <excludeFolder url="file://$MODULE_DIR$/prekar/vendor/doctrine/cache" />
       <excludeFolder url="file://$MODULE_DIR$/prekar/vendor/doctrine/collections" />
