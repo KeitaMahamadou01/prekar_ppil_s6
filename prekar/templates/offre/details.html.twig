@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'offre de location{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Détails de l'offre de location</h1>
+        <div>
+            <h3>Prix de l'offre : {{ offre.prixMin }}</h3>
+            <h3>Disponibilités :</h3>
+            <p>à partir du : {{ offre.debutDispo|date('d/m/Y') }}</p>
+            <p>jusqu'au : {{ offre.finDispo|date('d/m/Y') }}</p>
+            <h3>Lieu de Garage : </h3>{{ offre.garage }}
+            <h3>Livraison : </h3>{{ offre.livraison ? offre.livraison : 'Cette offre ne présente pas de livraison' }}
+
+            <h2><br>Véhicule :</h2>
+            <h3>Marque : </h3>{{ voiture.marque }}
+            <h3>Modele : </h3>{{ voiture.modele }}
+            <h3>Immatriculation : </h3>{{ voiture.immatriculation }}
+            <h3>Année de Mise en Service : </h3>{{ voiture.anneeMiseEnService|date('d/m/Y')}}
+            <h3>Nombres de Places : </h3>{{ voiture.nbPlaces }}
+            <h3>Volume du Coffre: </h3>{{ voiture.volumeCoffre }}
+            <h3>Type Carburant : </h3>{{ voiture.typeEssence }}
+
+            
+        </div>
+    </div>
+{% endblock %}

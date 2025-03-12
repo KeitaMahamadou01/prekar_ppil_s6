@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès Refusé - Prékar{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="excluded-container">
+            <h1>Accès Refusé</h1>
+            <p>Votre compte a été exclu de l'application Prékar en raison d'un non-respect des conditions d'utilisation.</p>
+            <p>Si vous pensez qu'il s'agit d'une erreur, vous pouvez contacter notre support.</p>
+
+            <div class="excluded-actions">
+                <a href="{{ path('app_home_page') }}">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+
+
+{% endblock %}

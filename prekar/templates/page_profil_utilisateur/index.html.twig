@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de l'Utilisateur{% endblock %}
+
+{% block body %}
+
+<h1>Profil de {{ utilisateur.nom }}</h1>
+
+<p><strong>Email:</strong> {{ utilisateur.email }}</p>
+<p><strong>Téléphone:</strong> {{ utilisateur.telephone }}</p>
+<p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
+<p><strong>Rôle(s):</strong> {{ utilisateur.roles|join(', ') }}</p>
+
+{% endblock %}

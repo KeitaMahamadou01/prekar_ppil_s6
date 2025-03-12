@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Mes favoris</h1>
+
+        {% if favoris is empty and sessionFavoris is empty %}
+            <p>Aucun favori enregistré.</p>
+        {% else %}
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Offre</th>
+                    <th>Prix minimum</th>
+                    <th>Début disponibilité</th>
+                    <th>Fin disponibilité</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {# Favoris enregistrés en base de données #}
+                {% for favorisItem in favoris %}
+                    <tr>
+                        <td>{{ favorisItem.offreDeLocation.id }}</td>
+                        <td>{{ favorisItem.offreDeLocation.idVoiture ? favorisItem.offreDeLocation.idVoiture.id : 'N/A' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.prixMin ?? 'Non défini' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.debutDispo ? favorisItem.offreDeLocation.debutDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.finDispo ? favorisItem.offreDeLocation.finDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>
+                            <a href="{{ path('remove_favoris', {'id': favorisItem.offreDeLocation.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élément de vos favoris ?');">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+
+                {# Favoris enregistrés en session #}
+                {% for offre in sessionFavoris %}
+                    <tr>
+                        <td>{{ offre.id }}</td>
+                        <td>{{ offre.idVoiture ? offre.idVoiture.id : 'N/A' }}</td>
+                        <td>{{ offre.prixMin ?? 'Non défini' }}</td>
+                        <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : 'Non défini' }}</td>
+                        <td>
+                            <a href="{{ path('remove_favoris', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élément de vos favoris ?');">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

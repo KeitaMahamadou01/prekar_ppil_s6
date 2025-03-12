@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'offre de location{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Modifier l'offre de location</h1>
+
+        {{ form_start(form) }}
+        {{ form_row(form.debutDispo) }}
+        {{ form_row(form.finDispo) }}
+        {{ form_row(form.prixMin) }}
+        {{ form_row(form.suspendue) }}
+        {{ form_row(form.garage) }}
+        {{ form_row(form.livraison) }}
+        {{ form_row(form.id_Voiture) }}
+        {{ form_row(form.nomAdministrateur) }}
+        <button class="btn btn-primary">Modifier l'offre</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

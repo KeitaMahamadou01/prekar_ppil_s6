@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des offres de location{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Liste des offres de location</h1>
+
+        <form method="get" class="mb-4">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="dateDebut">Date de début</label>
+                    <input type="date" name="dateDebut" id="dateDebut" class="form-control" 
+                           value="{{ app.request.query.get('dateDebut') }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="dateFin">Date de fin</label>
+                    <input type="date" name="dateFin" id="dateFin" class="form-control" 
+                           value="{{ app.request.query.get('dateFin') }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="prixMin">Prix minimum</label>
+                    <input type="number" name="prixMin" id="prixMin" class="form-control" 
+                           value="{{ app.request.query.get('prixMin') }}" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="prixMax">Prix maximum</label>
+                    <input type="number" name="prixMax" id="prixMax" class="form-control" 
+                           value="{{ app.request.query.get('prixMax') }}" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="tri">Trier par</label>
+                    <select name="tri" id="tri" class="form-control">
+                        <option value="">Sélectionner...</option>
+                        <option value="prix_asc" {{ app.request.query.get('tri') == 'prix_asc' ? 'selected' : '' }}>
+                            Prix croissant
+                        </option>
+                        <option value="prix_desc" {{ app.request.query.get('tri') == 'prix_desc' ? 'selected' : '' }}>
+                            Prix décroissant
+                        </option>
+                        <option value="date_asc" {{ app.request.query.get('tri') == 'date_asc' ? 'selected' : '' }}>
+                            Date début croissante
+                        </option>
+                        <option value="date_desc" {{ app.request.query.get('tri') == 'date_desc' ? 'selected' : '' }}>
+                            Date début décroissante
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Rechercher</button>
+            <a href="{{ path('app_offre_list') }}" class="btn btn-secondary mt-3">Réinitialiser</a>
+        </form>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Voiture</th>
+                <th>Début disponibilité</th>
+                <th>Fin disponibilité</th>
+                <th>Prix minimum</th>
+                <th>Suspension</th>
+                <th>Garage</th>
+                <th>Livraison</th>
+                <th>Administrateur</th>
+                <th>Actions</th> <!-- Ajouter une colonne pour les actions -->
+            </tr>
+            </thead>
+            <tbody>
+            {% for offre in offres %}
+                <tr>
+                    <td>{{ offre.id }}</td>
+                    <td>{{ offre.idVoiture ? offre.idVoiture.id : '' }}</td>
+                    <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
+                    <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
+                    <td>{{ offre.prixMin }}</td>
+                    <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
+                    <td>{{ offre.garage }}</td>
+
+                    <td>
+                        {% if offre.livraisonDisponible %}
+                             Lieu : {{ offre.lieuLivraison }} <br>
+                             Prix : {{ offre.prixLivraison }} €
+                        {% else %}
+                             Pas de livraison
+                        {% endif %}
+                    </td>
+
+                    <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                    <td>
+    {% if not isLoueur %}
+                        <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
+                        <a href="{{ path('reservation_new', {'id': offre.id}) }}" class="btn btn-primary">Réserver</a>
+    {% endif %}
+                        <a href="{{ path('app_offre_details', {'id': offre.id}) }}" class="btn btn-success">Détails</a>
+
+
+     {% if isLoueur %}
+                        <a href="{{ path('offer_livraison', {'id': offre.id}) }}" class="btn btn-warning">Modifier livraison</a>
+     {% endif %}
+
+
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="10">Aucune offre disponible.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
