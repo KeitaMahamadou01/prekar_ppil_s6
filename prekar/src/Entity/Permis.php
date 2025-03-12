@@ -17,15 +17,19 @@ class Permis
     private ?string $num_permis = null;
 
     #[ORM\OneToOne(inversedBy: 'num_permis', cascade: ['persist', 'remove'])]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Utilisateur $nom_Utilisateur = null;
+    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
+    private ?\App\Entity\Utilisateur $nom_Utilisateur = null;
 
     #[ORM\Column(length: 255)]
     private ?string $etat = null;
 
     #[ORM\ManyToOne(inversedBy: 'num_permis')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?Administrateur $nom_Administrateur = null;
+
+    // Nouveau champ pour la photo du permis
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $photo = null;
 
     public function getId(): ?int
     {
@@ -40,19 +44,17 @@ class Permis
     public function setNumPermis(string $num_permis): static
     {
         $this->num_permis = $num_permis;
-
         return $this;
     }
 
-    public function getNomUtilisateur(): ?Utilisateur
+    public function getNomUtilisateur(): ?\App\Entity\Utilisateur
     {
         return $this->nom_Utilisateur;
     }
 
-    public function setNomUtilisateur(Utilisateur $nom_Utilisateur): static
+    public function setNomUtilisateur(\App\Entity\Utilisateur $nom_Utilisateur): static
     {
         $this->nom_Utilisateur = $nom_Utilisateur;
-
         return $this;
     }
 
@@ -64,19 +66,29 @@ class Permis
     public function setEtat(string $etat): static
     {
         $this->etat = $etat;
-
         return $this;
     }
 
-    public function getNomAdministrateur(): ?Administrateur
+    public function getNomAdministrateur(): ?\App\Entity\Administrateur
     {
         return $this->nom_Administrateur;
     }
 
-    public function setNomAdministrateur(?Administrateur $nom_Administrateur): static
+    public function setNomAdministrateur(?\App\Entity\Administrateur $nom_Administrateur): static
     {
         $this->nom_Administrateur = $nom_Administrateur;
+        return $this;
+    }
 
+    // Getter et setter pour la photo
+    public function getPhoto(): ?string
+    {
+        return $this->photo;
+    }
+
+    public function setPhoto(?string $photo): static
+    {
+        $this->photo = $photo;
         return $this;
     }
 }

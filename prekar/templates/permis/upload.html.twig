@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Soumettre votre permis{% endblock %}
+
+{% block body %}
+    <h1>Soumettre votre permis</h1>
+
+    {{ form_start(form) }}
+    {{ form_row(form.num_permis) }}
+    {{ form_row(form.photoFile) }}
+    <button class="btn btn-primary">Soumettre</button>
+    {{ form_end(form) }}
+{% endblock %}
