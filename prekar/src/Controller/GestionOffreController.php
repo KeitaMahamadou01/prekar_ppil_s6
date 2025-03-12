@@ -31,4 +31,29 @@ final class GestionOffreController extends AbstractController
 
         return new Response("Offre avec ID $id supprimée avec succès.", Response::HTTP_OK);
     }
+
+
+    #[Route('/offre/{id}/livraison', name: 'offer_livraison')]
+    public function modifierLivraison(Request $request, Offer $offer, EntityManagerInterface $em): Response
+    {
+        // Vérifier si l'utilisateur est bien le propriétaire de l'offre
+        if ($this->getUser() !== $offer->getOwner()) {
+            throw $this->createAccessDeniedException("Vous n'êtes pas autorisé à modifier cette offre.");
+        }
+
+        $form = $this->createForm(LivraisonType::class, $offer);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($offer);
+            $em->flush();
+            $this->addFlash('success', 'Option de livraison mise à jour !');
+            return $this->redirectToRoute('offer_list'); // Redirection vers la liste des offres
+        }
+
+        return $this->render('offer/livraison.html.twig', [
+            'form' => $form->createView(),
+            'offer' => $offer
+        ]);
+    }
 }
