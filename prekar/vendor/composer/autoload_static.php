@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
+class ComposerStaticInit1b5249279d1473d8fe3d7807795f56b8
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -40,7 +40,6 @@ class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
             'Symfony\\Flex\\' => 13,
             'Symfony\\Contracts\\Translation\\' => 30,
             'Symfony\\Contracts\\Service\\' => 26,
-            'Symfony\\Contracts\\HttpClient\\' => 29,
             'Symfony\\Contracts\\EventDispatcher\\' => 34,
             'Symfony\\Contracts\\Cache\\' => 24,
             'Symfony\\Component\\Yaml\\' => 23,
@@ -64,7 +63,6 @@ class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
             'Symfony\\Component\\Mailer\\' => 25,
             'Symfony\\Component\\HttpKernel\\' => 29,
             'Symfony\\Component\\HttpFoundation\\' => 33,
-            'Symfony\\Component\\HttpClient\\' => 29,
             'Symfony\\Component\\Form\\' => 23,
             'Symfony\\Component\\Finder\\' => 25,
             'Symfony\\Component\\Filesystem\\' => 29,
@@ -167,10 +165,6 @@ class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\HttpClient\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/http-client-contracts',
-        ),
         'Symfony\\Contracts\\EventDispatcher\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
@@ -262,10 +256,6 @@ class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
         'Symfony\\Component\\HttpFoundation\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/http-foundation',
-        ),
-        'Symfony\\Component\\HttpClient\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/http-client',
         ),
         'Symfony\\Component\\Form\\' => 
         array (
@@ -461,9 +451,9 @@ class ComposerStaticInit596b2de1ede6caec90f388ac8774cde8
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit596b2de1ede6caec90f388ac8774cde8::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit596b2de1ede6caec90f388ac8774cde8::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit596b2de1ede6caec90f388ac8774cde8::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1b5249279d1473d8fe3d7807795f56b8::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1b5249279d1473d8fe3d7807795f56b8::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1b5249279d1473d8fe3d7807795f56b8::$classMap;
 
         }, null, ClassLoader::class);
     }
