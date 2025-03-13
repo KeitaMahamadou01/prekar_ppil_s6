@@ -54,9 +54,16 @@ class Juriste implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $adresse = null;
 
+    /**
+     * @var Collection<int, Litige>
+     */
+    #[ORM\OneToMany(targetEntity: Litige::class, mappedBy: 'juriste')]
+    private Collection $litiges;
+
     public function __construct()
     {
         $this->id_Location = new ArrayCollection();
+        $this->litiges = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -223,4 +230,35 @@ class Juriste implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Litige>
+     */
+    public function getLitiges(): Collection
+    {
+        return $this->litiges;
+    }
+
+    public function addLitige(Litige $litige): static
+    {
+        if (!$this->litiges->contains($litige)) {
+            $this->litiges->add($litige);
+            $litige->setJuriste($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLitige(Litige $litige): static
+    {
+        if ($this->litiges->removeElement($litige)) {
+            // set the owning side to null (unless already changed)
+            if ($litige->getJuriste() === $this) {
+                $litige->setJuriste(null);
+            }
+        }
+
+        return $this;
+    }
+
 }
