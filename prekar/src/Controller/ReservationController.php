@@ -3,11 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Administrateur;
+use App\Entity\Avis;
 use App\Entity\Juriste;
 use App\Entity\Location;
 use App\Entity\Loueur;
 use App\Entity\OffreDeLocation;
 use App\Entity\Emprunteur;
+use App\Form\AvisType;
 use App\Form\LocationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -115,6 +117,47 @@ class ReservationController extends AbstractController
         $this->addFlash('success', 'Réservation supprimée avec succès.');
         return $this->redirectToRoute('reservation_index');
     }
+
+    #[Route('/reservation/end/{id}', name: 'reservation_end', methods: ['GET', 'POST'])]
+    public function fin(int $id, EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $location = $entityManager->getRepository(Location::class)->find($id);
+        $user = $this->getUser();
+
+        if (!$location || $location->getNomUtilisateur() !== $user) {
+            $this->addFlash('error', 'Accès refusé.');
+            return $this->redirectToRoute('reservation_index');
+        }
+
+        $entityManager->remove($location);
+        $entityManager->flush();
+
+        $avis = new Avis();
+        $avis->setUtilisateur($user);
+
+        $form = $this->createForm(AvisType::class, $avis);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $note = $avis->getNote();
+            if ($note < 1 || $note > 5) {
+                $this->addFlash('error', 'La note doit être comprise entre 1 et 5.');
+                return $this->redirectToRoute('reservation_end', ['id' => $id]);
+            }
+
+            $entityManager->persist($avis);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Votre avis a été enregistré avec succès.');
+            return $this->redirectToRoute('app_home_page'); // Rediriger vers la liste des offres
+        }
+
+        return $this->render('reservation/avis.html.twig', [
+            'user' => $user,
+            'form' => $form->createView(),
+        ]);
+    }
+
     #[Route('/reservation/paiement', name: 'reservation_paiement', methods: ['GET', 'POST'])]
     public function paiement(EntityManagerInterface $entityManager): Response
     {

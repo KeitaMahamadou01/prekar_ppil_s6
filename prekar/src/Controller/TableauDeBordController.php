@@ -25,6 +25,7 @@ final class TableauDeBordController extends AbstractController
                 'isLoueur' => is_a($user, 'App\Entity\Loueur'),
                 'favoris' => $user->getIdOffreDeLocation(),
                 'reservations' => $user->getIdLocation(),
+                'avis' => $user->getAvis(),
             ]);
         } 
         if($user instanceof Loueur){
@@ -33,6 +34,7 @@ final class TableauDeBordController extends AbstractController
                 'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
                 'isLoueur' => is_a($user, 'App\Entity\Loueur'),
                 'voitures' => $user->getIdVoiture(),
+                'avis' => $user->getAvis(),
             ]);
         } 
 
