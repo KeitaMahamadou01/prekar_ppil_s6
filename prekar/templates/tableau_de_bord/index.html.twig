@@ -228,7 +228,7 @@
                                 <td>{{ location.dateDebut|date('d/m/Y') }}</td>
                                 <td>{{ location.dateFin|date('d/m/Y') }}</td>
                                 <td>
-                                    {% if  location.litige %}
+                                    {% if not location.litige %}
                                         <div>
                                             <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
                                         </div>
