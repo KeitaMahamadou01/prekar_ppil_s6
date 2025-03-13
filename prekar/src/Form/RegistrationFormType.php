@@ -99,9 +99,9 @@ class RegistrationFormType extends AbstractType
                     'Loueur' => 'loueur',
                     'Emprunteur' => 'emprunteur',
                 ],
-                'mapped' => false, // Ce champ n'existe pas en BDD, on va l'utiliser dans RegistrationController
+                'mapped' => false,
                 'expanded' => true,
-                'required' => true, // Si on veut le rendre obligatoire
+                'required' => true,
             ]);
     }
 

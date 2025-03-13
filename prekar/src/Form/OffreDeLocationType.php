@@ -8,6 +8,7 @@ use App\Entity\OffreDeLocation;
 use App\Entity\Voiture;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -22,19 +23,23 @@ class OffreDeLocationType extends AbstractType
             ->add('finDispo', null, [
                 'widget' => 'single_text',
             ])
-            ->add('prixMin')
             ->add('suspendue')
             ->add('garage')
             ->add('livraison')
-            ->add('id_Voiture', EntityType::class, [
+            ->add('Voiture', EntityType::class, [
                 'class' => Voiture::class,
-                'choice_label' => 'id',
+                'choice_label' => function (Voiture $voiture) {
+                    $annee = $voiture->getAnneeMiseEnService() ? $voiture->getAnneeMiseEnService()->format('Y') : 'N/A';
+                    return sprintf('%d - Marque: %s, Modèle: %s,Année: %s, Km: %d', $voiture->getId(), $voiture->getMarque(), $voiture->getModele(), $annee, $voiture->getKilometrage() ?? 0);
+                },
+                'placeholder' => 'Sélectionner une voiture',
+                'required' => true,
             ])
-            ->add('nomAdministrateur', EntityType::class, [
-                'class' => Administrateur::class,
-                'choice_label' => 'nomAdministrateur', // Remplacez ce champ par le champ à afficher pour les administrateurs
-                'disabled' => true, // Désactivez le champ si vous ne souhaitez pas permettre de le modifier
-            ])
+            ->add('prixMin', NumberType::class, [
+                'required' => false,
+                'label' => 'Prix (minimum 20 €)',
+                'attr' => ['min' => 20, 'step' => 0.01],
+            ]);
 
         ;
     }

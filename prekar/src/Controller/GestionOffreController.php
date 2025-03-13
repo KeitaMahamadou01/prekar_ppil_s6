@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\OffreDeLocation;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -31,7 +33,6 @@ final class GestionOffreController extends AbstractController
 
         return new Response("Offre avec ID $id supprimée avec succès.", Response::HTTP_OK);
     }
-
 
     #[Route('/offre/{id}/livraison', name: 'offer_livraison')]
     public function modifierLivraison(Request $request, Offer $offer, EntityManagerInterface $em): Response

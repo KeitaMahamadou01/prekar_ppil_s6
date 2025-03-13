@@ -18,6 +18,7 @@ class VoitureType extends AbstractType
             ->add('marque')
             ->add('modele')
             ->add('immatriculation')
+            ->add('kilometrage')
             ->add('anneeMiseEnService', null, [
                 'widget' => 'single_text',
             ])

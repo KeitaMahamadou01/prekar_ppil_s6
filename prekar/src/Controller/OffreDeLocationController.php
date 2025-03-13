@@ -4,8 +4,10 @@ namespace App\Controller;
 
 use App\Entity\Administrateur;
 use App\Entity\OffreDeLocation;
+use App\Entity\Voiture;
 use App\Form\OffreDeLocationType;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -71,7 +73,7 @@ final class OffreDeLocationController extends AbstractController
     {
         return $this->render('offre/details.html.twig', [
             'offre' => $offre,
-            'voiture' => $offre->getIdVoiture(),
+            'voiture' => $offre->getVoiture(),
         ]);
     }
 
@@ -107,9 +109,24 @@ final class OffreDeLocationController extends AbstractController
         $form = $this->createForm(OffreDeLocationType::class, $offre);
         $form->handleRequest($request);
 
+
         if ($form->isSubmitted() && $form->isValid()) {
+            // Valider et définir le prix final
+            $prixFinal = $offre->getPrixMin();
+            if ($prixFinal !== null && $prixFinal !== '') {
+                $prixFinal = floatval($prixFinal);
+                if ($prixFinal < 20.00) {
+                    $this->addFlash('error', 'Le prix final ne peut pas être inférieur à 20 €.');
+                    return $this->redirectToRoute('app_offre_create');
+                }
+                $offre->setPrixMin(number_format($prixFinal, 2, '.', ''));
+            } else {
+                $this->addFlash('error', 'Veuillez entrer un prix final.');
+                return $this->redirectToRoute('app_offre_create');
+            }
+
             $entityManager->persist($offre);
-            $entityManager->flush();
+            $entityManager->flush(); // Pas besoin de persist si l'entité existe déjà
 
             return $this->redirectToRoute('app_offre_list'); // Rediriger vers la liste des offres
         }
@@ -117,6 +134,42 @@ final class OffreDeLocationController extends AbstractController
         return $this->render('offre/new.html.twig', [
             'form' => $form->createView(),
         ]);
+    }
+
+    // src/Controller/OffreController.php
+    private function calculerPrixPropose(Voiture $voiture): string
+    {
+        $prixBase = 50.00; // Prix de base en €/jour
+        $anneeAjustement = 5.00; // € par année depuis 2010
+        $kmDepreciation = 0.01; // € par km au-delà de 50 000 km
+        $kmSeuil = 50000;
+    
+        // Récupérer l'année à partir de la date
+        $anneeModele = $voiture->getAnneeMiseEnService();
+        $annee = $anneeModele ? (int) $anneeModele->format('Y') : 2010; // Utiliser 2010 comme valeur par défaut si null
+    
+        // Récupérer le kilométrage
+        $kilometrage = $voiture->getKilometrage() ?? 0; // Utiliser 0 si null
+    
+        $ajustementAnnee = ($annee - 2010) * $anneeAjustement;
+        $ajustementKm = max(0, ($kilometrage - $kmSeuil) * $kmDepreciation);
+    
+        $prixPropose = $prixBase + $ajustementAnnee - $ajustementKm;
+        return number_format(max(20.00, $prixPropose), 2, '.', ''); // Minimum 20 €/jour
+    }
+
+    // src/Controller/OffreController.php
+    #[Route('/offre/estimate-prix/{id}', name: 'app_offre_estimate_prix', methods: ['GET'])]
+    public function estimatePrix(int $id, EntityManagerInterface $entityManager): JsonResponse
+    {
+        $voiture = $entityManager->getRepository(Voiture::class)->find($id);
+    
+        if (!$voiture) {
+            return new JsonResponse(['error' => 'Voiture non trouvée'], 404);
+        }
+    
+        $prixEstime = $this->calculerPrixPropose($voiture);
+        return new JsonResponse(['prix' => $prixEstime]);
     }
 
     #[Route('/offre/{id}/edit', name: 'app_offre_edit')]
@@ -148,6 +201,21 @@ final class OffreDeLocationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // Valider et définir le prix final
+            $prixFinal = $offre->getPrixMin();
+            if ($prixFinal !== null && $prixFinal !== '') {
+                $prixFinal = floatval($prixFinal);
+                if ($prixFinal < 20.00) {
+                    $this->addFlash('error', 'Le prix final ne peut pas être inférieur à 20 €.');
+                    return $this->redirectToRoute('app_offre_create');
+                }
+                $offre->setPrixMin(number_format($prixFinal, 2, '.', ''));
+            } else {
+                $this->addFlash('error', 'Veuillez entrer un prix final.');
+                return $this->redirectToRoute('app_offre_create');
+            }
+
+            $entityManager->persist($offre);
             $entityManager->flush(); // Pas besoin de persist si l'entité existe déjà
 
             return $this->redirectToRoute('app_offre_list'); // Rediriger vers la liste des offres
@@ -185,7 +253,7 @@ final class OffreDeLocationController extends AbstractController
         // Créez un nouvel objet Favoris et associez-le à l'utilisateur et à l'offre
         $favori = new Favoris();
         $favori->setLoueur($user);
-        $favori->setVoiture($offre->getIdVoiture());  // Ici vous associez la voiture de l'offre aux favoris
+        $favori->setVoiture($offre->getVoiture());  // Ici vous associez la voiture de l'offre aux favoris
 
         // Persistez l'entité Favoris
         $entityManager->persist($favori);

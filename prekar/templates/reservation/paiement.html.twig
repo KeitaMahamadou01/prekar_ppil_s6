@@ -1,9 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Paiement d'une réservation{% endblock %}
+{% block title %}Paiement{% endblock %}
 
 {% block body %}
-    <h1>Payer une réservation</h1>
-    <h1>En cours de construction</h1>
-    <a href="{{ path('reservation_index') }}" class="btn btn-success">Payer</a>
+    <div class="container mt-4">
+        <h1>Paiement</h1>
+        <p>Veuillez renseigner vos informations bancaires.</p>
+
+        {{ form_start(form) }}
+        {{ form_row(form.card_number) }}
+        {{ form_row(form.cardholder_name) }}
+        {{ form_row(form.expiration_date) }}
+        {{ form_row(form.cvv) }}
+        {{ form_row(form.submit) }}
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

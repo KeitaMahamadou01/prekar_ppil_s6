@@ -24,10 +24,12 @@
     <div>
         <a href="{{ path('app_offre_list') }}" class="btn btn-primary">Afficher la liste des offres</a>
     </div>
-    {% if isEmprunteur %}
+    {% if not isLoueur %}
     <div>
         <a href="{{ path('app_session_favoris') }}" class="btn btn-primary">Afficher la liste des favoris</a>
     </div>
+    {% endif %}
+    {% if isEmprunteur %}
         <div>
             <a href="{{ path('reservation_index') }}" class="btn btn-primary">Afficher la liste des réservation</a>
         </div>
