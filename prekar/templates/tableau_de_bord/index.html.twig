@@ -32,7 +32,7 @@
                         <tbody>
                             <tr>
                                 <td>{{ offre.id }}</td>
-                                <td>{{ offre.idVoiture ? offre.idVoiture.id : '' }}</td>
+                                <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
                                 <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
                                 <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
                                 <td>{{ offre.prixMin }}</td>
@@ -68,10 +68,16 @@
                     {% for location in reservations %}
                         <tr>
                             <td>{{ location.id }}</td>
-                            <td>{{ location.idOffreDeLocation.idVoiture.id }}</td>
+                            <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
                             <td>{{ location.tarif }}</td>
                             <td>{{ location.dateDebut|date('d/m/Y') }}</td>
                             <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                            <td>
+                                <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
+                                    <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
+                                </form>
+                            </td>
                         </tr>
                     {% else %}
                         <tr><td colspan="5">Aucune réservation.</td></tr>
@@ -79,6 +85,29 @@
                 </tbody>
             </table>
         </div>
+
+        <h3>Mes Avis :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Avis</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for av in avis %}
+                        <tr>
+                            <td>{{ av.avis }}</td>
+                            <td>{{ av.note }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucun Avis.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% elseif isLoueur %}
         <h3>Mon solde : {{user.montant}}</h3>
         <div>
@@ -172,7 +201,30 @@
         </div>
         <h3>Mes locations :</h3>
 
+        <h3>Mes Avis :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Avis</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for av in avis %}
+                        <tr>
+                            <td>{{ av.avis }}</td>
+                            <td>{{ av.note }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucun Avis.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% endif %}  
+
 
 </div>
 {% endblock %}
