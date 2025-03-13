@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\VoitureRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -39,8 +41,19 @@ class Voiture
     #[ORM\Column(length: 255)]
     private ?string $typeEssence = null;
 
-    #[ORM\OneToOne(mappedBy: 'id_Voiture', cascade: ['persist', 'remove'])]
-    private ?OffreDeLocation $id_OffreDeLocation = null;
+    #[ORM\Column]
+    private ?int $kilometrage = null;
+
+    /**
+     * @var Collection<int, OffreDeLocation>
+     */
+    #[ORM\OneToMany(targetEntity: OffreDeLocation::class, mappedBy: 'voiture')]
+    private Collection $OffreDeLocations;
+
+    public function __construct()
+    {
+        $this->OffreDeLocations = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -155,19 +168,44 @@ class Voiture
         return $this;
     }
 
-    public function getIdOffreDeLocation(): ?OffreDeLocation
+    public function getKilometrage(): ?int
     {
-        return $this->id_OffreDeLocation;
+        return $this->kilometrage;
     }
 
-    public function setIdOffreDeLocation(OffreDeLocation $id_OffreDeLocation): static
+    public function setKilometrage(int $kilometrage): static
     {
-        // set the owning side of the relation if necessary
-        if ($id_OffreDeLocation->getIdVoiture() !== $this) {
-            $id_OffreDeLocation->setIdVoiture($this);
+        $this->kilometrage = $kilometrage;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, OffreDeLocation>
+     */
+    public function getOffreDeLocations(): Collection
+    {
+        return $this->OffreDeLocations;
+    }
+
+    public function addOffreDeLocation(OffreDeLocation $offreDeLocation): static
+    {
+        if (!$this->OffreDeLocations->contains($offreDeLocation)) {
+            $this->OffreDeLocations->add($offreDeLocation);
+            $offreDeLocation->setVoiture($this);
         }
 
-        $this->id_OffreDeLocation = $id_OffreDeLocation;
+        return $this;
+    }
+
+    public function removeOffreDeLocation(OffreDeLocation $offreDeLocation): static
+    {
+        if ($this->OffreDeLocations->removeElement($offreDeLocation)) {
+            // set the owning side to null (unless already changed)
+            if ($offreDeLocation->getVoiture() === $this) {
+                $offreDeLocation->setVoiture(null);
+            }
+        }
 
         return $this;
     }

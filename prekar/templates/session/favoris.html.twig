@@ -25,7 +25,7 @@
                 {% for favorisItem in favoris %}
                     <tr>
                         <td>{{ favorisItem.offreDeLocation.id }}</td>
-                        <td>{{ favorisItem.offreDeLocation.idVoiture ? favorisItem.offreDeLocation.idVoiture.id : 'N/A' }}</td>
+                        <td>{{ favorisItem.offreDeLocation.Voiture ? favorisItem.offreDeLocation.Voiture.id : 'N/A' }}</td>
                         <td>{{ favorisItem.offreDeLocation.prixMin ?? 'Non défini' }}</td>
                         <td>{{ favorisItem.offreDeLocation.debutDispo ? favorisItem.offreDeLocation.debutDispo|date('d/m/Y') : 'Non défini' }}</td>
                         <td>{{ favorisItem.offreDeLocation.finDispo ? favorisItem.offreDeLocation.finDispo|date('d/m/Y') : 'Non défini' }}</td>
@@ -39,7 +39,7 @@
                 {% for offre in sessionFavoris %}
                     <tr>
                         <td>{{ offre.id }}</td>
-                        <td>{{ offre.idVoiture ? offre.idVoiture.id : 'N/A' }}</td>
+                        <td>{{ offre.Voiture ? offre.Voiture.id : 'N/A' }}</td>
                         <td>{{ offre.prixMin ?? 'Non défini' }}</td>
                         <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'Non défini' }}</td>
                         <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : 'Non défini' }}</td>

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Laisser un avis{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Laisser un avis pour {{ user.nom }}</h1>
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+        {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.avis) }}
+            {{ form_widget(form.avis) }}
+        </div>
+        <div class="form-group">
+            {{ form_label(form.note) }}
+            {{ form_widget(form.note) }}
+        </div>
+        <button type="submit" class="btn btn-primary">Envoyer l'avis</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

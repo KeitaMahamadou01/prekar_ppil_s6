@@ -32,7 +32,7 @@
                         <tbody>
                             <tr>
                                 <td>{{ offre.id }}</td>
-                                <td>{{ offre.idVoiture ? offre.idVoiture.id : '' }}</td>
+                                <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
                                 <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
                                 <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
                                 <td>{{ offre.prixMin }}</td>
@@ -52,7 +52,62 @@
                 {% endfor %}
             </table>
         </div>
-        <h3>Mes Locations :</h3>
+        <h3>Mes Réservations :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Offre</th>
+                        <th>Prix</th>
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for location in reservations %}
+                        <tr>
+                            <td>{{ location.id }}</td>
+                            <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
+                            <td>{{ location.tarif }}</td>
+                            <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                            <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                            <td>
+                                <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
+                                    <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucune réservation.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Mes Avis :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Avis</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for av in avis %}
+                        <tr>
+                            <td>{{ av.avis }}</td>
+                            <td>{{ av.note }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucun Avis.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% elseif isLoueur %}
         <h3>Mon solde : {{user.montant}}</h3>
         <div>
@@ -100,7 +155,7 @@
         <div class="container">
             <table class="table">
                 {% for voiture in voitures %}
-                    {% if voiture.IdOffreDeLocation is not null %}
+                    {% for offre in voiture.OffreDeLocations %}
                         <thead>
                         <tr>
                             <th>ID</th>
@@ -117,18 +172,18 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>{{ voiture.IdOffreDeLocation.id }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.idVoiture ? voiture.IdOffreDeLocation.idVoiture.id : '' }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.debutDispo ? voiture.IdOffreDeLocation.debutDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.finDispo ? voiture.IdOffreDeLocation.finDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.prixMin }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.suspendue ? 'Oui' : 'Non' }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.garage }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.livraison }}</td>
-                                <td>{{ voiture.IdOffreDeLocation.nomAdministrateur ? voiture.IdOffreDeLocation.nomAdministrateur.id : '' }}</td>
+                                <td>{{ offre.id }}</td>
+                                <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
+                                <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
+                                <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
+                                <td>{{ offre.prixMin }}</td>
+                                <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
+                                <td>{{ offre.garage }}</td>
+                                <td>{{ offre.livraison }}</td>
+                                <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
                                 <td>
-                                    <a href="{{ path('app_offre_edit', {'id': voiture.IdOffreDeLocation.id}) }}" class="btn btn-warning">Modifier</a>
-                                    <a href="{{ path('app_offre_delete', {'id': voiture.IdOffreDeLocation.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
+                                    <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
+                                    <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
                                 </td>
                             </tr>
                         </tbody>
@@ -136,7 +191,7 @@
                 <tr>
                     <td colspan="10">Aucune offre enregistré pour ce véhicule.</td>
                 </tr>
-                    {% endif %}
+                    {% endfor %}
                 {% else %}
                     <tr>
                         <p>Vous n'avez pas encore enregistré d'offres.</p>
@@ -146,7 +201,30 @@
         </div>
         <h3>Mes locations :</h3>
 
+        <h3>Mes Avis :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Avis</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for av in avis %}
+                        <tr>
+                            <td>{{ av.avis }}</td>
+                            <td>{{ av.note }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">Aucun Avis.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% endif %}  
+
 
 </div>
 {% endblock %}

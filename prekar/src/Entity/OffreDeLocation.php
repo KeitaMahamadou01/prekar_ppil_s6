@@ -16,10 +16,6 @@ class OffreDeLocation
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToOne(inversedBy: 'id_OffreDeLocation', cascade: ['persist', 'remove'])]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Voiture $id_Voiture = null;
-
     /**
      * @var Collection<int, Emprunteur>
      */
@@ -66,6 +62,10 @@ class OffreDeLocation
     #[ORM\OneToMany(targetEntity: Favoris::class, mappedBy: 'offreDeLocation')]
     private Collection $favoris;
 
+    #[ORM\ManyToOne(inversedBy: 'OffreDeLocations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Voiture $voiture = null;
+
     public function __construct()
     {
         $this->nom_Utilisateur = new ArrayCollection();
@@ -91,17 +91,6 @@ class OffreDeLocation
         return $this;
     }
 
-    public function getIdVoiture(): ?Voiture
-    {
-        return $this->id_Voiture;
-    }
-
-    public function setIdVoiture(Voiture $id_Voiture): static
-    {
-        $this->id_Voiture = $id_Voiture;
-
-        return $this;
-    }
 
     /**
      * @return Collection<int, Emprunteur>
@@ -297,6 +286,18 @@ class OffreDeLocation
                 $favori->setOffreDeLocation(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getVoiture(): ?Voiture
+    {
+        return $this->voiture;
+    }
+
+    public function setVoiture(?Voiture $voiture): static
+    {
+        $this->voiture = $voiture;
 
         return $this;
     }
