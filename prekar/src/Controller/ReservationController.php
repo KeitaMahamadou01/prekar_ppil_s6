@@ -11,6 +11,7 @@ use App\Entity\OffreDeLocation;
 use App\Entity\Emprunteur;
 use App\Form\AvisType;
 use App\Form\LocationType;
+use App\Form\PaymentType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,8 +35,6 @@ class ReservationController extends AbstractController
         ]);
     }
 
-
-
     #[Route('/reservation/new/{id}', name: 'reservation_new', methods: ['GET', 'POST'])]
     public function new(int $id, Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -43,9 +42,9 @@ class ReservationController extends AbstractController
         if (!$user || !($user instanceof Emprunteur)) {
             $this->addFlash('error', 'Offre introuvable.');
             $entityManager->flush(); // Pas besoin de persist si l'entité existe déjà
-
-            return $this->redirectToRoute('app_login'); // Rediriger vers la liste des offres
+            return $this->redirectToRoute('app_login'); // Rediriger vers la page de connexion
         }
+
         $location = new Location();
 
         // Récupération de l'offre grâce à l'ID passé dans l'URL
@@ -55,30 +54,28 @@ class ReservationController extends AbstractController
             return $this->redirectToRoute('app_offre_list');
         }
 
-
-        // Si vous souhaitez utiliser le formulaire pour gérer l'association,
-        // vous pouvez initialiser l'entité Location avec l'offre sélectionnée
+        // Initialiser l'entité Location avec l'offre sélectionnée
         $location->setIdOffreDeLocation($offre);
         $location->setNomAdministrateur($offre->getNomAdministrateur());
         $location->setTarif($offre->getPrixMin());
         $location->setLitige(false);
         $location->setNomUtilisateur($user);
-        $juristes = $entityManager->getRepository(Juriste::class)->findAll();
 
+        $juristes = $entityManager->getRepository(Juriste::class)->findAll();
         // Si aucun juriste n'existe, créer un juriste par défaut
         if (count($juristes) === 0) {
             $juriste = new Juriste();
             $juriste->setNomJuriste('juriste_default')
                 ->setPrenom('Juriste')
                 ->setEmail('juriste@example.com')
-                ->setPassword('$2y$10$92IXUN5sKth.d0ZXshh6SOhv/Jc5rRtM3lwrbZRLZ4fRpwWlXlS2q')  // Assurez-vous que le mot de passe est bien haché
+                ->setPassword('$2y$10$92IXUN5sKth.d0ZXshh6SOhv/Jc5rRtM3lwrbZRLZ4fRpwWlXlS2q')  // Mot de passe haché
                 ->setRoles(['ROLE_JURISTE'])
                 ->setSexe('M')
                 ->setTelephone('0123456789')
                 ->setAdresse("Univ");
             $entityManager->persist($juriste);
             $entityManager->flush();
-            $juristes[] = $juriste; // Ajoutez le juriste créé à la liste
+            $juristes[] = $juriste;
         }
         $randomJuriste = $juristes[array_rand($juristes)];
         $location->setNomJuriste($randomJuriste);
@@ -87,13 +84,11 @@ class ReservationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Ici, le formulaire gère déjà l'association de l'emprunteur via le champ « nom_Utilisateur »
             $entityManager->persist($location);
             $entityManager->flush();
 
             return $this->redirectToRoute('reservation_paiement');
         }
-
 
         return $this->render('reservation/new.html.twig', [
             'form' => $form->createView(),
@@ -149,7 +144,7 @@ class ReservationController extends AbstractController
             $entityManager->flush();
 
             $this->addFlash('success', 'Votre avis a été enregistré avec succès.');
-            return $this->redirectToRoute('app_home_page'); // Rediriger vers la liste des offres
+            return $this->redirectToRoute('app_home_page'); // Redirection vers la page d'accueil
         }
 
         return $this->render('reservation/avis.html.twig', [
@@ -159,9 +154,20 @@ class ReservationController extends AbstractController
     }
 
     #[Route('/reservation/paiement', name: 'reservation_paiement', methods: ['GET', 'POST'])]
-    public function paiement(EntityManagerInterface $entityManager): Response
+    public function paiement(Request $request, EntityManagerInterface $entityManager): Response
     {
-        return $this->render('reservation/paiement.html.twig');
-    }
+        // Création du formulaire de paiement
+        $form = $this->createForm(PaymentType::class);
+        $form->handleRequest($request);
 
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Comme le paiement est fictif, on considère qu'il est toujours validé
+            $this->addFlash('success', 'Paiement effectué avec succès !');
+            return $this->redirectToRoute('reservation_index');
+        }
+
+        return $this->render('reservation/paiement.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
 }
