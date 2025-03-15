@@ -42,13 +42,8 @@ class Location
     #[ORM\JoinColumn(nullable: false)]
     private ?Emprunteur $nom_Utilisateur = null;
 
-    #[ORM\ManyToOne(inversedBy: 'id_Location')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Administrateur $nom_Administrateur = null;
-
-    #[ORM\ManyToOne(inversedBy: 'id_Location')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Juriste $nom_Juriste = null;
+    #[ORM\ManyToOne(inversedBy: 'locations')]
+    private ?Juriste $juriste = null;
 
     public function getId(): ?int
     {
@@ -148,18 +143,6 @@ class Location
         return $this;
     }
 
-    public function getNomAdministrateur(): ?Administrateur
-    {
-        return $this->nom_Administrateur;
-    }
-
-    public function setNomAdministrateur(?Administrateur $nom_Administrateur): static
-    {
-        $this->nom_Administrateur = $nom_Administrateur;
-
-        return $this;
-    }
-
     public function getNomJuriste(): ?Juriste
     {
         return $this->nom_Juriste;
@@ -168,6 +151,18 @@ class Location
     public function setNomJuriste(?Juriste $nom_Juriste): static
     {
         $this->nom_Juriste = $nom_Juriste;
+
+        return $this;
+    }
+
+    public function getJuriste(): ?Juriste
+    {
+        return $this->juriste;
+    }
+
+    public function setJuriste(?Juriste $juriste): static
+    {
+        $this->juriste = $juriste;
 
         return $this;
     }
