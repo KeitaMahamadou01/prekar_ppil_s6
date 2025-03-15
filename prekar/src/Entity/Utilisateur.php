@@ -14,7 +14,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_NOM_UTILISATEUR', fields: ['nom_Utilisateur'])]
 #[ORM\InheritanceType("SINGLE_TABLE")]
 #[ORM\DiscriminatorColumn(name: "type", type: "string")]
-#[ORM\DiscriminatorMap(["loueur" => Loueur::class, "emprunteur" => Emprunteur::class])]
+#[ORM\DiscriminatorMap(["juriste" => Juriste::class, "administrateur" => Administrateur::class, "loueur" => Loueur::class, "emprunteur" => Emprunteur::class])]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
