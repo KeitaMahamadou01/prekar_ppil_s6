@@ -78,7 +78,7 @@
                     <td>{{ offre.garage }}</td>
                     <td>{{ offre.livraison }}</td>
 
-                    <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                    <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
                     <td>
     {% if not isLoueur %}
                         <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>

@@ -52,10 +52,6 @@ class OffreDeLocation
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'id_OffreDeLocation')]
     private Collection $id_Location;
 
-    #[ORM\ManyToOne(inversedBy: 'id_OffreDeLocation')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Administrateur $nom_Administrateur = null;
-
     /**
      * @var Collection<int, Favoris>
      */
@@ -65,6 +61,9 @@ class OffreDeLocation
     #[ORM\ManyToOne(inversedBy: 'OffreDeLocations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Voiture $voiture = null;
+
+    #[ORM\ManyToOne(inversedBy: 'offres')]
+    private ?Administrateur $administrateur = null;
 
     public function __construct()
     {
@@ -248,18 +247,6 @@ class OffreDeLocation
         return $this;
     }
 
-    public function getNomAdministrateur(): ?Administrateur
-    {
-        return $this->nom_Administrateur;
-    }
-
-    public function setNomAdministrateur(?Administrateur $nom_Administrateur): static
-    {
-        $this->nom_Administrateur = $nom_Administrateur;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, Favoris>
      */
@@ -298,6 +285,18 @@ class OffreDeLocation
     public function setVoiture(?Voiture $voiture): static
     {
         $this->voiture = $voiture;
+
+        return $this;
+    }
+
+    public function getAdministrateur(): ?Administrateur
+    {
+        return $this->administrateur;
+    }
+
+    public function setAdministrateur(?Administrateur $administrateur): static
+    {
+        $this->administrateur = $administrateur;
 
         return $this;
     }

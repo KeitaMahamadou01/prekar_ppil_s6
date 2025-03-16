@@ -23,13 +23,12 @@ class Permis
     #[ORM\Column(length: 255)]
     private ?string $etat = null;
 
-    #[ORM\ManyToOne(inversedBy: 'num_permis')]
-    #[ORM\JoinColumn(nullable: true)]
-    private ?Administrateur $nom_Administrateur = null;
-
     // Nouveau champ pour la photo du permis
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $photo = null;
+
+    #[ORM\ManyToOne(inversedBy: 'permis')]
+    private ?Administrateur $administrateur = null;
 
     public function getId(): ?int
     {
@@ -69,17 +68,6 @@ class Permis
         return $this;
     }
 
-    public function getNomAdministrateur(): ?\App\Entity\Administrateur
-    {
-        return $this->nom_Administrateur;
-    }
-
-    public function setNomAdministrateur(?\App\Entity\Administrateur $nom_Administrateur): static
-    {
-        $this->nom_Administrateur = $nom_Administrateur;
-        return $this;
-    }
-
     // Getter et setter pour la photo
     public function getPhoto(): ?string
     {
@@ -89,6 +77,18 @@ class Permis
     public function setPhoto(?string $photo): static
     {
         $this->photo = $photo;
+        return $this;
+    }
+
+    public function getAdministrateur(): ?Administrateur
+    {
+        return $this->administrateur;
+    }
+
+    public function setAdministrateur(?Administrateur $administrateur): static
+    {
+        $this->administrateur = $administrateur;
+
         return $this;
     }
 }

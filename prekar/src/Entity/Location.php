@@ -44,13 +44,8 @@ class Location
     #[ORM\JoinColumn(nullable: false)]
     private ?Emprunteur $nom_Utilisateur = null;
 
-    #[ORM\ManyToOne(inversedBy: 'id_Location')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Administrateur $nom_Administrateur = null;
-
-    #[ORM\ManyToOne(inversedBy: 'id_Location')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Juriste $nom_Juriste = null;
+    #[ORM\ManyToOne(inversedBy: 'locations')]
+    private ?Juriste $juriste = null;
 
     /**
      * @var Collection<int, Litige>
@@ -161,18 +156,6 @@ class Location
         return $this;
     }
 
-    public function getNomAdministrateur(): ?Administrateur
-    {
-        return $this->nom_Administrateur;
-    }
-
-    public function setNomAdministrateur(?Administrateur $nom_Administrateur): static
-    {
-        $this->nom_Administrateur = $nom_Administrateur;
-
-        return $this;
-    }
-
     public function getNomJuriste(): ?Juriste
     {
         return $this->nom_Juriste;
@@ -185,34 +168,15 @@ class Location
         return $this;
     }
 
-    /**
-     * @return Collection<int, Litige>
-     */
-    public function getLitiges(): Collection
+    public function getJuriste(): ?Juriste
     {
-        return $this->litiges;
+        return $this->juriste;
     }
 
-    public function addLitige(Litige $litige): static
+    public function setJuriste(?Juriste $juriste): static
     {
-        if (!$this->litiges->contains($litige)) {
-            $this->litiges->add($litige);
-            $litige->setLocation($this);
-        }
+        $this->juriste = $juriste;
 
         return $this;
     }
-
-    public function removeLitige(Litige $litige): static
-    {
-        if ($this->litiges->removeElement($litige)) {
-            // set the owning side to null (unless already changed)
-            if ($litige->getLocation() === $this) {
-                $litige->setLocation(null);
-            }
-        }
-
-        return $this;
-    }
-
 }

@@ -16,6 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 class ReservationController extends AbstractController
@@ -36,7 +37,7 @@ class ReservationController extends AbstractController
     }
 
     #[Route('/reservation/new/{id}', name: 'reservation_new', methods: ['GET', 'POST'])]
-    public function new(int $id, Request $request, EntityManagerInterface $entityManager): Response
+    public function new(UserPasswordHasherInterface $userPasswordHasher, int $id, Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
         if (!$user || !($user instanceof Emprunteur)) {
@@ -56,7 +57,6 @@ class ReservationController extends AbstractController
 
         // Initialiser l'entité Location avec l'offre sélectionnée
         $location->setIdOffreDeLocation($offre);
-        $location->setNomAdministrateur($offre->getNomAdministrateur());
         $location->setTarif($offre->getPrixMin());
         $location->setLitige(false);
         $location->setNomUtilisateur($user);
@@ -65,10 +65,10 @@ class ReservationController extends AbstractController
         // Si aucun juriste n'existe, créer un juriste par défaut
         if (count($juristes) === 0) {
             $juriste = new Juriste();
-            $juriste->setNomJuriste('juriste_default')
+            $juriste->setNomUtilisateur('juriste_default')
                 ->setPrenom('Juriste')
                 ->setEmail('juriste@example.com')
-                ->setPassword('$2y$10$92IXUN5sKth.d0ZXshh6SOhv/Jc5rRtM3lwrbZRLZ4fRpwWlXlS2q')  // Mot de passe haché
+                ->setPassword($userPasswordHasher->hashPassword($juriste, "testtest"))  // Mot de passe haché
                 ->setRoles(['ROLE_JURISTE'])
                 ->setSexe('M')
                 ->setTelephone('0123456789')
@@ -170,6 +170,4 @@ class ReservationController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-
-
 }

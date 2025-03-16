@@ -39,7 +39,7 @@
                                 <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                                 <td>{{ offre.garage }}</td>
                                 <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
                                 <td>
                                     <a class="btn btn-warning">Loueur</a>
                                 </td>
@@ -180,7 +180,7 @@
                                 <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                                 <td>{{ offre.garage }}</td>
                                 <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
                                 <td>
                                     <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
                                     <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
