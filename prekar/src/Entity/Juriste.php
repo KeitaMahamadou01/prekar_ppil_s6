@@ -16,6 +16,12 @@ class Juriste extends Utilisateur
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'juriste')]
     private Collection $locations;
 
+    /**
+     * @var Collection<int, Litige>
+     */
+    #[ORM\OneToMany(targetEntity: Litige::class, mappedBy: 'juriste')]
+    private Collection $litiges;
+
     public function __construct()
     {
         parent::__construct();

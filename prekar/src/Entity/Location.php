@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\LocationRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
@@ -44,6 +46,17 @@ class Location
 
     #[ORM\ManyToOne(inversedBy: 'locations')]
     private ?Juriste $juriste = null;
+
+    /**
+     * @var Collection<int, Litige>
+     */
+    #[ORM\OneToMany(targetEntity: Litige::class, mappedBy: 'location')]
+    private Collection $litiges;
+
+    public function __construct()
+    {
+        $this->litiges = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {

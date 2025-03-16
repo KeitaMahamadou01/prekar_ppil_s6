@@ -29,6 +29,7 @@
                         <td>{{ location.idOffreDeLocation.debutDispo|date('d/m/Y') }}</td>
                         <td>{{ location.idOffreDeLocation.finDispo|date('d/m/Y') }}</td>
                         <td>
+
                             <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
                                 <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
@@ -39,6 +40,14 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
                                 <button type="submit" class="btn btn-danger">Supprimer</button>
                             </form>
+                        </td>
+                        <td>
+                            {% if not location.litige %}
+                                <div>
+                                    <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-success">Signaler un litige</a>
+                                </div>
+                            {% endif %}
+
                         </td>
                     </tr>
                 {% endfor %}

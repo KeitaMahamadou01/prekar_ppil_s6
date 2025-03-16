@@ -57,7 +57,6 @@ class ReservationController extends AbstractController
 
         // Initialiser l'entité Location avec l'offre sélectionnée
         $location->setIdOffreDeLocation($offre);
-        $location->setNomUtilisateur($offre->getNomAdministrateur());
         $location->setTarif($offre->getPrixMin());
         $location->setLitige(false);
         $location->setNomUtilisateur($user);

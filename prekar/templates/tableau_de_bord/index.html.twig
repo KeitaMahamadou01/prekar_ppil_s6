@@ -39,7 +39,7 @@
                                 <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                                 <td>{{ offre.garage }}</td>
                                 <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
                                 <td>
                                     <a class="btn btn-warning">Loueur</a>
                                 </td>
@@ -180,7 +180,7 @@
                                 <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                                 <td>{{ offre.garage }}</td>
                                 <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.nomAdministrateur ? offre.nomAdministrateur.id : '' }}</td>
+                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
                                 <td>
                                     <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
                                     <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
@@ -200,6 +200,53 @@
             </table>
         </div>
         <h3>Mes locations :</h3>
+        <div class="container">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID Location</th>
+                    <th>ID Offre</th>
+                    <th>Voiture</th>
+                    <th>Prix</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% set found = false %}
+                {# On parcourt les voitures du loueur, puis pour chaque offre de location, on récupère ses locations #}
+                {% for voiture in voitures %}
+                    {% for offre in voiture.OffreDeLocations %}
+                        {% for location in offre.idLocation %}
+                            {% set found = true %}
+                            <tr>
+                                <td>{{ location.id }}</td>
+                                <td>{{ offre.id }}</td>
+                                <td>{{ voiture.marque }} - {{ voiture.modele }}</td>
+                                <td>{{ location.tarif }}</td>
+                                <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                                <td>
+                                    {% if not location.litige %}
+                                        <div>
+                                            <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
+                                        </div>
+                                    {% endif %}
+
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endfor %}
+                {% endfor %}
+                {% if not found %}
+                    <tr>
+                        <td colspan="6">Aucune location.</td>
+                    </tr>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
 
         <h3>Mes Avis :</h3>
         <div class="container">
