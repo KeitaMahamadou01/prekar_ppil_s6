@@ -37,6 +37,10 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
 
     public function onAuthenticationSuccess(Request $request, $token, string $firewallName): ?Response
     {
+        if (in_array('ROLE_ADMIN', $token->getRoleNames())) {
+            return new RedirectResponse($this->urlGenerator->generate('app_administrateur')); // Rediriger vers la page admin
+        }
+
         // Redirection vers la page d'accueil par exemple
         return new RedirectResponse($this->urlGenerator->generate('app_home_page'));
     }

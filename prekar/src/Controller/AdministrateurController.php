@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\OffreDeLocation;
+use App\Entity\Permis;
+use App\Entity\Utilisateur;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class AdministrateurController extends AbstractController
+{
+    #[Route('/administrateur', name: 'app_administrateur')]
+    public function index(): Response
+    {
+        return $this->render('administrateur/index.html.twig', [
+        ]);
+    }
+
+    #[Route('/administrateur/permis', name: 'app_administrateur_permis')]
+    public function permis(EntityManagerInterface $entityManager): Response
+    {
+        $permis = $entityManager->getRepository(Permis::class)->findAll();
+
+        return $this->render('administrateur/permis.html.twig', [
+            'a' => $permis,
+        ]);
+    }
+
+    #[Route('/administrateur/utilisateurs', name: 'app_administrateur_utilisateurs')]
+    public function utilisateurs(EntityManagerInterface $entityManager): Response
+    {
+        $users = $entityManager->getRepository(Utilisateur::class)->findAll();
+
+        return $this->render('administrateur/utilisateurs.html.twig', [
+            'users' => $users,
+        ]);
+    }
+
+    #[Route('/administrateur/utilisateurs/{id}/ban', name:'app_administrateur_utilisateurs_ban')]
+    public function ban(Utilisateur $user, EntityManagerInterface $entityManager): RedirectResponse
+    {
+        $user->setBan(true);
+
+        $entityManager->persist($user);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_administrateur_utilisateurs');
+    }
+
+    #[Route('/administrateur/utilisateurs/{id}/deban', name:'app_administrateur_utilisateurs_deban')]
+    public function deban(Utilisateur $user, EntityManagerInterface $entityManager): RedirectResponse
+    {
+        $user->setBan(false);
+
+        $entityManager->persist($user);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_administrateur_utilisateurs');
+    }
+
+    #[Route('/administrateur/permis/{id}/validation', name:'app_administrateur_permis_validation')]
+    public function validation(Permis $permis, EntityManagerInterface $entityManager): RedirectResponse
+    {
+        $permis->setEtat('valide');
+
+        $entityManager->persist($permis);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_administrateur_permis');
+    }
+}

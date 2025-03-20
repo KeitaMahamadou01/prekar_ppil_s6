@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administrateur{% endblock %}
+
+{% block body %}
+    <h1>Administrateur</h1>
+
+    <a href="{{ path('app_administrateur_permis') }}" class="btn btn-primary">Liste des permis à valider</a>
+    <a href="{{ path('app_administrateur_utilisateurs') }}" class="btn btn-primary">Liste des Utilisateurs</a>
+{% endblock %}

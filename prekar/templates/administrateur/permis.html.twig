@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Permis{% endblock %}
+
+{% block body %}
+    <h1>Permis à valider</h1>
+
+    {% for p in a %}
+        {% if p.etat == 'en attente' %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Numéro</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                            <td>{{ p.NumPermis }}</td> {# Adaptez selon vos propriétés #}
+                            <td>
+                                {#<a href="{{ path('', {'id': p.id}) }}">Modifier</a> #}
+                            </td>
+                        </tr>
+                </tbody>
+            </table>
+        {% endif %}
+    {% else %}
+        <h1>else Permis à valider</h1>
+    {% endfor %}
+
+{% endblock %}

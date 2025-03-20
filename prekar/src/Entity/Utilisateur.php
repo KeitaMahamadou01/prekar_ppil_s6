@@ -77,6 +77,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'utilisateur')]
     private Collection $avis;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $ban = false;
+
     public function __construct()
     {
         $this->nom_Administrateur = new ArrayCollection();
@@ -324,6 +327,18 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
                 $avi->setUtilisateur(null);
             }
         }
+
+        return $this;
+    }
+
+    public function isBan(): ?bool
+    {
+        return $this->ban;
+    }
+
+    public function setBan(?bool $ban): static
+    {
+        $this->ban = $ban;
 
         return $this;
     }
