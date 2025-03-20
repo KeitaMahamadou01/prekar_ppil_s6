@@ -5,27 +5,28 @@
 {% block body %}
     <h1>Permis à valider</h1>
 
-    {% for p in a %}
-        {% if p.etat == 'en attente' %}
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Numéro</th>
+                        <th>Numéro de permis</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
+                {% for p in a %}
+                    {% if p.etat == 'en attente' %}
                         <tr>
-                            <td>{{ p.NumPermis }}</td> {# Adaptez selon vos propriétés #}
+                            <td>{{ p.NumPermis }}</td>
                             <td>
-                                {#<a href="{{ path('', {'id': p.id}) }}">Modifier</a> #}
+                                <a href="{{ path('app_administrateur_permis_validation', {'id': p.id}) }}" class="btn btn-success">Valider le permis</a>
                             </td>
                         </tr>
+                    {% endif %}
+                {% else %}
+                    <tr>
+                        <td colspan="10">Aucune permis à valider.</td>
+                    </tr>
+                {% endfor %}
                 </tbody>
             </table>
-        {% endif %}
-    {% else %}
-        <h1>else Permis à valider</h1>
-    {% endfor %}
-
 {% endblock %}
