@@ -7,6 +7,13 @@
         <h1>Détails de l'offre de location</h1>
         <div>
             <h3>Prix de l'offre : {{ offre.prixMin }}</h3>
+            {% for photo in offre.idPhoto %}
+                <div>
+                    <img src="{{ asset('uploads/photos/' ~ photo.chemin ) }}" alt="Photo du véhicule" class="img-fluid" style="max-width: 300px;">
+                </div>
+            {% else %}
+                <p>Aucune photo disponible pour ce véhicule.</p>
+            {% endfor %}
             <h3>Disponibilités :</h3>
             <p>à partir du : {{ offre.debutDispo|date('d/m/Y') }}</p>
             <p>jusqu'au : {{ offre.finDispo|date('d/m/Y') }}</p>

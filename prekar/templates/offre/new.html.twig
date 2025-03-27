@@ -14,7 +14,6 @@
             {{ form_widget(form.Voiture) }}
             {% if form.Voiture.vars.value %}
                 {% set voiture = form.Voiture.vars.value %}
-                <p>Informations : Année {{ voiture.anneeModele ? voiture.anneeModele|date('Y') : 'N/A' }}, Kilométrage {{ voiture.kmActuel ?? 0 }} km</p>
                 <p id="prix-estime-container" style="display: block;">
                     Prix proposé (estimation) : <span id="prix-estime"></span> €/jour
                 </p>
