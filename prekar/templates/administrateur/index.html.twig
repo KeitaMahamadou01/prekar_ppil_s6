@@ -1,10 +1,129 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Administrateur{% endblock %}
+{% block title %}Tableau de bord - Administrateur{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .admin-wrapper {
+            min-height: 100vh;
+            background: #ffffff; /* Fond blanc uni */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .admin-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            text-align: center;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .admin-title {
+            color: #203a43;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .admin-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            margin: 0.5rem;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 198, 255, 0.5);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            .admin-title {
+                font-size: 2.2rem;
+            }
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+                display: block;
+                margin: 1rem auto;
+            }
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <h1>Administrateur</h1>
-
-    <a href="{{ path('app_administrateur_permis') }}" class="btn btn-primary">Liste des permis à valider</a>
-    <a href="{{ path('app_administrateur_utilisateurs') }}" class="btn btn-primary">Liste des Utilisateurs</a>
+    <div class="admin-wrapper">
+        <div class="admin-container">
+            <h1 class="admin-title">Administrateur</h1>
+            <a href="{{ path('app_administrateur_permis') }}" class="btn btn-primary">Liste des permis à valider</a>
+            <a href="{{ path('app_administrateur_utilisateurs') }}" class="btn btn-primary">Liste des utilisateurs</a>
+        </div>
+    </div>
 {% endblock %}

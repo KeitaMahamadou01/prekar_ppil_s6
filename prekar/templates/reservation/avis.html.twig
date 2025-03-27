@@ -2,25 +2,272 @@
 
 {% block title %}Laisser un avis{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .review-wrapper {
+            min-height: 100vh;
+            background: #ffffff; /* Fond blanc uni */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .review-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            position: relative;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .review-title {
+            color: #203a43;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .review-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #28a745 0%, #34c759 100%);
+            color: white;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .form-group:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #203a43;
+            margin-bottom: 0.75rem;
+            display: block;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background: #ecf0f3;
+            box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.4), inset 5px 5px 10px #d1d9e6;
+            outline: none;
+        }
+
+        /* Style pour le champ suspendue (radio buttons stylisés comme des cases) */
+        .radio-wrapper {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-label {
+            font-weight: 600;
+            color: #203a43;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .radio-input {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #ecf0f3;
+            border-radius: 6px;
+            box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .radio-input:checked {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+        }
+
+        .radio-input:checked::after {
+            content: '\2713'; /* Symbole de coche */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            border: none;
+            padding: 1.2rem 4rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 3rem auto 0;
+            box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-submit:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 198, 255, 0.7);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .review-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            .review-title {
+                font-size: 2.2rem;
+            }
+            .btn-submit {
+                padding: 1rem 3rem;
+            }
+            .radio-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
-    <div class="container">
-        <h1>Laisser un avis pour {{ user.nom }}</h1>
-        {% for message in app.flashes('error') %}
-            <div class="alert alert-danger">{{ message }}</div>
-        {% endfor %}
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success">{{ message }}</div>
-        {% endfor %}
-        {{ form_start(form) }}
-        <div class="form-group">
-            {{ form_label(form.avis) }}
-            {{ form_widget(form.avis) }}
+    <div class="review-wrapper">
+        <div class="review-container">
+            <h1 class="review-title">Laisser un avis pour {{ user.nom }}</h1>
+
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+
+            {{ form_start(form) }}
+            <div class="form-group">
+                {{ form_label(form.avis, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.avis, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.note, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.note, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            {# Rendu personnalisé pour le champ suspendue (si présent) #}
+            {% if form.suspendue is defined %}
+                <div class="form-group">
+                    {{ form_label(form.suspendue, 'Suspendue', {'label_attr': {'class': 'form-label'}}) }}
+                    <div class="radio-wrapper">
+                        {% for child in form.suspendue %}
+                            <div class="radio-option">
+                                {{ form_widget(child, {'attr': {'class': 'radio-input'}}) }}
+                                <span class="radio-label">{{ child.vars.label }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            {# Inclure le champ _token manuellement mais le cacher visuellement #}
+            {{ form_widget(form._token, {'attr': {'style': 'display: none;'}}) }}
+
+            <button type="submit" class="btn-submit">Envoyer l'avis</button>
+            {{ form_end(form, {'render_rest': false}) }}
         </div>
-        <div class="form-group">
-            {{ form_label(form.note) }}
-            {{ form_widget(form.note) }}
-        </div>
-        <button type="submit" class="btn btn-primary">Envoyer l'avis</button>
-        {{ form_end(form) }}
     </div>
 {% endblock %}
