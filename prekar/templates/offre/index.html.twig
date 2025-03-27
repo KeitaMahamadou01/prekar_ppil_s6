@@ -199,6 +199,11 @@
                         {{ offre.Voiture ? offre.Voiture.marque ~ ' ' ~ offre.Voiture.modele : 'Véhicule non spécifié' }}
                     </div>
                     <div class="offer-body">
+                        {% for photo in offre.idPhoto %}
+                            <div>
+                                <img src="{{ asset('uploads/photos/' ~ photo.chemin ) }}" alt="Photo du véhicule" class="img-fluid" style="max-width: 300px;">
+                            </div>
+                        {% endfor %}
                         <div class="offer-price">{{ offre.prixMin }} €</div>
                         <div class="offer-info">
                             <span>Début:</span> {{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'N/A' }}
