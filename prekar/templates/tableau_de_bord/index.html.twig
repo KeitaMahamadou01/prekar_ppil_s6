@@ -54,58 +54,62 @@
         </div>
         <h3>Mes Réservations :</h3>
         <div class="container">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Offre</th>
-                        <th>Prix</th>
-                        <th>Date début</th>
-                        <th>Date fin</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for location in reservations %}
+            {% if reservations is not empty %}
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td>{{ location.id }}</td>
-                            <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
-                            <td>{{ location.tarif }}</td>
-                            <td>{{ location.dateDebut|date('d/m/Y') }}</td>
-                            <td>{{ location.dateFin|date('d/m/Y') }}</td>
-                            <td>
-                                <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
-                                    <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
-                                </form>
-                            </td>
+                            <th>ID</th>
+                            <th>Offre</th>
+                            <th>Prix</th>
+                            <th>Date début</th>
+                            <th>Date fin</th>
                         </tr>
-                    {% else %}
-                        <tr><td colspan="5">Aucune réservation.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for location in reservations %}
+                            <tr>
+                                <td>{{ location.id }}</td>
+                                <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
+                                <td>{{ location.tarif }}</td>
+                                <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                                <td>
+                                    <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
+                                        <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aucune réservation</p>
+            {% endif %}
         </div>
 
         <h3>Mes Avis :</h3>
         <div class="container">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Avis</th>
-                        <th>Note</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for av in avis %}
+            {% if avis is  not empty %}
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td>{{ av.avis }}</td>
-                            <td>{{ av.note }}</td>
+                            <th>Avis</th>
+                            <th>Note</th>
                         </tr>
-                    {% else %}
-                        <tr><td colspan="5">Aucun Avis.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for av in avis %}
+                            <tr>
+                                <td>{{ av.avis }}</td>
+                                <td>{{ av.note }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aucun Avis</p>
+            {% endif %}
         </div>
 
     {% elseif isLoueur %}
@@ -116,40 +120,40 @@
         <div class="container">
             <br>
             <h3>Mes Voitures :</h3>
-            <table class="table">
-                <thead>
-                <tr>
-                    <th>Marque</th>
-                    <th>Modèle</th>
-                    <th>Immatriculation</th>
-                    <th>Année mise en service</th>
-                    <th>Nombres de Places</th>
-                    <th>Volume du Coffre</th>
-                    <th>Type Carburant</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% for voiture in voitures %}
+            {% if voitures is not empty %}
+                <table class="table">
+                    <thead>
                     <tr>
-                        <td>{{ voiture.marque ? voiture.marque : '' }}</td>
-                        <td>{{ voiture.modele ? voiture.modele}}</td>
-                        <td>{{ voiture.immatriculation ? voiture.immatriculation}}</td>
-                        <td>{{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('d/m/Y') : '' }}</td>
-                        <td>{{ voiture.nbPlaces}}</td>
-                        <td>{{ voiture.volumeCoffre }}</td>
-                        <td>{{ voiture.typeEssence }}</td>
-                        <td>
-                            <a class="btn btn-warning">Modifier</a>
-                        </td>
+                        <th>Marque</th>
+                        <th>Modèle</th>
+                        <th>Immatriculation</th>
+                        <th>Année mise en service</th>
+                        <th>Nombres de Places</th>
+                        <th>Volume du Coffre</th>
+                        <th>Type Carburant</th>
+                        <th>Actions</th>
                     </tr>
-                {% else %}
-                    <tr>
-                        <p>Vous n'avez pas encore enregistré de voitures.</p>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                    {% for voiture in voitures %}
+                        <tr>
+                            <td>{{ voiture.marque ? voiture.marque : '' }}</td>
+                            <td>{{ voiture.modele ? voiture.modele}}</td>
+                            <td>{{ voiture.immatriculation ? voiture.immatriculation}}</td>
+                            <td>{{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('d/m/Y') : '' }}</td>
+                            <td>{{ voiture.nbPlaces}}</td>
+                            <td>{{ voiture.volumeCoffre }}</td>
+                            <td>{{ voiture.typeEssence }}</td>
+                            <td>
+                                <a class="btn btn-warning">Modifier</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Vous n'avez pas encore enregistré de voitures.</p>
+            {% endif %}
         </div>
         <h3>Mes offres :</h3>
         <div class="container">
@@ -201,73 +205,74 @@
         </div>
         <h3>Mes locations :</h3>
         <div class="container">
-            <table class="table">
-                <thead>
-                <tr>
-                    <th>ID Location</th>
-                    <th>ID Offre</th>
-                    <th>Voiture</th>
-                    <th>Prix</th>
-                    <th>Date début</th>
-                    <th>Date fin</th>
-                    <th>Action</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% set found = false %}
-                {# On parcourt les voitures du loueur, puis pour chaque offre de location, on récupère ses locations #}
-                {% for voiture in voitures %}
-                    {% for offre in voiture.OffreDeLocations %}
-                        {% for location in offre.idLocation %}
-                            {% set found = true %}
-                            <tr>
-                                <td>{{ location.id }}</td>
-                                <td>{{ offre.id }}</td>
-                                <td>{{ voiture.marque }} - {{ voiture.modele }}</td>
-                                <td>{{ location.tarif }}</td>
-                                <td>{{ location.dateDebut|date('d/m/Y') }}</td>
-                                <td>{{ location.dateFin|date('d/m/Y') }}</td>
-                                <td>
-                                    {% if not location.litige %}
-                                        <div>
-                                            <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
-                                        </div>
-                                    {% endif %}
+            {% if voitures is not empty %}
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>ID Location</th>
+                        <th>ID Offre</th>
+                        <th>Voiture</th>
+                        <th>Prix</th>
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% set found = false %}
+                    {# On parcourt les voitures du loueur, puis pour chaque offre de location, on récupère ses locations #}
+                    {% for voiture in voitures %}
+                        {% for offre in voiture.OffreDeLocations %}
+                            {% for location in offre.idLocation %}
+                                {% set found = true %}
+                                <tr>
+                                    <td>{{ location.id }}</td>
+                                    <td>{{ offre.id }}</td>
+                                    <td>{{ voiture.marque }} - {{ voiture.modele }}</td>
+                                    <td>{{ location.tarif }}</td>
+                                    <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                    <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                                    <td>
+                                        {% if not location.litige %}
+                                            <div>
+                                                <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
+                                            </div>
+                                        {% endif %}
 
-                                </td>
-                            </tr>
+                                    </td>
+                                </tr>
+                            {% endfor %}
                         {% endfor %}
                     {% endfor %}
-                {% endfor %}
-                {% if not found %}
-                    <tr>
-                        <td colspan="6">Aucune location.</td>
-                    </tr>
-                {% endif %}
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aucune location.</p>
+            {% endif %}
         </div>
 
         <h3>Mes Avis :</h3>
         <div class="container">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Avis</th>
-                        <th>Note</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for av in avis %}
+            {% if avis is not empty %}
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td>{{ av.avis }}</td>
-                            <td>{{ av.note }}</td>
+                            <th>Avis</th>
+                            <th>Note</th>
                         </tr>
-                    {% else %}
-                        <tr><td colspan="5">Aucun Avis.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for av in avis %}
+                            <tr>
+                                <td>{{ av.avis }}</td>
+                                <td>{{ av.note }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aucun Avis.</p>
+            {% endif %}
         </div>
 
     {% endif %}  

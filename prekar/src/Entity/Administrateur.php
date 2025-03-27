@@ -37,22 +37,22 @@ class Administrateur extends Utilisateur
         return $this->permis;
     }
 
-    public function addPermi(Permis $permi): static
+    public function addPermis(Permis $permis): static
     {
-        if (!$this->permis->contains($permi)) {
-            $this->permis->add($permi);
-            $permi->setAdministrateur($this);
+        if (!$this->permis->contains($permis)) {
+            $this->permis->add($permis);
+            $permis->setAdministrateur($this);
         }
 
         return $this;
     }
 
-    public function removePermi(Permis $permi): static
+    public function removePermis(Permis $permis): static
     {
-        if ($this->permis->removeElement($permi)) {
+        if ($this->permis->removeElement($permis)) {
             // set the owning side to null (unless already changed)
-            if ($permi->getAdministrateur() === $this) {
-                $permi->setAdministrateur(null);
+            if ($permis->getAdministrateur() === $this) {
+                $permis->setAdministrateur(null);
             }
         }
 

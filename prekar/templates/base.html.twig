@@ -16,12 +16,22 @@
     <nav>
         <div class="logo">
             <h1>Prekar</h1>
-            <a href="{{ path('app_home_page') }}" class="home-link">Accueil</a>
+            {% if not is_granted('ROLE_ADMIN') and not is_granted('ROLE_JURISTE') %}
+                {% if app.user and not app.user.isBan%}
+                    <a href="{{ path('app_home_page') }}" class="home-link">Accueil</a>
+                {% else %}
+                    {% if not app.user %}
+                        <a href="{{ path('app_home_page') }}" class="home-link">Accueil</a>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
         </div>
         <ul class="auth-links">
             {% if app.user %}
-                <li><a href="{{ path('app_tableau_de_bord') }}">Tableau de Bord</a></li>
-                <li><a href="{{ path('app_page_profil_utilisateur') }}">Mon Profil</a></li>
+                {% if not app.user.isBan %}
+                    <li><a href="{{ path('app_tableau_de_bord') }}">Tableau de Bord</a></li>
+                    <li><a href="{{ path('app_page_profil_utilisateur') }}">Mon Profil</a></li>
+                {% endif %}
                 <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
             {% else %}
                 <li><a href="{{ path('app_login') }}">Connexion</a></li>
@@ -29,7 +39,7 @@
             {% endif %}
         </ul>
     </nav>
-    {% if app.user %}
+    {% if app.user and not app.user.isBan%}
         {% set permis = app.user.numPermis %}
         {% if permis is null %}
             <div class="alert alert-danger text-center">

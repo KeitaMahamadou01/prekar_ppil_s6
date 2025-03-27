@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Administrateur;
 use App\Entity\OffreDeLocation;
+use App\Entity\Photo;
 use App\Entity\Voiture;
 use App\Form\OffreDeLocationType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -78,10 +79,12 @@ final class OffreDeLocationController extends AbstractController
         ]);
     }
 
-
     #[Route('/offre/new', name: 'app_offre_create')]
-    public function new(UserPasswordHasherInterface $userPasswordHasher, Request $request, EntityManagerInterface $entityManager): Response
-    {
+    public function new(
+        UserPasswordHasherInterface $userPasswordHasher,
+        Request $request,
+        EntityManagerInterface $entityManager
+    ): Response {
         $offre = new OffreDeLocation();
 
         // Récupérer tous les administrateurs
@@ -93,23 +96,21 @@ final class OffreDeLocationController extends AbstractController
             $administrateur->setNomUtilisateur('admin_default')
                 ->setPrenom('Administrateur')
                 ->setEmail('admin@test.com')
-                ->setPassword($userPasswordHasher->hashPassword($administrateur, "testtest"))  // Assurez-vous que le mot de passe est bien haché
+                ->setPassword($userPasswordHasher->hashPassword($administrateur, "testtest"))
                 ->setRoles(['ROLE_ADMIN'])
                 ->setSexe('M')
                 ->setTelephone('0123456789');
             $entityManager->persist($administrateur);
             $entityManager->flush();
-            $administrateurs[] = $administrateur; // Ajoutez l'administrateur créé à la liste
+            $administrateurs[] = $administrateur;
         }
 
         // Sélectionner un administrateur aléatoirement
         $randomAdmin = $administrateurs[array_rand($administrateurs)];
-        $offre->setAdministrateur($randomAdmin); // Assigner l'administrateur aléatoire
-
+        $offre->setAdministrateur($randomAdmin);
 
         $form = $this->createForm(OffreDeLocationType::class, $offre);
         $form->handleRequest($request);
-
 
         if ($form->isSubmitted() && $form->isValid()) {
             // Valider et définir le prix final
@@ -126,10 +127,31 @@ final class OffreDeLocationController extends AbstractController
                 return $this->redirectToRoute('app_offre_create');
             }
 
-            $entityManager->persist($offre);
-            $entityManager->flush(); // Pas besoin de persist si l'entité existe déjà
+            // Gérer le fichier uploadé
+            $photoFile = $form->get('photo')->getData();
+            if ($photoFile) {
+                // Générer un nom unique pour le fichier
+                $newFilename = uniqid() . '.' . $photoFile->guessExtension();
 
-            return $this->redirectToRoute('app_offre_list'); // Rediriger vers la liste des offres
+                // Déplacer le fichier dans le répertoire public
+                $photoFile->move(
+                    $this->getParameter('photos_directory'), // Définir ce paramètre dans services.yaml
+                    $newFilename
+                );
+
+                // Créer une nouvelle entité Photo
+                $photo = new Photo();
+                $photo->setChemin($newFilename);
+                $photo->setIdOffreDeLocation($offre);
+
+                // Persister la photo
+                $entityManager->persist($photo);
+            }
+
+            $entityManager->persist($offre);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_offre_list');
         }
 
         return $this->render('offre/new.html.twig', [
