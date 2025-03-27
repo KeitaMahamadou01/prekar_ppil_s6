@@ -33,7 +33,11 @@ final class AdministrateurController extends AbstractController
     #[Route('/administrateur/utilisateurs', name: 'app_administrateur_utilisateurs')]
     public function utilisateurs(EntityManagerInterface $entityManager): Response
     {
-        $users = $entityManager->getRepository(Utilisateur::class)->findAll();
+        $allUsers = $entityManager->getRepository(Utilisateur::class)->findAll();
+        $users = array_filter($allUsers, function (Utilisateur $user) {
+            $roles = $user->getRoles();
+            return !in_array('ROLE_ADMIN', $roles) && !in_array('ROLE_JURISTE', $roles);
+        });
 
         return $this->render('administrateur/utilisateurs.html.twig', [
             'users' => $users,

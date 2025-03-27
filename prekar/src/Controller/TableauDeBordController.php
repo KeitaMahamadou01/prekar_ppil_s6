@@ -18,6 +18,9 @@ final class TableauDeBordController extends AbstractController
     public function index(Security $security, EntityManagerInterface $entityManage): Response
     {
         $user = $this->getUser();
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_administrateur');
+        }
         if($user instanceof Emprunteur){
             return $this->render('tableau_de_bord/index.html.twig', [
                 'user' => $user,
