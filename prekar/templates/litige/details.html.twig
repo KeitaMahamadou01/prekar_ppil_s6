@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Signaler un litige{% endblock %}
+
+{% block body %}
+    <h1>Détail d'un litige</h1>
+
+    <h2>Explication du litige</h2>
+
+    {{ details }}
+
+    {% if loueur is not null %}
+        <h2>Contact Loueur</h2>
+        <p><strong>Email:</strong> {{ loueur.email }}</p>
+        <p><strong>Téléphone:</strong> {{ loueur.telephone }}</p>
+        <p><strong>Adresse:</strong> {{ loueur.adresse }}</p>
+        <p><strong>Rôle(s):</strong> {{ loueur.roles|join(', ') }}</p>
+    {% endif %}
+
+    {% if emprunteur is not null %}
+        <h2>Contact Emprunteur</h2>
+        <p><strong>Email:</strong> {{ emprunteur.email }}</p>
+        <p><strong>Téléphone:</strong> {{ emprunteur.telephone }}</p>
+        <p><strong>Adresse:</strong> {{ emprunteur.adresse }}</p>
+        <p><strong>Rôle(s):</strong> {{ emprunteur.roles|join(', ') }}</p>
+    {% endif %}
+
+{% endblock %}

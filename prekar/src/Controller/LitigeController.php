@@ -6,6 +6,7 @@ use App\Entity\Avis;
 use App\Entity\Juriste;
 use App\Entity\Litige;
 use App\Entity\Location;
+use App\Entity\Utilisateur;
 use App\Form\AvisType;
 use App\Form\LitigeType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -38,6 +39,7 @@ final class LitigeController extends AbstractController
 
         // Création de l'entité Litige et génération du formulaire
         $litige = new Litige();
+        $litige->setLocation($location);
         $form = $this->createForm(LitigeType::class, $litige);
         $form->handleRequest($request);
 
@@ -66,6 +68,53 @@ final class LitigeController extends AbstractController
 
         return $this->render('litige/signaler.html.twig', [
             'form' => $form->createView(),
+        ]);
+    }
+    #[Route('/reservation/litige/detail/{id}', name: 'app_litige_details', methods: ['GET', 'POST'])]
+    public function detailsLitige(int $id, EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $litige = $entityManager->getRepository(Litige::class)->find($id);
+        $user = $this->getUser();
+        $location=$litige->getLocation();
+        if (!$litige || !$location) {
+            throw $this->createNotFoundException("Litige ou location introuvable.");
+        }
+        $offre = $location->getIdOffreDeLocation();
+        if (!$offre) {
+            throw $this->createNotFoundException("Offre de location introuvable.");
+        }
+        $voiture = $offre->getVoiture();
+        if (!$voiture) {
+            throw $this->createNotFoundException("Voiture introuvable.");
+        }
+        $loueur = $voiture->getNomUtilisateur();
+        //$loueurUser=$entityManager->getRepository(Utilisateur::class)->find($loueur->getId());
+        $emprunteur=$location->getNomUtilisateur();
+        //$loueur = $entityManager->getRepository(Utilisateur::class)->find($loueur);
+        //$emprunteur = $entityManager->getRepository(Utilisateur::class)->find($emprunteur);
+
+        return $this->render('litige/details.html.twig', [
+            'loueur' => $loueur,
+            'emprunteur' => $emprunteur,
+            'details' => $litige->getTexteExplicatif(),
+        ]);
+    }
+    #[Route('/reservation/litige/valider/{id}', name: 'app_litige_Valider', methods: ['GET', 'POST'])]
+    public function validerLitige(int $id, EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $litigev = $entityManager->getRepository(Litige::class)->find($id);
+        $litigev->setRegler(true);
+        $entityManager->persist($litigev);
+        $entityManager->flush();
+        $litiges = $entityManager->getRepository(Litige::class)->findAll();
+        $litigesEnCours = [];
+        foreach ($litiges as $litige) {
+            if (!$litige->isRegler()) {
+                $litigesEnCours[] = $litige;
+            }
+        }
+        return $this->render('juriste/encours.html.twig', [
+            'litiges' => $litigesEnCours,
         ]);
     }
 }

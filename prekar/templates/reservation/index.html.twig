@@ -2,14 +2,158 @@
 
 {% block title %}Mes Réservations{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .reservations-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .reservations-title {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .no-reservations {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 2rem;
+            font-style: italic;
+            font-size: 1.2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .reservations-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .reservations-table thead {
+            background: #3498db;
+            color: white;
+        }
+
+        .reservations-table th {
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reservations-table tbody tr {
+            background: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .reservations-table tbody tr:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .reservations-table td {
+            padding: 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .reservations-table td:first-child {
+            border-radius: 15px 0 0 15px;
+        }
+
+        .reservations-table td:last-child {
+            border-radius: 0 15px 15px 0;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin: 0.2rem;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            border: none;
+            color: white;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            border: none;
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .reservations-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .reservations-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .reservations-table th,
+            .reservations-table td {
+                min-width: 150px;
+            }
+
+            .reservations-table td {
+                padding: 1rem;
+            }
+
+            .btn-action {
+                display: block;
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
-    <div class="container">
-        <h1>Mes Réservations</h1>
+    <div class="reservations-container">
+        <h1 class="reservations-title">Mes Réservations</h1>
 
         {% if locations is empty %}
-            <p>Aucune réservation.</p>
+            <p class="no-reservations">Aucune réservation.</p>
         {% else %}
-            <table class="table">
+            <table class="reservations-table">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -24,30 +168,22 @@
                 {% for location in locations %}
                     <tr>
                         <td>{{ location.id }}</td>
-                        <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
-                        <td>{{ location.tarif }}</td>
+                        <td>{{ location.idOffreDeLocation.Voiture.marque }}</td>
+                        <td>{{ location.tarif }} €</td>
                         <td>{{ location.idOffreDeLocation.debutDispo|date('d/m/Y') }}</td>
                         <td>{{ location.idOffreDeLocation.finDispo|date('d/m/Y') }}</td>
                         <td>
-
                             <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
-                                <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
+                                <button type="submit" class="btn-action btn-danger">Mettre fin</button>
                             </form>
-                        </td>
-                        <td>
                             <form action="{{ path('reservation_delete', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la suppression ?');">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
-                                <button type="submit" class="btn btn-danger">Supprimer</button>
+                                <button type="submit" class="btn-action btn-danger">Supprimer</button>
                             </form>
-                        </td>
-                        <td>
                             {% if not location.litige %}
-                                <div>
-                                    <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-success">Signaler un litige</a>
-                                </div>
+                                <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn-action btn-success">Signaler un litige</a>
                             {% endif %}
-
                         </td>
                     </tr>
                 {% endfor %}

@@ -2,30 +2,169 @@
 
 {% block title %}Liste des offres de location{% endblock %}
 
-{% block body %}
-    <div class="container">
-        <h1>Liste des offres de location</h1>
+{% block stylesheets %}
+    <style>
+        .offers-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            animation: fadeIn 0.5s ease-in;
+        }
 
-        <form method="get" class="mb-4">
+        .offers-title {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-form {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-form .form-control {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 0.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-form .form-control:focus {
+            border-color: #3498db;
+            box-shadow: none;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .offer-header {
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .offer-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .offer-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .offer-info {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        .offer-info span {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-right: 0.5rem;
+        }
+
+        .offer-actions {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .no-offers {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 2rem;
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .offers-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-form .col-md-3 {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="offers-container">
+        <h1 class="offers-title">Liste des offres de location</h1>
+
+        <form method="get" class="filter-form">
             <div class="row">
                 <div class="col-md-3">
                     <label for="dateDebut">Date de début</label>
-                    <input type="date" name="dateDebut" id="dateDebut" class="form-control" 
+                    <input type="date" name="dateDebut" id="dateDebut" class="form-control"
                            value="{{ app.request.query.get('dateDebut') }}">
                 </div>
                 <div class="col-md-3">
                     <label for="dateFin">Date de fin</label>
-                    <input type="date" name="dateFin" id="dateFin" class="form-control" 
+                    <input type="date" name="dateFin" id="dateFin" class="form-control"
                            value="{{ app.request.query.get('dateFin') }}">
                 </div>
                 <div class="col-md-3">
                     <label for="prixMin">Prix minimum</label>
-                    <input type="number" name="prixMin" id="prixMin" class="form-control" 
+                    <input type="number" name="prixMin" id="prixMin" class="form-control"
                            value="{{ app.request.query.get('prixMin') }}" step="0.01">
                 </div>
                 <div class="col-md-3">
                     <label for="prixMax">Prix maximum</label>
-                    <input type="number" name="prixMax" id="prixMax" class="form-control" 
+                    <input type="number" name="prixMax" id="prixMax" class="form-control"
                            value="{{ app.request.query.get('prixMax') }}" step="0.01">
                 </div>
                 <div class="col-md-3">
@@ -47,54 +186,50 @@
                     </select>
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary mt-3">Rechercher</button>
-            <a href="{{ path('app_offre_list') }}" class="btn btn-secondary mt-3">Réinitialiser</a>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+                <a href="{{ path('app_offre_list') }}" class="btn btn-secondary">Réinitialiser</a>
+            </div>
         </form>
 
-        <table class="table">
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Voiture</th>
-                <th>Début disponibilité</th>
-                <th>Fin disponibilité</th>
-                <th>Prix minimum</th>
-                <th>Suspension</th>
-                <th>Garage</th>
-                <th>Livraison</th>
-                <th>Administrateur</th>
-                <th>Actions</th> <!-- Ajouter une colonne pour les actions -->
-            </tr>
-            </thead>
-            <tbody>
+        <div class="offers-grid">
             {% for offre in offres %}
-                <tr>
-                    <td>{{ offre.id }}</td>
-                    <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
-                    <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
-                    <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
-                    <td>{{ offre.prixMin }}</td>
-                    <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
-                    <td>{{ offre.garage }}</td>
-                    <td>{{ offre.livraison }}</td>
-
-                    <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
-                    <td>
-    {% if not isLoueur %}
-                        <a href="{{ path('add_favorite', {'id': offre.id}) }}" class="btn btn-success">Ajouter aux favoris</a>
-                        <a href="{{ path('reservation_new', {'id': offre.id}) }}" class="btn btn-primary">Réserver</a>
-    {% endif %}
-                        <a href="{{ path('app_offre_details', {'id': offre.id}) }}" class="btn btn-success">Détails</a>
-
-
-                    </td>
-                </tr>
+                <div class="offer-card">
+                    <div class="offer-header">
+                        {{ offre.Voiture ? offre.Voiture.marque ~ ' ' ~ offre.Voiture.modele : 'Véhicule non spécifié' }}
+                    </div>
+                    <div class="offer-body">
+                        <div class="offer-price">{{ offre.prixMin }} €</div>
+                        <div class="offer-info">
+                            <span>Début:</span> {{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'N/A' }}
+                        </div>
+                        <div class="offer-info">
+                            <span>Fin:</span> {{ offre.finDispo ? offre.finDispo|date('d/m/Y') : 'N/A' }}
+                        </div>
+                        <div class="offer-info">
+                            <span>Garage:</span> {{ offre.garage }}
+                        </div>
+                        <div class="offer-info">
+                            <span>Livraison:</span> {{ offre.livraison ?: 'Non' }}
+                        </div>
+                        <div class="offer-info">
+                            <span>Statut:</span> {{ offre.suspendue ? 'Suspendue' : 'Active' }}
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        {% if not isLoueur %}
+                            <a href="{{ path('add_favorite', {'id': offre.id}) }}"
+                               class="btn btn-success btn-action">Favoris</a>
+                            <a href="{{ path('reservation_new', {'id': offre.id}) }}"
+                               class="btn btn-primary btn-action">Réserver</a>
+                        {% endif %}
+                        <a href="{{ path('app_offre_details', {'id': offre.id}) }}"
+                           class="btn btn-info btn-action">Détails</a>
+                    </div>
+                </div>
             {% else %}
-                <tr>
-                    <td colspan="10">Aucune offre disponible.</td>
-                </tr>
+                <div class="no-offers">Aucune offre disponible.</div>
             {% endfor %}
-            </tbody>
-        </table>
+        </div>
     </div>
 {% endblock %}
