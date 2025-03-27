@@ -8,6 +8,8 @@ use App\Entity\OffreDeLocation;
 use App\Entity\Voiture;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -23,7 +25,15 @@ class OffreDeLocationType extends AbstractType
             ->add('finDispo', null, [
                 'widget' => 'single_text',
             ])
-            ->add('suspendue')
+            ->add('suspendue', ChoiceType::class, [
+                'label' => 'Suspendue',
+                'choices' => [
+                    'Vrai' => true,
+                    'Faux' => false,
+                ],
+                'expanded' => true, // Rendre comme des boutons radio (ou cases à cocher si multiple=true)
+                'multiple' => false,
+            ])
             ->add('garage')
             ->add('livraison')
             ->add('Voiture', EntityType::class, [

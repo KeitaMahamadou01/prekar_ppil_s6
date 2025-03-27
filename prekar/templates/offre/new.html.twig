@@ -2,66 +2,348 @@
 
 {% block title %}Créer une offre de location{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .offer-creation-wrapper {
+            min-height: 100vh;
+            background: #ffffff; /* Fond blanc uni */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .offer-creation-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            position: relative;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .offer-creation-title {
+            color: #203a43;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .offer-creation-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .form-group:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #203a43;
+            margin-bottom: 0.75rem;
+            display: block;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background: #ecf0f3;
+            box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.4), inset 5px 5px 10px #d1d9e6;
+            outline: none;
+        }
+
+        .car-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards 0.2s;
+        }
+
+        .price-estimate {
+            margin-top: 1rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+            transform: scale(0.9);
+            animation: popIn 0.5s ease forwards 0.4s;
+        }
+
+        .price-estimate span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Style pour le champ suspendue (radio buttons stylisés comme des cases) */
+        .radio-wrapper {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-label {
+            font-weight: 600;
+            color: #203a43;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .radio-input {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #ecf0f3;
+            border-radius: 6px;
+            box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .radio-input:checked {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+        }
+
+        .radio-input:checked::after {
+            content: '\2713'; /* Symbole de coche */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            border: none;
+            padding: 1.2rem 4rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 3rem auto 0;
+            box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-submit:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 198, 255, 0.7);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .offer-creation-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            .offer-creation-title {
+                font-size: 2.2rem;
+            }
+            .btn-submit {
+                padding: 1rem 3rem;
+            }
+            .radio-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
-    <div class="container">
-        <h1>Créer une offre de location</h1>
-        {% for message in app.flashes('error') %}
-            <div class="alert alert-danger">{{ message }}</div>
-        {% endfor %}
-        {{ form_start(form) }}
-        <div class="form-group">
-            {{ form_label(form.Voiture) }}
-            {{ form_widget(form.Voiture) }}
-            {% if form.Voiture.vars.value %}
-                {% set voiture = form.Voiture.vars.value %}
-                <p>Informations : Année {{ voiture.anneeModele ? voiture.anneeModele|date('Y') : 'N/A' }}, Kilométrage {{ voiture.kmActuel ?? 0 }} km</p>
-                <p id="prix-estime-container" style="display: block;">
-                    Prix proposé (estimation) : <span id="prix-estime"></span> €/jour
-                </p>
-            {% else %}
-                <p id="prix-estime-container" style="display: none;">
-                    Prix proposé (estimation) : <span id="prix-estime">Non calculé</span> €/jour
-                </p>
-            {% endif %}
+    <div class="offer-creation-wrapper">
+        <div class="offer-creation-container">
+            <h1 class="offer-creation-title">Créer une offre</h1>
+
+            {{ form_start(form) }}
+            <div class="form-group">
+                {{ form_label(form.Voiture, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.Voiture, {'attr': {'class': 'form-control'}}) }}
+
+                {% if form.Voiture.vars.value %}
+                    {% set voiture = form.Voiture.vars.value %}
+                    <div class="car-info">
+                        Année: {{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('Y') : 'N/A' }} |
+                        Kilométrage: {{ voiture.kmActuel ?? 0 }} km
+                    </div>
+                    <div class="price-estimate" id="prix-estime-container">
+                        Estimation : <span id="prix-estime"></span> €/jour
+                    </div>
+                {% else %}
+                    <div class="price-estimate" id="prix-estime-container" style="display: none;">
+                        Estimation : <span id="prix-estime">Non calculé</span> €/jour
+                    </div>
+                {% endif %}
+            </div>
+
+            {% for field in form|filter(field => field.vars.name != 'Voiture' and field.vars.name != '_token' and field.vars.name != 'suspendue') %}
+                <div class="form-group">
+                    {{ form_label(field, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                </div>
+            {% endfor %}
+
+            {# Rendu personnalisé pour le champ suspendue #}
+            <div class="form-group">
+                {{ form_label(form.suspendue, 'Suspendue', {'label_attr': {'class': 'form-label'}}) }}
+                <div class="radio-wrapper">
+                    {% for child in form.suspendue %}
+                        <div class="radio-option">
+                            {{ form_widget(child, {'attr': {'class': 'radio-input'}}) }}
+                            <span class="radio-label">{{ child.vars.label }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# Inclure le champ _token manuellement mais le cacher visuellement #}
+            {{ form_widget(form._token, {'attr': {'style': 'display: none;'}}) }}
+
+            <button type="submit" class="btn-submit">Créer</button>
+            {{ form_end(form, {'render_rest': false}) }}
         </div>
-        {# Rendre les autres champs du formulaire (comme prixFinal) #}
-        {{ form_rest(form) }}
-        <button type="submit" class="btn btn-success">Créer</button>
-        {{ form_end(form) }}
     </div>
 
     <script>
-        document.getElementById('offre_de_location_Voiture').addEventListener('change', function() {
-            const select = this;
-            const prixEstimeContainer = document.getElementById('prix-estime-container');
-            const prixEstime = document.getElementById('prix-estime');
-            const voiture = select.value;
+        const voitureSelect = document.getElementById('{{ form.Voiture.vars.id }}');
+        const prixEstimeContainer = document.getElementById('prix-estime-container');
+        const prixEstime = document.getElementById('prix-estime');
 
-            if (voiture) {
-                fetch(`/offre/estimate-prix/${voiture}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        prixEstimeContainer.style.display = 'block';
-                        prixEstime.textContent = data.prix; // Mettre à jour uniquement la valeur du prix
+        function updatePrixEstime(voitureId) {
+            if (voitureId) {
+                prixEstimeContainer.style.opacity = '0';
+                prixEstimeContainer.style.transform = 'scale(0.9)';
+                fetch(`/offre/estimate-prix/${voitureId}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Erreur réseau');
+                        return response.json();
                     })
-                    .catch(error => console.error('Erreur:', error));
+                    .then(data => {
+                        prixEstime.textContent = data.prix || 'Non disponible';
+                        prixEstimeContainer.style.display = 'block';
+                        setTimeout(() => {
+                            prixEstimeContainer.style.opacity = '1';
+                            prixEstimeContainer.style.transform = 'scale(1)';
+                        }, 10);
+                    })
+                    .catch(error => {
+                        console.error('Erreur:', error);
+                        prixEstime.textContent = 'Erreur';
+                        prixEstimeContainer.style.display = 'block';
+                        prixEstimeContainer.style.opacity = '1';
+                    });
             } else {
-                prixEstimeContainer.style.display = 'none';
+                prixEstimeContainer.style.opacity = '0';
+                setTimeout(() => {
+                    prixEstimeContainer.style.display = 'none';
+                }, 300);
             }
+        }
+
+        voitureSelect.addEventListener('change', function() {
+            updatePrixEstime(this.value);
         });
 
-        // Initialisation si une voiture est pré-sélectionnée
-        const initialVoiture = document.getElementById('offre_de_location_Voiture').value;
+        const initialVoiture = voitureSelect.value;
         if (initialVoiture) {
-            fetch(`/offre/estimate-prix/${initialVoiture}`)
-                .then(response => response.json())
-                .then(data => {
-                    const prixEstimeContainer = document.getElementById('prix-estime-container');
-                    const prixEstime = document.getElementById('prix-estime');
-                    prixEstimeContainer.style.display = 'block';
-                    prixEstime.textContent = data.prix; // Mettre à jour uniquement la valeur du prix
-                })
-                .catch(error => console.error('Erreur:', error));
+            updatePrixEstime(initialVoiture);
         }
     </script>
 {% endblock %}

@@ -2,13 +2,132 @@
 
 {% block title %}Profil de l'Utilisateur{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .profile-wrapper {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            position: relative;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .profile-title {
+            color: #203a43;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .profile-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .profile-info {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .profile-info:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-info p {
+            margin: 1rem 0;
+            font-size: 1.2rem;
+            color: #203a43;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f3;
+        }
+
+        .profile-info p:last-child {
+            border-bottom: none;
+        }
+
+        .profile-info strong {
+            font-weight: 700;
+            color: #0072ff;
+            min-width: 120px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .profile-title {
+                font-size: 2rem;
+            }
+
+            .profile-info p {
+                font-size: 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .profile-info strong {
+                min-width: auto;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
+    <div class="profile-wrapper">
+        <div class="profile-container">
+            <h1 class="profile-title">Profil de {{ utilisateur.nom }}</h1>
 
-<h1>Profil de {{ utilisateur.nom }}</h1>
-
-<p><strong>Email:</strong> {{ utilisateur.email }}</p>
-<p><strong>Téléphone:</strong> {{ utilisateur.telephone }}</p>
-<p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
-<p><strong>Rôle(s):</strong> {{ utilisateur.roles|join(', ') }}</p>
-
+            <div class="profile-info">
+                <p><strong>Email:</strong> {{ utilisateur.email }}</p>
+                <p><strong>Téléphone:</strong> {{ utilisateur.telephone }}</p>
+                <p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
+                <p><strong>Rôle(s):</strong> {{ utilisateur.roles|join(', ') }}</p>
+            </div>
+        </div>
+    </div>
 {% endblock %}
