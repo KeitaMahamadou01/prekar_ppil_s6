@@ -117,6 +117,13 @@
         <div class="offer-section">
             <h2 class="section-title">Informations de l'offre</h2>
             <div class="info-item">
+                {% for photo in offre.idPhoto %}
+                    <div>
+                        <img src="{{ asset('uploads/photos/' ~ photo.chemin ) }}" alt="Photo du véhicule" class="img-fluid" style="max-width: 300px;">
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="info-item">
                 <span class="info-label">Prix minimum :</span>
                 <span class="info-value price-highlight">{{ offre.prixMin }} €</span>
             </div>

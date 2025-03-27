@@ -21,6 +21,9 @@ final class TableauDeBordController extends AbstractController
         if ($this->isGranted('ROLE_ADMIN')) {
             return $this->redirectToRoute('app_administrateur');
         }
+        if ($this->isGranted('ROLE_JURISTE')) {
+            return $this->redirectToRoute('app_juriste');
+        }
         if($user instanceof Emprunteur){
             return $this->render('tableau_de_bord/index.html.twig', [
                 'user' => $user,
