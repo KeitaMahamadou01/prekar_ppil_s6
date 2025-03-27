@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs{% endblock %}
+
+{% block body %}
+    <h1>Liste des Utilisateurs</h1>
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Bannis</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+                <tr>
+                    <td>{{ user.nom}}</td>
+                    <td>{{ user.ban ? 'oui' : 'non'}}</td>
+                    <td>
+                        {% if user.ban %}
+                            <a href="{{ path('app_administrateur_utilisateurs_deban', {'id': user.id}) }}" class="btn btn-success">Débannir</a>
+                        {% else %}
+                            <a href="{{ path('app_administrateur_utilisateurs_ban', {'id': user.id}) }}" class="btn btn-success">Bannir</a>
+                        {% endif %}
+                    </td>
+                </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">Aucune Utilisateur.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

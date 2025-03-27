@@ -8,9 +8,11 @@ use App\Entity\OffreDeLocation;
 use App\Entity\Voiture;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class OffreDeLocationType extends AbstractType
 {
@@ -30,7 +32,7 @@ class OffreDeLocationType extends AbstractType
                 'class' => Voiture::class,
                 'choice_label' => function (Voiture $voiture) {
                     $annee = $voiture->getAnneeMiseEnService() ? $voiture->getAnneeMiseEnService()->format('Y') : 'N/A';
-                    return sprintf('%d - Marque: %s, Modèle: %s,Année: %s, Km: %d', $voiture->getId(), $voiture->getMarque(), $voiture->getModele(), $annee, $voiture->getKilometrage() ?? 0);
+                    return sprintf('%d - Marque: %s, Modèle: %s, Année: %s, Km: %d', $voiture->getId(), $voiture->getMarque(), $voiture->getModele(), $annee, $voiture->getKilometrage() ?? 0);
                 },
                 'placeholder' => 'Sélectionner une voiture',
                 'required' => true,
@@ -39,9 +41,19 @@ class OffreDeLocationType extends AbstractType
                 'required' => false,
                 'label' => 'Prix (minimum 20 €)',
                 'attr' => ['min' => 20, 'step' => 0.01],
+            ])
+            ->add('photo', FileType::class, [
+                'label' => 'Photo de l\'offre (JPG, PNG, max 5 Mo)',
+                'mapped' => false, // Ne pas mapper directement à une propriété de OffreDeLocation
+                'required' => false, // Rendre facultatif
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5M',
+                        'mimeTypes' => ['image/jpeg', 'image/png'],
+                        'mimeTypesMessage' => 'Veuillez uploader une image valide (JPG ou PNG)',
+                    ]),
+                ],
             ]);
-
-        ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -1,5 +1,6 @@
 parameters:
     permis_upload_directory: '%kernel.project_dir%/public/uploads/permis'
+    photos_directory: '%kernel.project_dir%/public/uploads/photos'
 
 services:
     _defaults:
