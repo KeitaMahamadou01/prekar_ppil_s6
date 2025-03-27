@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\Emprunteur;
+use App\Entity\Loueur;
 use App\Entity\OffreDeLocation;
 use App\Entity\Permis;
 use App\Entity\Utilisateur;
@@ -48,6 +50,24 @@ final class AdministrateurController extends AbstractController
     public function ban(Utilisateur $user, EntityManagerInterface $entityManager): RedirectResponse
     {
         $user->setBan(true);
+
+        if ($user instanceof Emprunteur) {
+            foreach($user->getIdLocation() as $reservation) {
+                $entityManager->remove($reservation);
+            }
+            foreach($user->getIdOffreDeLocation() as $offre) {
+                $entityManager->remove($offre);
+            }
+            foreach($user->getFavoris() as $favori) {
+                $entityManager->remove($favori);
+            }
+        }
+
+        if ($user instanceof Loueur) {
+            foreach($user->getIdVoiture() as $voiture) {
+                $entityManager->remove($voiture);
+            }
+        }
 
         $entityManager->persist($user);
         $entityManager->flush();

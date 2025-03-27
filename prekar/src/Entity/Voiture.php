@@ -47,7 +47,7 @@ class Voiture
     /**
      * @var Collection<int, OffreDeLocation>
      */
-    #[ORM\OneToMany(targetEntity: OffreDeLocation::class, mappedBy: 'voiture')]
+    #[ORM\OneToMany(targetEntity: OffreDeLocation::class, mappedBy: 'voiture', cascade: ['remove'])]
     private Collection $OffreDeLocations;
 
     public function __construct()
