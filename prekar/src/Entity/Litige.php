@@ -23,6 +23,9 @@ class Litige
     #[ORM\ManyToOne(inversedBy: 'litiges')]
     private ?Location $location = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $regler = null;
+
     public function __construct()
     {
 
@@ -63,6 +66,18 @@ class Litige
     public function setTexteExplicatif(?string $texteExplicatif): self
     {
         $this->texteExplicatif = $texteExplicatif;
+        return $this;
+    }
+
+    public function isRegler(): ?bool
+    {
+        return $this->regler;
+    }
+
+    public function setRegler(?bool $regler): static
+    {
+        $this->regler = $regler;
+
         return $this;
     }
 }
