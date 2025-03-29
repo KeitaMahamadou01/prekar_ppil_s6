@@ -40,19 +40,21 @@
         </ul>
     </nav>
     {% if app.user and not app.user.isBan%}
-        {% set permis = app.user.numPermis %}
-        {% if permis is null %}
-            <div class="alert alert-danger text-center">
-                Votre permis n'est pas authentifié. <a href="{{ path('app_permis_upload') }}">Authentifier maintenant</a>
-            </div>
-        {% elseif permis.etat == 'en attente' %}
-            <div class="alert alert-warning text-center">
-                Votre permis est en cours de validation.
-            </div>
-        {% elseif permis.etat == 'refuse' %}
-            <div class="alert alert-danger text-center">
-                Votre permis n'a pas été validé. Veuillez réessayer.
-            </div>
+        {% if not is_granted('ROLE_ADMIN') and not is_granted('ROLE_JURISTE') %}
+            {% set permis = app.user.numPermis %}
+            {% if permis is null %}
+                <div class="alert alert-danger text-center">
+                    Votre permis n'est pas authentifié. <a href="{{ path('app_permis_upload') }}">Authentifier maintenant</a>
+                </div>
+            {% elseif permis.etat == 'en attente' %}
+                <div class="alert alert-warning text-center">
+                    Votre permis est en cours de validation.
+                </div>
+            {% elseif permis.etat == 'refuse' %}
+                <div class="alert alert-danger text-center">
+                    Votre permis n'a pas été validé. Veuillez réessayer.
+                </div>
+            {% endif %}
         {% endif %}
     {% endif %}
 </header>
