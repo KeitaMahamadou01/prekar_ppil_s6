@@ -70,7 +70,7 @@ final class LitigeController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-    #[Route('/reservation/litige/detail/{id}', name: 'app_litige_details', methods: ['GET', 'POST'])]
+    #[Route('/litige/detail/{id}', name: 'app_litige_details', methods: ['GET', 'POST'])]
     public function detailsLitige(int $id, EntityManagerInterface $entityManager, Request $request): Response
     {
         $litige = $entityManager->getRepository(Litige::class)->find($id);

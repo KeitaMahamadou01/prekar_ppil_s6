@@ -2,281 +2,475 @@
 
 {% block title %}Tableau De Bord!{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .dashboard-wrapper {
+            min-height: 100vh;
+            background: #ffffff; /* Fond blanc uni */
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .dashboard-title {
+            color: #203a43;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .dashboard-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .section-title {
+            color: #203a43;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .table-container {
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+        }
+
+        .table th, .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table th {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .no-data {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 2rem;
+            font-style: italic;
+            font-size: 1.2rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::after {
+            width: 200px;
+            height: 200px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            .dashboard-title {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .table th, .table td {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <div class="dashboard-wrapper">
+        <div class="dashboard-container">
+            <h1 class="dashboard-title">Bonjour {{ user.nom }}</h1>
 
-<div class="example-wrapper">
-    <h1>Bonjour {{user.nom}}</h1>
-    {% if isEmprunteur %}
-        <h3>Mes Offres :</h3>
-        <div class="container">
-            <table class="table">
-                {% for offre in favoris %}
-                        <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Voiture</th>
-                            <th>Début disponibilité</th>
-                            <th>Fin disponibilité</th>
-                            <th>Prix minimum</th>
-                            <th>Suspension</th>
-                            <th>Garage</th>
-                            <th>Livraison</th>
-                            <th>Administrateur</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
+            {% if isEmprunteur %}
+                <h3 class="section-title">Mes Offres :</h3>
+                <div class="table-container">
+                    <table class="table">
+                        {% if favoris is not empty %}
+                            <thead>
                             <tr>
-                                <td>{{ offre.id }}</td>
-                                <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
-                                <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ offre.prixMin }}</td>
-                                <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
-                                <td>{{ offre.garage }}</td>
-                                <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
-                                <td>
-                                    <a class="btn btn-warning">Loueur</a>
-                                </td>
+                                <th>ID</th>
+                                <th>Voiture</th>
+                                <th>Début disponibilité</th>
+                                <th>Fin disponibilité</th>
+                                <th>Prix minimum</th>
+                                <th>Suspension</th>
+                                <th>Garage</th>
+                                <th>Livraison</th>
+                                <th>Administrateur</th>
+                                <th>Actions</th>
                             </tr>
-                        </tbody>
-                {% else %}
-                    <tr>
-                        <p>Vous n'avez pas encore d'offres favorites.</p>
-                    </tr>
-                {% endfor %}
-            </table>
-        </div>
-        <h3>Mes Réservations :</h3>
-        <div class="container">
-            {% if reservations is not empty %}
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Offre</th>
-                            <th>Prix</th>
-                            <th>Date début</th>
-                            <th>Date fin</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for location in reservations %}
+                            </thead>
+                            <tbody>
+                            {% for offre in favoris %}
+                                <tr>
+                                    <td>{{ offre.id }}</td>
+                                    <td>{{ offre.Voiture ? offre.Voiture.id : 'N/A' }}</td>
+                                    <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'N/A' }}</td>
+                                    <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : 'N/A' }}</td>
+                                    <td>{{ offre.prixMin }}</td>
+                                    <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
+                                    <td>{{ offre.garage }}</td>
+                                    <td>{{ offre.livraison }}</td>
+                                    <td>{{ offre.Administrateur ? offre.Administrateur.id : 'N/A' }}</td>
+                                    <td>
+                                        <a class="btn btn-warning">Loueur</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        {% else %}
                             <tr>
-                                <td>{{ location.id }}</td>
-                                <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
-                                <td>{{ location.tarif }}</td>
-                                <td>{{ location.dateDebut|date('d/m/Y') }}</td>
-                                <td>{{ location.dateFin|date('d/m/Y') }}</td>
-                                <td>
-                                    <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
-                                        <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
-                                    </form>
-                                </td>
+                                <td colspan="10" class="no-data">Vous n'avez pas encore d'offres favorites.</td>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>Aucune réservation</p>
-            {% endif %}
-        </div>
+                        {% endif %}
+                    </table>
+                </div>
 
-        <h3>Mes Avis :</h3>
-        <div class="container">
-            {% if avis is  not empty %}
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Avis</th>
-                            <th>Note</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for av in avis %}
+                <h3 class="section-title">Mes Réservations :</h3>
+                <div class="table-container">
+                    {% if reservations is not empty %}
+                        <table class="table">
+                            <thead>
                             <tr>
-                                <td>{{ av.avis }}</td>
-                                <td>{{ av.note }}</td>
+                                <th>ID</th>
+                                <th>Offre</th>
+                                <th>Prix</th>
+                                <th>Date début</th>
+                                <th>Date fin</th>
+                                <th>Action</th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>Aucun Avis</p>
-            {% endif %}
-        </div>
-
-    {% elseif isLoueur %}
-        <h3>Mon solde : {{user.montant}}</h3>
-        <div>
-            <a class="btn btn-primary">Retirer votre solde</a>
-        </div>
-        <div class="container">
-            <br>
-            <h3>Mes Voitures :</h3>
-            {% if voitures is not empty %}
-                <table class="table">
-                    <thead>
-                    <tr>
-                        <th>Marque</th>
-                        <th>Modèle</th>
-                        <th>Immatriculation</th>
-                        <th>Année mise en service</th>
-                        <th>Nombres de Places</th>
-                        <th>Volume du Coffre</th>
-                        <th>Type Carburant</th>
-                        <th>Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {% for voiture in voitures %}
-                        <tr>
-                            <td>{{ voiture.marque ? voiture.marque : '' }}</td>
-                            <td>{{ voiture.modele ? voiture.modele}}</td>
-                            <td>{{ voiture.immatriculation ? voiture.immatriculation}}</td>
-                            <td>{{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('d/m/Y') : '' }}</td>
-                            <td>{{ voiture.nbPlaces}}</td>
-                            <td>{{ voiture.volumeCoffre }}</td>
-                            <td>{{ voiture.typeEssence }}</td>
-                            <td>
-                                <a class="btn btn-warning">Modifier</a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>Vous n'avez pas encore enregistré de voitures.</p>
-            {% endif %}
-        </div>
-        <h3>Mes offres :</h3>
-        <div class="container">
-            <table class="table">
-                {% for voiture in voitures %}
-                    {% for offre in voiture.OffreDeLocations %}
-                        <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Voiture</th>
-                            <th>Début disponibilité</th>
-                            <th>Fin disponibilité</th>
-                            <th>Prix minimum</th>
-                            <th>Suspension</th>
-                            <th>Garage</th>
-                            <th>Livraison</th>
-                            <th>Administrateur</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>{{ offre.id }}</td>
-                                <td>{{ offre.Voiture ? offre.Voiture.id : '' }}</td>
-                                <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : '' }}</td>
-                                <td>{{ offre.prixMin }}</td>
-                                <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
-                                <td>{{ offre.garage }}</td>
-                                <td>{{ offre.livraison }}</td>
-                                <td>{{ offre.Administrateur ? offre.Administrateur.id : '' }}</td>
-                                <td>
-                                    <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
-                                    <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    {% else %}
-                <tr>
-                    <td colspan="10">Aucune offre enregistré pour ce véhicule.</td>
-                </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <p>Vous n'avez pas encore enregistré d'offres.</p>
-                    </tr>
-                {% endfor %}
-            </table>
-        </div>
-        <h3>Mes locations :</h3>
-        <div class="container">
-            {% if voitures is not empty %}
-                <table class="table">
-                    <thead>
-                    <tr>
-                        <th>ID Location</th>
-                        <th>ID Offre</th>
-                        <th>Voiture</th>
-                        <th>Prix</th>
-                        <th>Date début</th>
-                        <th>Date fin</th>
-                        <th>Action</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {% set found = false %}
-                    {# On parcourt les voitures du loueur, puis pour chaque offre de location, on récupère ses locations #}
-                    {% for voiture in voitures %}
-                        {% for offre in voiture.OffreDeLocations %}
-                            {% for location in offre.idLocation %}
-                                {% set found = true %}
+                            </thead>
+                            <tbody>
+                            {% for location in reservations %}
                                 <tr>
                                     <td>{{ location.id }}</td>
-                                    <td>{{ offre.id }}</td>
-                                    <td>{{ voiture.marque }} - {{ voiture.modele }}</td>
+                                    <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
                                     <td>{{ location.tarif }}</td>
                                     <td>{{ location.dateDebut|date('d/m/Y') }}</td>
                                     <td>{{ location.dateFin|date('d/m/Y') }}</td>
                                     <td>
-                                        {% if not location.litige %}
-                                            <div>
-                                                <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
-                                            </div>
-                                        {% endif %}
-
+                                        <form action="{{ path('reservation_end', {'id': location.id}) }}" method="post" onsubmit="return confirm('Confirmez-vous la fin de votre réservation ?');">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ location.id) }}">
+                                            <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
+                                        </form>
                                     </td>
                                 </tr>
                             {% endfor %}
-                        {% endfor %}
-                    {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>Aucune location.</p>
-            {% endif %}
-        </div>
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucune réservation</p>
+                    {% endif %}
+                </div>
 
-        <h3>Mes Avis :</h3>
-        <div class="container">
-            {% if avis is not empty %}
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Avis</th>
-                            <th>Note</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for av in avis %}
+                <h3 class="section-title">Mes Avis :</h3>
+                <div class="table-container">
+                    {% if avis is not empty %}
+                        <table class="table">
+                            <thead>
                             <tr>
-                                <td>{{ av.avis }}</td>
-                                <td>{{ av.note }}</td>
+                                <th>Avis</th>
+                                <th>Note</th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>Aucun Avis.</p>
+                            </thead>
+                            <tbody>
+                            {% for av in avis %}
+                                <tr>
+                                    <td>{{ av.avis }}</td>
+                                    <td>{{ av.note }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucun Avis</p>
+                    {% endif %}
+                </div>
+
+            {% elseif isLoueur %}
+                <h3 class="section-title">Mon solde : {{ user.montant }} €</h3>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <a href="#" class="btn btn-primary">Retirer votre solde</a>
+                </div>
+
+                <h3 class="section-title">Mes Voitures :</h3>
+                <div class="table-container">
+                    {% if voitures is not empty %}
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Immatriculation</th>
+                                <th>Année mise en service</th>
+                                <th>Nombres de Places</th>
+                                <th>Volume du Coffre</th>
+                                <th>Type Carburant</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for voiture in voitures %}
+                                <tr>
+                                    <td>{{ voiture.marque ? voiture.marque : 'N/A' }}</td>
+                                    <td>{{ voiture.modele ? voiture.modele : 'N/A' }}</td>
+                                    <td>{{ voiture.immatriculation ? voiture.immatriculation : 'N/A' }}</td>
+                                    <td>{{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('d/m/Y') : 'N/A' }}</td>
+                                    <td>{{ voiture.nbPlaces }}</td>
+                                    <td>{{ voiture.volumeCoffre }}</td>
+                                    <td>{{ voiture.typeEssence }}</td>
+                                    <td>
+                                        <a href="#" class="btn btn-warning">Modifier</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Vous n'avez pas encore enregistré de voitures.</p>
+                    {% endif %}
+                </div>
+
+                <h3 class="section-title">Mes offres :</h3>
+                <div class="table-container">
+                    <table class="table">
+                        {% if voitures is not empty %}
+                            {% set hasOffers = false %}
+                            {% for voiture in voitures %}
+                                {% for offre in voiture.OffreDeLocations %}
+                                    {% set hasOffers = true %}
+                                    <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Voiture</th>
+                                        <th>Début disponibilité</th>
+                                        <th>Fin disponibilité</th>
+                                        <th>Prix minimum</th>
+                                        <th>Suspension</th>
+                                        <th>Garage</th>
+                                        <th>Livraison</th>
+                                        <th>Administrateur</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <td>{{ offre.id }}</td>
+                                        <td>{{ offre.Voiture ? offre.Voiture.id : 'N/A' }}</td>
+                                        <td>{{ offre.debutDispo ? offre.debutDispo|date('d/m/Y') : 'N/A' }}</td>
+                                        <td>{{ offre.finDispo ? offre.finDispo|date('d/m/Y') : 'N/A' }}</td>
+                                        <td>{{ offre.prixMin }}</td>
+                                        <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
+                                        <td>{{ offre.garage }}</td>
+                                        <td>{{ offre.livraison }}</td>
+                                        <td>{{ offre.Administrateur ? offre.Administrateur.id : 'N/A' }}</td>
+                                        <td>
+                                            <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
+                                            <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                {% endfor %}
+                            {% endfor %}
+                            {% if not hasOffers %}
+                                <tr>
+                                    <td colspan="10" class="no-data">Aucune offre enregistrée pour vos véhicules.</td>
+                                </tr>
+                            {% endif %}
+                        {% else %}
+                            <tr>
+                                <td colspan="10" class="no-data">Vous n'avez pas encore enregistré d'offres.</td>
+                            </tr>
+                        {% endif %}
+                    </table>
+                </div>
+
+                <h3 class="section-title">Mes locations :</h3>
+                <div class="table-container">
+                    {% if voitures is not empty %}
+                        {% set found = false %}
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>ID Location</th>
+                                <th>ID Offre</th>
+                                <th>Voiture</th>
+                                <th>Prix</th>
+                                <th>Date début</th>
+                                <th>Date fin</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for voiture in voitures %}
+                                {% for offre in voiture.OffreDeLocations %}
+                                    {% for location in offre.idLocation %}
+                                        {% set found = true %}
+                                        <tr>
+                                            <td>{{ location.id }}</td>
+                                            <td>{{ offre.id }}</td>
+                                            <td>{{ voiture.marque }} - {{ voiture.modele }}</td>
+                                            <td>{{ location.tarif }}</td>
+                                            <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                            <td>{{ location.dateFin|date('d/m/Y') }}</td>
+                                            <td>
+                                                {% if not location.litige %}
+                                                    <a href="{{ path('reservation_litige', {'id': location.id}) }}" class="btn btn-warning">Signaler un litige</a>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% endfor %}
+                            {% endfor %}
+                            {% if not found %}
+                                <tr>
+                                    <td colspan="7" class="no-data">Aucune location.</td>
+                                </tr>
+                            {% endif %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucune location.</p>
+                    {% endif %}
+                </div>
+
+                <h3 class="section-title">Mes Avis :</h3>
+                <div class="table-container">
+                    {% if avis is not empty %}
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>Avis</th>
+                                <th>Note</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for av in avis %}
+                                <tr>
+                                    <td>{{ av.avis }}</td>
+                                    <td>{{ av.note }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucun Avis.</p>
+                    {% endif %}
+                </div>
             {% endif %}
         </div>
-
-    {% endif %}  
-
-
-</div>
+    </div>
 {% endblock %}

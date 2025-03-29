@@ -1,28 +1,149 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Signaler un litige{% endblock %}
+{% block title %}Détail d'un litige{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .dispute-details-wrapper {
+            min-height: 100vh;
+            background: #ffffff; /* Fond blanc uni */
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .dispute-details-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 3rem;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        .dispute-details-title {
+            color: #203a43;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .dispute-details-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border-radius: 5px;
+        }
+
+        .section-title {
+            color: #203a43;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .dispute-text {
+            background: #ecf0f3;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+            font-size: 1.1rem;
+            color: #34495e;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+            color: #34495e;
+        }
+
+        .contact-card strong {
+            color: #203a43;
+            font-weight: 700;
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .dispute-details-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            .dispute-details-title {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .dispute-text, .contact-card p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <h1>Détail d'un litige</h1>
+    <div class="dispute-details-wrapper">
+        <div class="dispute-details-container">
+            <h1 class="dispute-details-title">Détail d'un litige</h1>
 
-    <h2>Explication du litige</h2>
+            <h2 class="section-title">Explication du litige</h2>
+            <div class="dispute-text">
+                {{ details }}
+            </div>
 
-    {{ details }}
+            {% if loueur is not null %}
+                <h2 class="section-title">Contact Loueur</h2>
+                <div class="contact-card">
+                    <p><strong>Email :</strong> {{ loueur.email }}</p>
+                    <p><strong>Téléphone :</strong> {{ loueur.telephone }}</p>
+                    <p><strong>Adresse :</strong> {{ loueur.adresse }}</p>
+                    <p><strong>Rôle(s) :</strong> {{ loueur.roles|join(', ') }}</p>
+                </div>
+            {% endif %}
 
-    {% if loueur is not null %}
-        <h2>Contact Loueur</h2>
-        <p><strong>Email:</strong> {{ loueur.email }}</p>
-        <p><strong>Téléphone:</strong> {{ loueur.telephone }}</p>
-        <p><strong>Adresse:</strong> {{ loueur.adresse }}</p>
-        <p><strong>Rôle(s):</strong> {{ loueur.roles|join(', ') }}</p>
-    {% endif %}
-
-    {% if emprunteur is not null %}
-        <h2>Contact Emprunteur</h2>
-        <p><strong>Email:</strong> {{ emprunteur.email }}</p>
-        <p><strong>Téléphone:</strong> {{ emprunteur.telephone }}</p>
-        <p><strong>Adresse:</strong> {{ emprunteur.adresse }}</p>
-        <p><strong>Rôle(s):</strong> {{ emprunteur.roles|join(', ') }}</p>
-    {% endif %}
-
+            {% if emprunteur is not null %}
+                <h2 class="section-title">Contact Emprunteur</h2>
+                <div class="contact-card">
+                    <p><strong>Email :</strong> {{ emprunteur.email }}</p>
+                    <p><strong>Téléphone :</strong> {{ emprunteur.telephone }}</p>
+                    <p><strong>Adresse :</strong> {{ emprunteur.adresse }}</p>
+                    <p><strong>Rôle(s) :</strong> {{ emprunteur.roles|join(', ') }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}
