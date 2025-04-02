@@ -16,8 +16,45 @@ https://docs.google.com/spreadsheets/d/1yA3M5oBLiQihs3X7C3_OtCqoIqgjB324s9etydmT
 - https://www.roadstr.fr/
 
 
-## Liste bugs à corriger
-- On ne doit pas créer une offre de location avec n'importe quelles dates (debut dans le futur ou fin dans le passé)
-- La réservation doit rester à l'interieur du créneau de l'offre
-- On doit empecher de supprimer une offre avant la fin des reservations
-- Il faut corriger les messages et boutons en anglais
+## Guide d'installation
+Suivez ces commandes pour installer et utiliser l’application : 
+
+Cloner le projet : 
+
+```console
+git clone https://gitlab.univ-lorraine.fr/keita43u/prekar_ppil_s6.git 
+cd prekar_ppil_s6/prekar/ 
+```
+
+Installer les dépendances : 
+
+```console
+composer install 
+```
+
+Créer la base de données et exécuter les migrations : 
+
+```console
+symfony console doctrine:database:create 
+```
+
+Supprimez le contenu du dossier migrations pour ne pas avoir de conflits avec les migrations existantes
+
+```console
+symfony console make:migration 
+symfony console doctrine:migrations:migrate 
+```
+
+Lancer le serveur : 
+
+```console
+symfony server:start –d 
+```
+
+L’application devrait normalement maintenant être accessible sur votre navigateur depuis http://localhost:8000, ou avec un port différent qui sera écrit sur le terminal au lancement du serveur. 
+
+Vous pouvez également ouvrir la page avec : 
+
+```console
+symfony open:local 
+```
