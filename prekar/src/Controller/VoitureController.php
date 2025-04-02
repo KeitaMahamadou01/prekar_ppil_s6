@@ -51,4 +51,37 @@ final class VoitureController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/voiture/modifier/{id}', name: 'voiture_modifier')]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    public function modifier(int $id, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $voiture = $entityManager->getRepository(Voiture::class)->find($id);
+        if (!$voiture) {
+            throw $this->createNotFoundException('Voiture non trouvée.');
+        }
+
+        $user = $this->getUser();
+
+        if ($voiture->getNomUtilisateur() !== $user) {
+            $this->addFlash('danger', 'Vous n\'êtes pas autorisé à modifier cette voiture.');
+            return $this->redirectToRoute('app_tableau_de_bord');
+        }
+
+        $form = $this->createForm(VoitureType::class, $voiture);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Voiture modifiée avec succès !');
+
+            return $this->redirectToRoute('app_tableau_de_bord');
+        }
+
+        return $this->render('voiture/modifier.html.twig', [
+            'form' => $form->createView(),
+            'voiture' => $voiture,
+        ]);
+    }
 }
