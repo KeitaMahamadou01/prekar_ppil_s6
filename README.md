@@ -17,6 +17,15 @@ https://docs.google.com/spreadsheets/d/1yA3M5oBLiQihs3X7C3_OtCqoIqgjB324s9etydmT
 
 
 ## Guide d'installation
+
+### Prérequis : 
+
+- PHP 8.1 ou supérieur 
+- Composer (gestionnaire de dépendances PHP) 
+- MySQL 5.7 ou supérieur 
+- Symfony CLI 
+ 
+
 Suivez ces commandes pour installer et utiliser l’application : 
 
 Cloner le projet : 
