@@ -59,7 +59,7 @@
         .table-container {
             margin-bottom: 2rem;
             border-radius: 15px;
-            overflow: hidden;
+            overflow: auto;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
@@ -383,7 +383,7 @@
                                     <td>{{ voiture.volumeCoffre }}</td>
                                     <td>{{ voiture.typeEssence }}</td>
                                     <td>
-                                        <a href="#" class="btn btn-warning">Modifier</a>
+                                        <a href="{{ path('voiture_modifier', {'id': voiture.id}) }}" class="btn btn-warning">Modifier</a>
                                     </td>
                                 </tr>
                             {% endfor %}
@@ -398,10 +398,6 @@
                 <div class="table-container">
                     <table class="table">
                         {% if voitures is not empty %}
-                            {% set hasOffers = false %}
-                            {% for voiture in voitures %}
-                                {% for offre in voiture.OffreDeLocations %}
-                                    {% set hasOffers = true %}
                                     <thead>
                                     <tr>
                                         <th>ID</th>
@@ -412,11 +408,14 @@
                                         <th>Suspension</th>
                                         <th>Garage</th>
                                         <th>Livraison</th>
-                                        <th>Administrateur</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    {% set hasOffers = false %}
+                                    {% for voiture in voitures %}
+                                        {% for offre in voiture.OffreDeLocations %}
+                                            {% set hasOffers = true %}
                                     <tr>
                                         <td>{{ offre.id }}</td>
                                         <td>{{ offre.Voiture ? offre.Voiture.id : 'N/A' }}</td>
@@ -426,15 +425,14 @@
                                         <td>{{ offre.suspendue ? 'Oui' : 'Non' }}</td>
                                         <td>{{ offre.garage }}</td>
                                         <td>{{ offre.livraison }}</td>
-                                        <td>{{ offre.Administrateur ? offre.Administrateur.id : 'N/A' }}</td>
                                         <td>
                                             <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" class="btn btn-warning">Modifier</a>
                                             <a href="{{ path('app_offre_delete', {'id': offre.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');">Supprimer</a>
                                         </td>
                                     </tr>
+                                        {% endfor %}
+                                    {% endfor %}
                                     </tbody>
-                                {% endfor %}
-                            {% endfor %}
                             {% if not hasOffers %}
                                 <tr>
                                     <td colspan="10" class="no-data">Aucune offre enregistrée pour vos véhicules.</td>
