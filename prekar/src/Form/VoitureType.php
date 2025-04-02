@@ -7,6 +7,7 @@ use App\Entity\OffreDeLocation;
 use App\Entity\Voiture;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -24,9 +25,16 @@ class VoitureType extends AbstractType
             ])
             ->add('nbPlaces')
             ->add('volumeCoffre')
-            ->add('typeEssence')
-
-
+            ->add('typeEssence', ChoiceType::class , [
+                'choices' => [
+                    'Essence' => 'Essence',
+                    'Gasoil' => 'Gasoil',
+                    'Electrique' => 'Electrique',
+                ],
+                'placeholder' => 'Sélectionner un type de carburant',
+                'required' => true,
+                'label' => 'Type Carburant',
+            ]);
         ;
     }
 
