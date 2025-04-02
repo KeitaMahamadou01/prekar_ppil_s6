@@ -146,6 +146,8 @@ final class OffreDeLocationController extends AbstractController
 
                 // Persister la photo
                 $entityManager->persist($photo);
+            } else {
+                $this->addFlash('error', 'Format photo incorrect');
             }
 
             $entityManager->persist($offre);

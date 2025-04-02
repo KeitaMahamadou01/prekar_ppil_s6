@@ -28,7 +28,8 @@ class VoitureType extends AbstractType
             ->add('typeEssence', ChoiceType::class , [
                 'choices' => [
                     'Essence' => 'Essence',
-                    'Gasoil' => 'Gasoil',
+                    'Diesel' => 'Diesel',
+                    'Hybride' => 'Hybride',
                     'Electrique' => 'Electrique',
                 ],
                 'placeholder' => 'Sélectionner un type de carburant',

@@ -259,10 +259,6 @@
 
                 {% if form.Voiture.vars.value %}
                     {% set voiture = form.Voiture.vars.value %}
-                    <div class="car-info">
-                        Année: {{ voiture.anneeMiseEnService ? voiture.anneeMiseEnService|date('Y') : 'N/A' }} |
-                        Kilométrage: {{ voiture.kmActuel ?? 0 }} km
-                    </div>
                     <div class="price-estimate" id="prix-estime-container">
                         Estimation : <span id="prix-estime"></span> €/jour
                     </div>
