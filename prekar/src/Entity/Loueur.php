@@ -12,7 +12,7 @@ class Loueur extends Utilisateur
 {
 
     #[ORM\Column]
-    private ?int $montant = null;
+    private ?int $montant = 0;
 
     #[ORM\Column(length: 255)]
     private ?string $rib = null;

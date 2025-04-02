@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Tableau De Bord!{% endblock %}
+{% block title %}Tableau De Bord{% endblock %}
 
 {% block stylesheets %}
     <style>
@@ -239,9 +239,9 @@
                     </table>
                 </div>
 
-                <h3 class="section-title">Mes Réservations :</h3>
+                <h3 class="section-title">Mes Réservations en cours:</h3>
                 <div class="table-container">
-                    {% if reservations is not empty %}
+                    {% if reservationsEnCours is not empty %}
                         <table class="table">
                             <thead>
                             <tr>
@@ -254,7 +254,8 @@
                             </tr>
                             </thead>
                             <tbody>
-                            {% for location in reservations %}
+                            {% for location in reservationsEnCours %}
+                                {% if not location.terminer %}
                                 <tr>
                                     <td>{{ location.id }}</td>
                                     <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
@@ -267,6 +268,37 @@
                                             <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
                                         </form>
                                     </td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucune réservation</p>
+                    {% endif %}
+                </div>
+
+                <h3 class="section-title">Mes Réservations terminées:</h3>
+                <div class="table-container">
+                    {% if reservationsTerminer is not empty %}
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Offre</th>
+                                <th>Prix</th>
+                                <th>Date début</th>
+                                <th>Date fin</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for location in reservationsTerminer %}
+                                <tr>
+                                    <td>{{ location.id }}</td>
+                                    <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
+                                    <td>{{ location.tarif }}</td>
+                                    <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                    <td>{{ location.dateFin|date('d/m/Y') }}</td>
                                 </tr>
                             {% endfor %}
                             </tbody>

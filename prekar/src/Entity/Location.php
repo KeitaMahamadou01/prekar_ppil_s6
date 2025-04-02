@@ -53,6 +53,9 @@ class Location
     #[ORM\OneToMany(targetEntity: Litige::class, mappedBy: 'location')]
     private Collection $litiges;
 
+    #[ORM\Column]
+    private ?bool $terminer = false;
+
     public function __construct()
     {
         $this->litiges = new ArrayCollection();
@@ -176,6 +179,18 @@ class Location
     public function setJuriste(?Juriste $juriste): static
     {
         $this->juriste = $juriste;
+
+        return $this;
+    }
+
+    public function isTerminer(): ?bool
+    {
+        return $this->terminer;
+    }
+
+    public function setTerminer(bool $terminer): static
+    {
+        $this->terminer = $terminer;
 
         return $this;
     }

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Emprunteur;
+use App\Entity\Location;
 use App\Entity\Loueur;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +16,7 @@ final class TableauDeBordController extends AbstractController
 {
     #[Route('/tableau/de/bord', name: 'app_tableau_de_bord')]
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
-    public function index(Security $security, EntityManagerInterface $entityManage): Response
+    public function index(Security $security, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
         if ($this->isGranted('ROLE_ADMIN')) {
@@ -25,12 +26,15 @@ final class TableauDeBordController extends AbstractController
             return $this->redirectToRoute('app_juriste');
         }
         if($user instanceof Emprunteur){
+            $reservationsEnCours = $entityManager->getRepository(Location::class)->findBy(['nom_Utilisateur' => $user, 'terminer' => false]);
+            $reservationsTerminer = $entityManager->getRepository(Location::class)->findBy(['nom_Utilisateur' => $user, 'terminer' => true]);
             return $this->render('tableau_de_bord/index.html.twig', [
                 'user' => $user,
                 'isEmprunteur' => is_a($user, 'App\Entity\Emprunteur'),
                 'isLoueur' => is_a($user, 'App\Entity\Loueur'),
                 'favoris' => $user->getIdOffreDeLocation(),
-                'reservations' => $user->getIdLocation(),
+                'reservationsEnCours' => $reservationsEnCours,
+                'reservationsTerminer' => $reservationsTerminer,
                 'avis' => $user->getAvis(),
             ]);
         } 
