@@ -194,6 +194,10 @@
         <div class="dashboard-container">
             <h1 class="dashboard-title">Bonjour {{ user.nom }}</h1>
 
+            {% for message in app.flashes('success') %}
+                <div class="alert-success">{{ message }}</div>
+            {% endfor %}
+
             {% if isEmprunteur %}
                 <h3 class="section-title">Mes Offres :</h3>
                 <div class="table-container">
@@ -333,9 +337,10 @@
                 </div>
 
             {% elseif isLoueur %}
+
                 <h3 class="section-title">Mon solde : {{ user.montant }} €</h3>
                 <div style="text-align: center; margin-bottom: 2rem;">
-                    <a href="#" class="btn btn-primary">Retirer votre solde</a>
+                    <a href="{{ path('app_tableau_de_bord_retirer_solde') }}" class="btn btn-primary">Retirer votre solde</a>
                 </div>
 
                 <h3 class="section-title">Mes Voitures :</h3>

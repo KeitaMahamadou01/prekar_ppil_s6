@@ -47,6 +47,21 @@ final class TableauDeBordController extends AbstractController
                 'avis' => $user->getAvis(),
             ]);
         } 
+    }
+
+    #[Route('/tableau/de/bord/retirer_solde', name: 'app_tableau_de_bord_retirer_solde')]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    public function retirer_solde(EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        if($user instanceof Loueur){
+            $user->setMontant(0);
+            $entityManager->persist($user);
+            $entityManager->flush();
+            $this->addFlash('success', 'Votre solde a bien été envoyé.');
+            return $this->redirectToRoute('app_tableau_de_bord');
+        } 
+        return $this->redirectToRoute('app_tableau_de_bord');
 
     }
 }
