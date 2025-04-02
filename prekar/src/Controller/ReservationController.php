@@ -27,7 +27,7 @@ class ReservationController extends AbstractController
         $user = $this->getUser();
 
         // Récupérer uniquement les locations associées à l'utilisateur connecté
-        $locations = $entityManager->getRepository(Location::class)->findBy(['nom_Utilisateur' => $user]);
+        $locations = $entityManager->getRepository(Location::class)->findBy(['nom_Utilisateur' => $user, 'terminer' => false]);
 
         return $this->render('reservation/index.html.twig', [
             'locations' => $locations,
@@ -117,15 +117,11 @@ class ReservationController extends AbstractController
     public function fin(int $id, EntityManagerInterface $entityManager, Request $request): Response
     {
         $location = $entityManager->getRepository(Location::class)->find($id);
-        $user = $this->getUser();
+        $offreDeLocation = $location->getIDOffreDeLocation();
+        $voiture = $offreDeLocation->getVoiture();
+        $user = $voiture->getNomUtilisateur();
 
-        if (!$location || $location->getNomUtilisateur() !== $user) {
-            $this->addFlash('error', 'Accès refusé.');
-            return $this->redirectToRoute('reservation_index');
-        }
-
-        $entityManager->remove($location);
-        $entityManager->flush();
+        $location->setTerminer(true);
 
         $avis = new Avis();
         $avis->setUtilisateur($user);
@@ -140,7 +136,13 @@ class ReservationController extends AbstractController
                 return $this->redirectToRoute('reservation_end', ['id' => $id]);
             }
 
+            $solde = $user->getMontant();
+            $tarif = $location->getTarif();
+            $user->setMontant($solde + $tarif);
+
+            $location->setTerminer(true);
             $entityManager->persist($avis);
+            $entityManager->persist($location);
             $entityManager->flush();
 
             $this->addFlash('success', 'Votre avis a été enregistré avec succès.');

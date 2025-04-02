@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Tableau De Bord!{% endblock %}
+{% block title %}Tableau De Bord{% endblock %}
 
 {% block stylesheets %}
     <style>
@@ -107,6 +107,19 @@
             margin: 1rem 0;
         }
 
+        .alert-success {
+            margin: 0 1.5rem 2rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 198, 255, 0.4);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
         .btn {
             padding: 0.5rem 1.5rem;
             border-radius: 20px;
@@ -194,6 +207,10 @@
         <div class="dashboard-container">
             <h1 class="dashboard-title">Bonjour {{ user.nom }}</h1>
 
+            {% for message in app.flashes('success') %}
+                <div class="alert-success">{{ message }}</div>
+            {% endfor %}
+
             {% if isEmprunteur %}
                 <h3 class="section-title">Mes Offres :</h3>
                 <div class="table-container">
@@ -239,9 +256,9 @@
                     </table>
                 </div>
 
-                <h3 class="section-title">Mes Réservations :</h3>
+                <h3 class="section-title">Mes Réservations en cours:</h3>
                 <div class="table-container">
-                    {% if reservations is not empty %}
+                    {% if reservationsEnCours is not empty %}
                         <table class="table">
                             <thead>
                             <tr>
@@ -254,7 +271,8 @@
                             </tr>
                             </thead>
                             <tbody>
-                            {% for location in reservations %}
+                            {% for location in reservationsEnCours %}
+                                {% if not location.terminer %}
                                 <tr>
                                     <td>{{ location.id }}</td>
                                     <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
@@ -267,6 +285,37 @@
                                             <button type="submit" class="btn btn-danger">Mettre fin à la réservation</button>
                                         </form>
                                     </td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-data">Aucune réservation</p>
+                    {% endif %}
+                </div>
+
+                <h3 class="section-title">Mes Réservations terminées:</h3>
+                <div class="table-container">
+                    {% if reservationsTerminer is not empty %}
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Offre</th>
+                                <th>Prix</th>
+                                <th>Date début</th>
+                                <th>Date fin</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for location in reservationsTerminer %}
+                                <tr>
+                                    <td>{{ location.id }}</td>
+                                    <td>{{ location.idOffreDeLocation.Voiture.id }}</td>
+                                    <td>{{ location.tarif }}</td>
+                                    <td>{{ location.dateDebut|date('d/m/Y') }}</td>
+                                    <td>{{ location.dateFin|date('d/m/Y') }}</td>
                                 </tr>
                             {% endfor %}
                             </tbody>
@@ -301,9 +350,10 @@
                 </div>
 
             {% elseif isLoueur %}
+
                 <h3 class="section-title">Mon solde : {{ user.montant }} €</h3>
                 <div style="text-align: center; margin-bottom: 2rem;">
-                    <a href="#" class="btn btn-primary">Retirer votre solde</a>
+                    <a href="{{ path('app_tableau_de_bord_retirer_solde') }}" class="btn btn-primary">Retirer votre solde</a>
                 </div>
 
                 <h3 class="section-title">Mes Voitures :</h3>
