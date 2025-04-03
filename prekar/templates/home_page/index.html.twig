@@ -59,19 +59,6 @@
             font-style: italic;
         }
 
-        .alert-success {
-            margin: 0 1.5rem 2rem;
-            padding: 1.2rem;
-            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
-            border-radius: 12px;
-            color: white;
-            font-weight: 600;
-            font-size: 1.1rem;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0, 198, 255, 0.4);
-            animation: fadeInUp 0.5s ease forwards;
-        }
-
         .btn {
             padding: 1rem 2rem;
             border-radius: 25px;
@@ -147,10 +134,6 @@
         <div class="home-container">
             <h1 class="home-title">Prekar</h1>
 
-            {% for message in app.flashes('success') %}
-                <div class="alert-success">{{ message }}</div>
-            {% endfor %}
-
             {% if isLoueur %}
                 <div>
                     <a href="{{ path('voiture_ajouter') }}" class="btn btn-primary">Ajouter une voiture</a>
@@ -173,6 +156,9 @@
             {% if isEmprunteur %}
                 <div>
                     <a href="{{ path('reservation_index') }}" class="btn btn-primary">Afficher la liste des réservations</a>
+                </div>
+                <div>
+                    <a href="{{ path('abonnement_index') }}" class="btn btn-primary">S'abonner</a>
                 </div>
             {% endif %}
         </div>
