@@ -1,0 +1,373 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de Confidentialité - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .legal-container {
+        max-width: 900px;
+        margin: 0 auto 60px;
+        line-height: 1.6;
+        color: #444;
+    }
+    
+    .legal-section {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .legal-section:last-child {
+        border-bottom: none;
+    }
+    
+    .section-title {
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 3px;
+        background: linear-gradient(90deg, #FF5F6D, #FFC371);
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+    
+    .legal-subsection {
+        margin-bottom: 20px;
+    }
+    
+    .legal-subsection h3 {
+        color: #0072ff;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    
+    .legal-list {
+        margin-left: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .legal-list li {
+        margin-bottom: 10px;
+    }
+    
+    .legal-date {
+        font-style: italic;
+        text-align: right;
+        margin-top: 30px;
+        color: #777;
+    }
+    
+    .legal-highlight {
+        background-color: rgba(0,123,255,0.05);
+        border-left: 3px solid #0072ff;
+        padding: 15px;
+        border-radius: 0 5px 5px 0;
+        margin: 20px 0;
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            padding: 40px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .legal-container {
+            padding: 0 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="container">
+        <h1>Politique de Confidentialité</h1>
+        <p>Dernière mise à jour : 1er avril 2025</p>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="container">
+    <div class="legal-container">
+        <div class="legal-section">
+            <h2 class="section-title">1. Introduction</h2>
+            
+            <div class="legal-subsection">
+                <p>Prekar SAS (ci-après "Prekar", "nous", "notre" ou "nos") s'engage à protéger la vie privée et les données personnelles de ses utilisateurs. La présente Politique de Confidentialité explique comment nous collectons, utilisons, partageons et protégeons les informations vous concernant lorsque vous utilisez notre plateforme accessible via le site web www.prekar.fr et notre application mobile (ci-après la "Plateforme").</p>
+                
+                <p>Nous vous invitons à lire attentivement cette Politique de Confidentialité avant d'utiliser notre Plateforme. En utilisant la Plateforme, vous acceptez les pratiques décrites dans la présente Politique de Confidentialité.</p>
+                
+                <p>Prekar agit en qualité de responsable de traitement pour les traitements de données personnelles décrits dans la présente Politique de Confidentialité, conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">2. Informations que nous collectons</h2>
+            
+            <div class="legal-subsection">
+                <h3>2.1 Informations que vous nous fournissez directement</h3>
+                <p>Nous collectons les informations que vous nous fournissez directement lorsque vous :</p>
+                <ul class="legal-list">
+                    <li>Créez un compte : nom, prénom, adresse email, numéro de téléphone, date de naissance, mot de passe</li>
+                    <li>Complétez votre profil : photo de profil, adresse postale, informations de paiement</li>
+                    <li>Vérifiez votre identité : copie de pièce d'identité, permis de conduire</li>
+                    <li>Publiez une annonce de véhicule : marque, modèle, année, immatriculation, photos du véhicule, prix, disponibilités</li>
+                    <li>Effectuez une réservation : dates de location, messages échangés avec d'autres utilisateurs</li>
+                    <li>Communiquez avec notre service client : contenu des messages, documents fournis</li>
+                    <li>Laissez un avis ou un commentaire : note, contenu de l'avis</li>
+                </ul>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>2.2 Informations collectées automatiquement</h3>
+                <p>Lorsque vous utilisez notre Plateforme, nous collectons automatiquement certaines informations, notamment :</p>
+                <ul class="legal-list">
+                    <li>Informations sur votre appareil : type d'appareil, système d'exploitation, identifiants uniques</li>
+                    <li>Informations de connexion : adresse IP, date et heure de connexion, pages visitées</li>
+                    <li>Informations de localisation : géolocalisation (si vous l'avez autorisée), code postal</li>
+                    <li>Informations sur votre utilisation : fonctionnalités utilisées, annonces consultées, recherches effectuées</li>
+                    <li>Cookies et technologies similaires : nous utilisons des cookies et d'autres technologies similaires pour collecter des informations sur votre navigation (voir notre Politique relative aux Cookies)</li>
+                </ul>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>2.3 Informations provenant de tiers</h3>
+                <p>Nous pouvons recevoir des informations vous concernant de la part de tiers, notamment :</p>
+                <ul class="legal-list">
+                    <li>Partenaires commerciaux : informations sur vos interactions avec nos partenaires</li>
+                    <li>Réseaux sociaux : si vous vous connectez via un réseau social ou partagez du contenu de notre Plateforme sur un réseau social</li>
+                    <li>Prestataires de services : informations de vérification d'identité, informations de paiement</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">3. Comment nous utilisons vos informations</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous utilisons les informations collectées pour les finalités suivantes :</p>
+                
+                <h3>3.1 Fourniture et amélioration de nos services</h3>
+                <ul class="legal-list">
+                    <li>Gérer votre compte et votre profil</li>
+                    <li>Permettre la publication et la recherche d'annonces de véhicules</li>
+                    <li>Faciliter les réservations et les paiements</li>
+                    <li>Assurer le service client et l'assistance</li>
+                    <li>Améliorer et personnaliser notre Plateforme et nos services</li>
+                    <li>Développer de nouvelles fonctionnalités et services</li>
+                </ul>
+                
+                <h3>3.2 Sécurité et confiance</h3>
+                <ul class="legal-list">
+                    <li>Vérifier votre identité et vos informations</li>
+                    <li>Prévenir et détecter les activités frauduleuses ou illégales</li>
+                    <li>Résoudre les litiges entre utilisateurs</li>
+                    <li>Protéger la sécurité de notre Plateforme et de nos utilisateurs</li>
+                </ul>
+                
+                <h3>3.3 Communication</h3>
+                <ul class="legal-list">
+                    <li>Vous envoyer des notifications relatives à votre compte et vos réservations</li>
+                    <li>Vous informer sur nos services, mises à jour et nouvelles fonctionnalités</li>
+                    <li>Vous envoyer des communications marketing (sous réserve de votre consentement)</li>
+                    <li>Réaliser des enquêtes de satisfaction</li>
+                </ul>
+                
+                <h3>3.4 Obligations légales et réglementaires</h3>
+                <ul class="legal-list">
+                    <li>Respecter nos obligations légales et réglementaires</li>
+                    <li>Répondre aux demandes des autorités compétentes</li>
+                    <li>Établir, exercer ou défendre nos droits légaux</li>
+                </ul>
+            </div>
+            
+            <div class="legal-highlight">
+                <p><strong>Base légale du traitement</strong> : Selon les cas, nous traitons vos données sur la base :</p>
+                <ul>
+                    <li>De l'exécution du contrat qui nous lie à vous</li>
+                    <li>De notre intérêt légitime (amélioration de nos services, prévention de la fraude, etc.)</li>
+                    <li>De votre consentement (notamment pour certaines communications marketing)</li>
+                    <li>Du respect de nos obligations légales</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">4. Partage de vos informations</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous pouvons partager vos informations avec les destinataires suivants :</p>
+                
+                <h3>4.1 Autres utilisateurs de la Plateforme</h3>
+                <p>Certaines informations sont visibles par d'autres utilisateurs de la Plateforme :</p>
+                <ul class="legal-list">
+                    <li>Les propriétaires peuvent voir votre nom, photo de profil, note moyenne, avis reçus et certaines informations de vérification lorsque vous effectuez une demande de réservation</li>
+                    <li>Les locataires peuvent voir votre nom, photo de profil, note moyenne, avis reçus et les informations relatives à votre véhicule lorsque vous publiez une annonce</li>
+                </ul>
+                
+                <h3>4.2 Prestataires de services</h3>
+                <p>Nous faisons appel à des prestataires de services tiers qui nous aident à fournir et améliorer notre Plateforme :</p>
+                <ul class="legal-list">
+                    <li>Services d'hébergement et de cloud</li>
+                    <li>Services de paiement et de prévention de la fraude</li>
+                    <li>Services de vérification d'identité</li>
+                    <li>Services de communication et de notification</li>
+                    <li>Services d'analyse et de marketing</li>
+                </ul>
+                <p>Ces prestataires ont accès à vos informations uniquement pour effectuer des tâches pour notre compte et sont tenus de ne pas les divulguer ou les utiliser à d'autres fins.</p>
+                
+                <h3>4.3 Partenaires commerciaux</h3>
+                <p>Nous pouvons partager certaines informations avec nos partenaires commerciaux, notamment :</p>
+                <ul class="legal-list">
+                    <li>Assureurs partenaires (pour la couverture des locations)</li>
+                    <li>Partenaires de services automobiles (assistance, remorquage, etc.)</li>
+                </ul>
+                
+                <h3>4.4 Autorités légales</h3>
+                <p>Nous pouvons divulguer vos informations si la loi l'exige ou si nous croyons de bonne foi que cela est nécessaire pour :</p>
+                <ul class="legal-list">
+                    <li>Répondre à une obligation légale ou réglementaire</li>
+                    <li>Protéger et défendre nos droits ou nos biens</li>
+                    <li>Prévenir ou enquêter sur d'éventuels abus ou fraudes</li>
+                    <li>Protéger la sécurité personnelle des utilisateurs de notre Plateforme ou du public</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">5. Conservation de vos informations</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous conservons vos informations aussi longtemps que nécessaire pour fournir nos services et atteindre les finalités décrites dans cette Politique de Confidentialité, sauf si une période de conservation plus longue est requise ou permise par la loi.</p>
+                
+                <p>Les périodes de conservation spécifiques varient selon le type d'informations et leur finalité :</p>
+                <ul class="legal-list">
+                    <li>Informations de compte : conservées tant que votre compte est actif. Après la fermeture de votre compte, certaines informations peuvent être conservées pour des raisons légales ou comptables</li>
+                    <li>Informations de transaction : conservées pendant la durée requise par les lois fiscales et comptables (généralement 10 ans)</li>
+                    <li>Informations de communication : conservées jusqu'à 3 ans après votre dernière interaction avec nous</li>
+                    <li>Informations de navigation : conservées jusqu'à 13 mois</li>
+                </ul>
+                
+                <p>À l'issue de ces périodes, vos données sont soit supprimées, soit anonymisées de manière à ce qu'elles ne puissent plus être associées à vous.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">6. Sécurité de vos informations</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations contre la perte, l'accès non autorisé, la divulgation, l'altération ou la destruction. Ces mesures incluent :</p>
+                <ul class="legal-list">
+                    <li>Chiffrement des données sensibles</li>
+                    <li>Accès restreint aux informations personnelles</li>
+                    <li>Surveillance et tests de sécurité réguliers</li>
+                    <li>Plans de continuité d'activité et de reprise après sinistre</li>
+                </ul>
+                
+                <p>Cependant, aucune méthode de transmission sur Internet ou de stockage électronique n'est totalement sécurisée. Bien que nous nous efforcions de protéger vos informations personnelles, nous ne pouvons garantir leur sécurité absolue.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">7. Vos droits</h2>
+            
+            <div class="legal-subsection">
+                <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits suivants concernant vos données personnelles :</p>
+                <ul class="legal-list">
+                    <li><strong>Droit d'accès</strong> : vous pouvez demander une copie des données personnelles que nous détenons à votre sujet</li>
+                    <li><strong>Droit de rectification</strong> : vous pouvez demander la correction de données inexactes ou incomplètes</li>
+                    <li><strong>Droit à l'effacement</strong> : vous pouvez demander la suppression de vos données dans certaines circonstances</li>
+                    <li><strong>Droit à la limitation du traitement</strong> : vous pouvez demander la limitation du traitement de vos données</li>
+                    <li><strong>Droit à la portabilité</strong> : vous pouvez demander le transfert de vos données à un autre organisme ou à vous-même</li>
+                    <li><strong>Droit d'opposition</strong> : vous pouvez vous opposer au traitement de vos données dans certaines circonstances</li>
+                    <li><strong>Droit de retirer votre consentement</strong> : pour les traitements basés sur le consentement, vous pouvez retirer votre consentement à tout moment</li>
+                </ul>
+                
+                <p>Pour exercer ces droits, vous pouvez contacter notre Délégué à la Protection des Données à l'adresse : dpo@prekar.com ou par courrier à l'adresse : Prekar SAS - DPO, 123 Avenue de la République, 75011 Paris, France.</p>
+                
+                <p>Nous répondrons à votre demande dans un délai d'un mois, sauf circonstances particulières que nous vous notifierons.</p>
+                
+                <p>Vous avez également le droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL) si vous estimez que le traitement de vos données personnelles constitue une violation de la réglementation applicable.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">8. Transferts internationaux de données</h2>
+            
+            <div class="legal-subsection">
+                <p>Prekar est basée en France et vos données sont principalement traitées dans l'Union Européenne. Cependant, nous pouvons faire appel à des prestataires de services situés dans des pays hors de l'Espace Économique Européen (EEE).</p>
+                
+                <p>Lorsque nous transférons vos données personnelles en dehors de l'EEE, nous nous assurons qu'elles bénéficient d'un niveau de protection adéquat, notamment par la mise en place de garanties appropriées conformément au RGPD, telles que :</p>
+                <ul class="legal-list">
+                    <li>La signature de clauses contractuelles types approuvées par la Commission Européenne</li>
+                    <li>Le transfert vers des pays reconnus comme offrant une protection adéquate par la Commission Européenne</li>
+                    <li>L'adhésion du destinataire à des cadres de certification reconnus, comme le Privacy Shield pour les États-Unis</li>
+                </ul>
+                
+                <p>Vous pouvez obtenir plus d'informations sur ces garanties en contactant notre Délégué à la Protection des Données.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">9. Modifications de la Politique de Confidentialité</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous pouvons modifier cette Politique de Confidentialité de temps à autre. Lorsque nous apportons des modifications importantes, nous vous en informerons par email et/ou par une notification sur notre Plateforme. La date de la dernière mise à jour sera toujours indiquée en haut de cette Politique.</p>
+                
+                <p>Nous vous encourageons à consulter régulièrement cette Politique pour rester informé de la façon dont nous protégeons vos informations. Votre utilisation continue de la Plateforme après la publication des modifications constitue votre acceptation de ces modifications.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">10. Contact</h2>
+            
+            <div class="legal-subsection">
+                <p>Si vous avez des questions concernant cette Politique de Confidentialité ou sur la manière dont nous traitons vos données personnelles, vous pouvez contacter notre Délégué à la Protection des Données :</p>
+                <ul class="legal-list">
+                    <li>Par email : dpo@prekar.com</li>
+                    <li>Par courrier : Prekar SAS - DPO, 123 Avenue de la République, 75011 Paris, France</li>
+                    <li>Par téléphone : +33 1 23 45 67 89 (du lundi au vendredi, de 9h à 18h)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-date">
+            <p>La présente Politique de Confidentialité est en vigueur depuis le 1er avril 2025.</p>
+        </div>
+    </div>
+</div>
+{% endblock %} 

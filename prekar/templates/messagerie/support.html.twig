@@ -1,0 +1,306 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacter le support - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .support-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+        padding: 3rem 1.5rem;
+    }
+    
+    .support-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .support-header {
+        background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+        color: white;
+        padding: 2.5rem;
+        text-align: center;
+    }
+    
+    .support-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .support-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .support-content {
+        padding: 2.5rem;
+    }
+    
+    .support-section {
+        margin-bottom: 2.5rem;
+    }
+    
+    .support-section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        color: #2d3748;
+        position: relative;
+        padding-bottom: 0.75rem;
+    }
+    
+    .support-section-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #0072ff, #00c6ff);
+        border-radius: 10px;
+    }
+    
+    .contact-card {
+        display: flex;
+        align-items: center;
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    
+    .contact-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.06);
+    }
+    
+    .contact-icon {
+        background: linear-gradient(45deg, #0072ff, #00c6ff);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+    }
+    
+    .contact-details {
+        flex-grow: 1;
+    }
+    
+    .contact-type {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+    
+    .contact-value {
+        font-size: 1.25rem;
+        color: #0072ff;
+        font-weight: 500;
+    }
+    
+    .contact-description {
+        font-size: 0.95rem;
+        color: #718096;
+        margin-top: 0.5rem;
+    }
+    
+    .support-faq {
+        background: rgba(0,114,255,0.03);
+        border-radius: 15px;
+        padding: 1.5rem;
+    }
+    
+    .faq-item {
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 1.25rem;
+    }
+    
+    .faq-item:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    
+    .faq-question {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+    
+    .faq-answer {
+        font-size: 1rem;
+        color: #4a5568;
+        line-height: 1.6;
+    }
+    
+    .support-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        background: linear-gradient(45deg, #0072ff, #00c6ff);
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,114,255,0.2);
+    }
+    
+    .support-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,114,255,0.3);
+        color: white;
+    }
+    
+    .support-btn-secondary {
+        background: transparent;
+        color: #718096;
+        border: 1px solid #cbd5e0;
+    }
+    
+    .support-btn-secondary:hover {
+        background: #f7fafc;
+        color: #4a5568;
+        border-color: #a0aec0;
+    }
+    
+    .support-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+        .support-actions {
+            flex-direction: column;
+        }
+        
+        .support-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="support-wrapper">
+    <div class="support-container">
+        <div class="support-header">
+            <h1 class="support-title">Contacter le support</h1>
+            <p class="support-subtitle">Notre équipe est à votre disposition pour répondre à toutes vos questions et résoudre vos problèmes.</p>
+        </div>
+        
+        <div class="support-content">
+            {% if message is defined %}
+                <div class="alert alert-info" style="margin-bottom: 2rem; background-color: rgba(66,153,225,0.1); color: #2c5282; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #4299e1;">
+                    {{ message }}
+                </div>
+            {% endif %}
+            
+            <div class="support-section">
+                <h2 class="support-section-title">Comment pouvons-nous vous aider ?</h2>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-type">Messagerie instantanée</div>
+                        <div class="contact-value">Discutez avec un conseiller</div>
+                        <div class="contact-description">Notre équipe est disponible pour discuter en direct avec vous via notre système de messagerie intégré.</div>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-type">Email</div>
+                        <div class="contact-value">{{ email_support }}</div>
+                        <div class="contact-description">Envoyez-nous un email pour des questions non urgentes. Nous vous répondrons sous 24 à 48 heures.</div>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-type">Téléphone</div>
+                        <div class="contact-value">{{ telephone_support }}</div>
+                        <div class="contact-description">Appelez-nous du lundi au vendredi de 9h à 18h pour une assistance immédiate.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="support-section">
+                <h2 class="support-section-title">Questions fréquentes</h2>
+                
+                <div class="support-faq">
+                    <div class="faq-item">
+                        <div class="faq-question">Comment puis-je modifier ma réservation ?</div>
+                        <div class="faq-answer">Vous pouvez modifier votre réservation en vous rendant dans votre tableau de bord et en sélectionnant la réservation que vous souhaitez modifier. Cliquez ensuite sur le bouton "Modifier" et suivez les instructions.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Que faire en cas de problème avec un véhicule ?</div>
+                        <div class="faq-answer">Si vous rencontrez un problème avec un véhicule, contactez immédiatement le propriétaire via notre système de messagerie. Si le problème persiste, contactez notre service support par téléphone pour une assistance rapide.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Comment fonctionne le système d'assurance ?</div>
+                        <div class="faq-answer">Tous les véhicules loués sur Prekar sont couverts par notre assurance partenaire. Cette assurance couvre les dommages matériels et corporels en cas d'accident. Pour plus de détails, consultez notre page d'assurance.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="support-actions">
+                {% if no_admin is not defined or not no_admin %}
+                    <a href="{{ path('app_messagerie_index') }}" class="support-btn support-btn-secondary">
+                        <i class="fas fa-arrow-left mr-2"></i> Retour à la messagerie
+                    </a>
+                {% else %}
+                    <a href="mailto:{{ email_support }}" class="support-btn">
+                        <i class="fas fa-envelope mr-2"></i> Envoyer un email
+                    </a>
+                    <a href="tel:{{ telephone_support }}" class="support-btn">
+                        <i class="fas fa-phone-alt mr-2"></i> Appeler le support
+                    </a>
+                {% endif %}
+                
+                <a href="{{ path('app_faq') }}" class="support-btn support-btn-secondary">
+                    <i class="fas fa-question-circle mr-2"></i> Consulter la FAQ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

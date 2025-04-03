@@ -1,0 +1,276 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messagerie - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .messagerie-wrapper {
+        min-height: 80vh;
+        background: #ffffff;
+        padding: 2rem;
+        overflow: hidden;
+    }
+
+    .messagerie-container {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        animation: floatIn 0.5s ease-out;
+    }
+
+    .messagerie-title {
+        color: #203a43;
+        font-size: 2.5rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        position: relative;
+    }
+
+    .messagerie-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 4px;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        border-radius: 5px;
+    }
+
+    .conversation-list {
+        margin-top: 20px;
+    }
+    
+    .conversation-item {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .conversation-item:hover {
+        background-color: #e9ecef;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .conversation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    
+    .conversation-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: #203a43;
+    }
+    
+    .conversation-date {
+        color: #6c757d;
+        font-size: 14px;
+    }
+    
+    .conversation-preview {
+        color: #6c757d;
+        margin-top: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .conversation-badge {
+        display: inline-block;
+        min-width: 20px;
+        height: 20px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff7675, #d63031);
+        color: white;
+        text-align: center;
+        line-height: 20px;
+        font-size: 12px;
+        padding: 0 5px;
+        margin-left: 5px;
+        box-shadow: 0 2px 5px rgba(214, 48, 49, 0.3);
+        animation: pulse 1.5s infinite;
+    }
+    
+    .conversation-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        color: white;
+        box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+    }
+
+    .btn-outline-secondary {
+        background: transparent;
+        color: #6c757d;
+        border: 1px solid #6c757d;
+    }
+
+    .btn::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .btn:hover::after {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0, 114, 255, 0.4);
+    }
+
+    .btn-outline-secondary:hover {
+        background: #6c757d;
+        color: white;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 50px 0;
+        color: #6c757d;
+    }
+
+    .conversation-participants {
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #0072ff;
+    }
+
+    @keyframes floatIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+        .messagerie-container {
+            padding: 1.5rem;
+        }
+        .conversation-actions {
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="messagerie-wrapper">
+    <div class="messagerie-container">
+        <h1 class="messagerie-title">Messagerie</h1>
+        
+        <div class="conversation-actions">
+            <a href="{{ path('app_messagerie_nouvelle') }}" class="btn btn-primary">Nouvelle conversation</a>
+            <a href="{{ path('app_messagerie_support') }}" class="btn btn-outline-secondary">Contacter le support</a>
+        </div>
+        
+        <div class="conversation-list">
+            {% if conversations|length > 0 %}
+                {% for conversation in conversations %}
+                    {% set dernierMessage = conversation.dernierMessage %}
+                    {% set nonLus = 0 %}
+                    {% for message in conversation.messages %}
+                        {% if not message.lu and message.destinataire == app.user %}
+                            {% set nonLus = nonLus + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    
+                    <a href="{{ path('app_messagerie_conversation', {id: conversation.id}) }}" class="text-decoration-none">
+                        <div class="conversation-item">
+                            <div class="conversation-header">
+                                <div class="conversation-title">
+                                    {{ conversation.sujet }}
+                                    {% if nonLus > 0 %}
+                                        <span class="conversation-badge">{{ nonLus }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="conversation-date">
+                                    {% if dernierMessage %}
+                                        {{ dernierMessage.createdAt|date('d/m/Y H:i') }}
+                                    {% else %}
+                                        {{ conversation.createdAt|date('d/m/Y H:i') }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="conversation-participants">
+                                Participants:
+                                {% for participant in conversation.participants %}
+                                    {% if participant != app.user %}
+                                        {{ participant.nomUtilisateur }}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            
+                            {% if dernierMessage %}
+                                <div class="conversation-preview">
+                                    <strong>{{ dernierMessage.expediteur.nomUtilisateur }}</strong>: {{ dernierMessage.contenu }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>Vous n'avez pas encore de conversations.</p>
+                    <p>Commencez par <a href="{{ path('app_messagerie_nouvelle') }}" class="text-primary">créer une nouvelle conversation</a>.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 

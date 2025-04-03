@@ -1,26 +1,471 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ModificationProfilController!{% endblock %}
+{% block title %}Modification du profil{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .profile-edit-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+        padding: 3rem 1.5rem;
+    }
+    
+    .profile-edit-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .profile-edit-header {
+        background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+        color: white;
+        padding: 2rem;
+        position: relative;
+    }
+    
+    .profile-edit-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .profile-edit-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    .profile-edit-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 2rem;
+    }
+    
+    .profile-photo-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 1.5rem;
+        background: rgba(0,114,255,0.03);
+        border-radius: 15px;
+    }
+    
+    .current-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border: 4px solid white;
+        margin-bottom: 1.5rem;
+        background-color: #f0f4f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #718096;
+        font-size: 3rem;
+    }
+    
+    .profile-form-section {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #2d3748;
+        position: relative;
+        padding-bottom: 0.75rem;
+    }
+    
+    .form-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #0072ff, #00c6ff);
+        border-radius: 10px;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+    
+    .form-row {
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-full-width {
+        grid-column: span 2;
+    }
+    
+    .btn-submit {
+        background: linear-gradient(45deg, #0072ff, #00c6ff);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,114,255,0.2);
+        margin-top: 1rem;
+        min-width: 200px;
+        text-align: center;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,114,255,0.3);
+    }
+    
+    .alert {
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        font-weight: 500;
+    }
+    
+    .alert-success {
+        background-color: rgba(72,187,120,0.1);
+        color: #2f855a;
+        border-left: 4px solid #48bb78;
+    }
+    
+    .alert-error {
+        background-color: rgba(245,101,101,0.1);
+        color: #c53030;
+        border-left: 4px solid #f56565;
+    }
+    
+    .tabs {
+        display: flex;
+        background: #f7fafc;
+        border-bottom: 1px solid #edf2f7;
+        margin-bottom: 2rem;
+    }
+    
+    .tab {
+        padding: 1rem 2rem;
+        font-weight: 600;
+        color: #718096;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .tab.active {
+        color: #0072ff;
+    }
+    
+    .tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #0072ff, #00c6ff);
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    @media (max-width: 768px) {
+        .profile-edit-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-full-width {
+            grid-column: span 1;
+        }
+    }
+    
+    /* Style pour les champs du formulaire */
+    
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #4a5568;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8fafc;
+    }
+    
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #0072ff;
+        box-shadow: 0 0 0 3px rgba(0,114,255,0.1);
+    }
+    
+    input[type="file"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background-color: #f8fafc;
+        border: 1px dashed #cbd5e0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    
+    input[type="radio"] {
+        margin-right: 0.5rem;
+    }
+    
+    .radio-group {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+    }
+    
+    .radio-item {
+        display: flex;
+        align-items: center;
+    }
+    
+    .actions-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+    }
+    
+    .btn-cancel {
+        color: #718096;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+    
+    .btn-cancel:hover {
+        color: #4a5568;
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Gestion des onglets
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Retirer la classe active de tous les onglets
+                tabs.forEach(tab => tab.classList.remove('active'));
+                
+                // Ajouter la classe active à l'onglet cliqué
+                tab.classList.add('active');
+                
+                // Cacher tous les contenus d'onglet
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Afficher le contenu correspondant à l'onglet
+                const target = tab.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Prévisualisation de l'image
+        const photoInput = document.getElementById('{{ form.photoProfil.vars.id }}');
+        const currentPhoto = document.getElementById('current-photo');
+        
+        if (photoInput && currentPhoto) {
+            photoInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        currentPhoto.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.width = '100%';
+                        img.style.height = '100%';
+                        img.style.borderRadius = '50%';
+                        img.style.objectFit = 'cover';
+                        currentPhoto.appendChild(img);
+                    }
+                    
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Modifier mon profil</h1>
-
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success">{{ message }}</div>
-    {% endfor %}
-
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button type="submit">Enregistrer</button>
-    {{ form_end(form) }}
-
-    <a href="{{ path('app_page_profil_utilisateur') }}">Retour au profil</a>
+<div class="profile-edit-wrapper">
+    <div class="profile-edit-container">
+        <div class="profile-edit-header">
+            <h1 class="profile-edit-title">Modification du profil</h1>
+            <p class="profile-edit-subtitle">Mettez à jour vos informations personnelles et vos préférences</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-target="profile-tab">Informations personnelles</div>
+            <div class="tab" data-target="password-tab">Changer de mot de passe</div>
+        </div>
+        
+        <div class="profile-edit-content">
+            <!-- Messages flash -->
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success form-full-width">{{ message }}</div>
+            {% endfor %}
+            
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error form-full-width">{{ message }}</div>
+            {% endfor %}
+            
+            <!-- Onglet informations personnelles -->
+            <div id="profile-tab" class="tab-content active form-full-width">
+                {{ form_start(form, {'attr': {'class': 'form-grid'}}) }}
+                    <div class="profile-photo-section form-full-width">
+                        <div id="current-photo" class="current-photo">
+                            {% if app.user.photoProfilFilename %}
+                                <img src="{{ asset('uploads/photos/' ~ app.user.photoProfilFilename) }}" alt="Photo de profil">
+                            {% else %}
+                                <i class="fas fa-user"></i>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-row form-full-width">
+                            {{ form_label(form.photoProfil) }}
+                            {{ form_widget(form.photoProfil) }}
+                            <small>Formats acceptés : JPEG, PNG. Taille max : 1 Mo</small>
+                            {{ form_errors(form.photoProfil) }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.prenom) }}
+                        {{ form_widget(form.prenom) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.nom) }}
+                        {{ form_widget(form.nom) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.nom_Utilisateur) }}
+                        {{ form_widget(form.nom_Utilisateur) }}
+                        {{ form_errors(form.nom_Utilisateur) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.telephone) }}
+                        {{ form_widget(form.telephone) }}
+                        {{ form_errors(form.telephone) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(form.adresse) }}
+                        {{ form_widget(form.adresse) }}
+                        {{ form_errors(form.adresse) }}
+                    </div>
+                    
+                    <div class="form-row form-full-width">
+                        {{ form_label(form.sexe) }}
+                        <div class="radio-group">
+                            {% for choice in form.sexe %}
+                                <div class="radio-item">
+                                    {{ form_widget(choice) }}
+                                    {{ form_label(choice) }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {{ form_errors(form.sexe) }}
+                    </div>
+                    
+                    <div class="actions-row form-full-width">
+                        <a href="{{ path('app_page_profil_utilisateur') }}" class="btn-cancel">Annuler</a>
+                        <button type="submit" class="btn-submit">Enregistrer les modifications</button>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+            
+            <!-- Onglet mot de passe -->
+            <div id="password-tab" class="tab-content form-full-width">
+                {{ form_start(passwordForm, {'action': path('app_modification_password'), 'attr': {'class': 'form-grid'}}) }}
+                    <div class="form-row form-full-width">
+                        {{ form_label(passwordForm.oldPassword) }}
+                        {{ form_widget(passwordForm.oldPassword) }}
+                        {{ form_errors(passwordForm.oldPassword) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(passwordForm.newPassword.first) }}
+                        {{ form_widget(passwordForm.newPassword.first) }}
+                        {{ form_errors(passwordForm.newPassword.first) }}
+                    </div>
+                    
+                    <div class="form-row">
+                        {{ form_label(passwordForm.newPassword.second) }}
+                        {{ form_widget(passwordForm.newPassword.second) }}
+                        {{ form_errors(passwordForm.newPassword.second) }}
+                    </div>
+                    
+                    <div class="actions-row form-full-width">
+                        <a href="{{ path('app_page_profil_utilisateur') }}" class="btn-cancel">Annuler</a>
+                        <button type="submit" class="btn-submit">Modifier le mot de passe</button>
+                    </div>
+                {{ form_end(passwordForm) }}
+            </div>
+        </div>
+    </div>
 </div>
-
 {% endblock %}

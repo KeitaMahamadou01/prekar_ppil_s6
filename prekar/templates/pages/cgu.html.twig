@@ -1,0 +1,345 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conditions Générales d'Utilisation - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .legal-container {
+        max-width: 900px;
+        margin: 0 auto 60px;
+        line-height: 1.6;
+        color: #444;
+    }
+    
+    .legal-section {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .legal-section:last-child {
+        border-bottom: none;
+    }
+    
+    .section-title {
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 3px;
+        background: linear-gradient(90deg, #FF5F6D, #FFC371);
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+    
+    .legal-subsection {
+        margin-bottom: 20px;
+    }
+    
+    .legal-subsection h3 {
+        color: #0072ff;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    
+    .legal-list {
+        margin-left: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .legal-list li {
+        margin-bottom: 10px;
+    }
+    
+    .legal-date {
+        font-style: italic;
+        text-align: right;
+        margin-top: 30px;
+        color: #777;
+    }
+    
+    .legal-highlight {
+        background-color: rgba(0,123,255,0.05);
+        border-left: 3px solid #0072ff;
+        padding: 15px;
+        border-radius: 0 5px 5px 0;
+        margin: 20px 0;
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            padding: 40px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .legal-container {
+            padding: 0 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="container">
+        <h1>Conditions Générales d'Utilisation</h1>
+        <p>Dernière mise à jour : 1er avril 2025</p>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="container">
+    <div class="legal-container">
+        <div class="legal-section">
+            <h2 class="section-title">1. Introduction</h2>
+            
+            <div class="legal-subsection">
+                <p>Les présentes Conditions Générales d'Utilisation (ci-après "CGU") régissent l'accès et l'utilisation de la plateforme Prekar (ci-après la "Plateforme"), exploitée par la société Prekar SAS, au capital de 100 000 euros, immatriculée au RCS de Paris sous le numéro 123 456 789, dont le siège social est situé au 123 Avenue de la République, 75011 Paris, France (ci-après "Prekar" ou "nous").</p>
+                
+                <p>La Plateforme permet la mise en relation entre des propriétaires de véhicules souhaitant les louer (ci-après les "Propriétaires") et des personnes souhaitant louer ces véhicules (ci-après les "Locataires"). Les Propriétaires et les Locataires sont conjointement désignés les "Utilisateurs".</p>
+                
+                <p>En utilisant la Plateforme, vous acceptez expressément et sans réserve les présentes CGU. Si vous n'acceptez pas ces CGU, vous ne devez pas utiliser la Plateforme.</p>
+                
+                <p>Prekar se réserve le droit de modifier les présentes CGU à tout moment. Les Utilisateurs seront informés de toute modification par email et/ou par notification sur la Plateforme. L'utilisation continue de la Plateforme après notification des modifications constitue l'acceptation de ces modifications.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">2. Inscription et compte</h2>
+            
+            <div class="legal-subsection">
+                <h3>2.1 Conditions d'inscription</h3>
+                <p>Pour utiliser la Plateforme en tant que Locataire, vous devez :</p>
+                <ul class="legal-list">
+                    <li>Être âgé d'au moins 21 ans</li>
+                    <li>Disposer d'un permis de conduire valide depuis au moins 2 ans</li>
+                    <li>Fournir une pièce d'identité valide</li>
+                    <li>Disposer d'un moyen de paiement valide</li>
+                </ul>
+                
+                <p>Pour utiliser la Plateforme en tant que Propriétaire, vous devez :</p>
+                <ul class="legal-list">
+                    <li>Être âgé d'au moins 21 ans</li>
+                    <li>Être le propriétaire légal du véhicule ou disposer de l'autorisation du propriétaire</li>
+                    <li>Disposer d'un véhicule en règle (assurance, contrôle technique, etc.)</li>
+                    <li>Fournir une pièce d'identité valide</li>
+                    <li>Disposer d'un compte bancaire pour recevoir les paiements</li>
+                </ul>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>2.2 Création et gestion de compte</h3>
+                <p>Lors de votre inscription, vous vous engagez à fournir des informations exactes, complètes et à jour. Vous êtes seul responsable de la confidentialité de vos identifiants de connexion et de toutes les activités qui se déroulent sur votre compte.</p>
+                
+                <p>Vous devez informer immédiatement Prekar de toute utilisation non autorisée de votre compte ou de toute autre violation de sécurité. Prekar ne sera pas responsable des pertes ou dommages résultant du non-respect de ces obligations de sécurité.</p>
+                
+                <p>Prekar se réserve le droit de suspendre ou de supprimer votre compte en cas de violation des présentes CGU ou si nous avons des raisons de croire que votre compte est utilisé de manière frauduleuse.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>2.3 Vérification des informations</h3>
+                <p>Prekar peut procéder à la vérification des informations fournies par les Utilisateurs, notamment en ce qui concerne l'identité, le permis de conduire et les véhicules. Cette vérification est effectuée dans le but de renforcer la sécurité et la confiance au sein de la communauté Prekar.</p>
+                
+                <p>Prekar se réserve le droit de refuser l'inscription d'un Utilisateur ou de suspendre un compte si les informations fournies s'avèrent inexactes, incomplètes ou frauduleuses.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">3. Utilisation de la Plateforme</h2>
+            
+            <div class="legal-subsection">
+                <h3>3.1 Services proposés</h3>
+                <p>La Plateforme permet aux Propriétaires de proposer leurs véhicules à la location et aux Locataires de rechercher, réserver et louer ces véhicules.</p>
+                
+                <p>Prekar agit uniquement en tant qu'intermédiaire technique facilitant la mise en relation entre les Utilisateurs. Prekar n'est pas partie au contrat de location conclu entre le Propriétaire et le Locataire.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>3.2 Obligations des Propriétaires</h3>
+                <p>En tant que Propriétaire, vous vous engagez à :</p>
+                <ul class="legal-list">
+                    <li>Fournir des informations exactes et complètes concernant votre véhicule (marque, modèle, année, caractéristiques, etc.)</li>
+                    <li>Publier des photos récentes et fidèles de votre véhicule</li>
+                    <li>Garantir que votre véhicule est en bon état de fonctionnement, propre et conforme aux normes de sécurité</li>
+                    <li>Disposer d'une assurance valide couvrant la location de votre véhicule</li>
+                    <li>Remettre le véhicule avec le plein de carburant (sauf accord contraire avec le Locataire)</li>
+                    <li>Respecter les réservations confirmées et être ponctuel lors de la remise et la restitution du véhicule</li>
+                    <li>Effectuer un état des lieux détaillé avant et après chaque location</li>
+                </ul>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>3.3 Obligations des Locataires</h3>
+                <p>En tant que Locataire, vous vous engagez à :</p>
+                <ul class="legal-list">
+                    <li>Utiliser le véhicule conformément à sa destination normale et dans le respect du code de la route</li>
+                    <li>Ne pas sous-louer ou prêter le véhicule à un tiers</li>
+                    <li>Ne pas modifier le véhicule ou y installer des équipements sans l'accord du Propriétaire</li>
+                    <li>Restituer le véhicule dans l'état où vous l'avez reçu, avec le même niveau de carburant (sauf accord contraire avec le Propriétaire)</li>
+                    <li>Respecter les dates et heures de début et de fin de location</li>
+                    <li>Signaler immédiatement au Propriétaire et à Prekar tout incident ou dommage survenu pendant la location</li>
+                    <li>Ne pas utiliser le véhicule pour des activités illégales ou dangereuses</li>
+                </ul>
+            </div>
+            
+            <div class="legal-highlight">
+                <p><strong>Utilisation abusive et interdictions</strong> : Tout comportement abusif, frauduleux ou ne respectant pas les présentes CGU pourra entraîner la suspension ou la suppression de votre compte. Prekar se réserve le droit de signaler aux autorités compétentes tout comportement illégal.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">4. Réservations et paiements</h2>
+            
+            <div class="legal-subsection">
+                <h3>4.1 Processus de réservation</h3>
+                <p>Le Locataire effectue une demande de réservation pour un véhicule disponible sur la Plateforme. Le Propriétaire dispose de 24 heures pour accepter ou refuser cette demande. Une fois la demande acceptée, la réservation est confirmée et le paiement est débité.</p>
+                
+                <p>Prekar se réserve le droit d'annuler une réservation si nous avons des raisons de croire qu'elle est frauduleuse ou qu'elle ne respecte pas les présentes CGU.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>4.2 Prix et paiements</h3>
+                <p>Les prix des locations sont fixés librement par les Propriétaires. Prekar perçoit une commission sur chaque transaction, qui est clairement indiquée lors du processus de réservation.</p>
+                
+                <p>Le paiement s'effectue exclusivement via la Plateforme, par carte bancaire ou via les moyens de paiement proposés par Prekar. Tout paiement effectué directement entre Utilisateurs, en dehors de la Plateforme, est interdit et exclut Prekar de toute responsabilité.</p>
+                
+                <p>Le montant de la location est débité au moment de la confirmation de la réservation par le Propriétaire. Les fonds sont versés au Propriétaire 48 heures après la fin de la location, une fois que le Locataire a confirmé que tout s'est bien passé.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>4.3 Dépôt de garantie</h3>
+                <p>Un dépôt de garantie peut être demandé au Locataire lors de la réservation. Ce dépôt est destiné à couvrir d'éventuels dommages non couverts par l'assurance ou des frais supplémentaires (carburant, retard, etc.).</p>
+                
+                <p>Le dépôt de garantie est bloqué mais non débité au moment de la réservation. Il est automatiquement débloqué 7 jours après la fin de la location, sauf en cas de litige ou de dommages constatés.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>4.4 Annulations et remboursements</h3>
+                <p>Les conditions d'annulation et de remboursement sont les suivantes :</p>
+                <ul class="legal-list">
+                    <li>Annulation par le Locataire plus de 72h avant le début de la location : remboursement à 100%</li>
+                    <li>Annulation par le Locataire entre 72h et 24h avant le début de la location : remboursement à 50%</li>
+                    <li>Annulation par le Locataire moins de 24h avant le début de la location : aucun remboursement</li>
+                    <li>Annulation par le Propriétaire : remboursement intégral au Locataire, quelle que soit la date d'annulation</li>
+                </ul>
+                
+                <p>Des conditions d'annulation spécifiques peuvent s'appliquer en cas de force majeure (accident, maladie grave, etc.), sous réserve de présentation de justificatifs.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">5. Assurance et responsabilité</h2>
+            
+            <div class="legal-subsection">
+                <h3>5.1 Assurance</h3>
+                <p>Toutes les locations effectuées via la Plateforme Prekar bénéficient d'une assurance tous risques et d'une assistance 24/7. Cette assurance est souscrite par Prekar auprès d'un assureur partenaire et est incluse dans le prix de la location.</p>
+                
+                <p>L'assurance couvre :</p>
+                <ul class="legal-list">
+                    <li>Les dommages matériels causés au véhicule</li>
+                    <li>Les dommages causés aux tiers (responsabilité civile)</li>
+                    <li>Le vol du véhicule (sous certaines conditions)</li>
+                    <li>L'assistance en cas de panne ou d'accident</li>
+                </ul>
+                
+                <p>Une franchise (montant restant à la charge du Locataire en cas de sinistre) s'applique en cas de dommages. Le montant de cette franchise varie selon le type de véhicule et est clairement indiqué lors du processus de réservation.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>5.2 Responsabilité de Prekar</h3>
+                <p>Prekar agit uniquement en tant qu'intermédiaire technique facilitant la mise en relation entre les Utilisateurs. À ce titre, Prekar ne peut être tenu responsable :</p>
+                <ul class="legal-list">
+                    <li>De l'exactitude des informations fournies par les Utilisateurs</li>
+                    <li>Du comportement des Utilisateurs</li>
+                    <li>De la qualité ou de l'état des véhicules</li>
+                    <li>Des dommages ou incidents survenus pendant la location</li>
+                    <li>Des annulations de réservation</li>
+                </ul>
+                
+                <p>Prekar s'engage néanmoins à mettre en œuvre tous les moyens raisonnables pour assurer le bon fonctionnement de la Plateforme et pour vérifier les informations fournies par les Utilisateurs.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>5.3 Responsabilité des Utilisateurs</h3>
+                <p>Les Utilisateurs sont seuls responsables des informations qu'ils fournissent sur la Plateforme et de leur comportement. Ils s'engagent à respecter les présentes CGU et à utiliser la Plateforme de manière loyale et de bonne foi.</p>
+                
+                <p>En cas de dommages ou de litiges, les Utilisateurs s'engagent à collaborer avec Prekar et l'assureur pour résoudre la situation de manière amiable.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">6. Propriété intellectuelle et données personnelles</h2>
+            
+            <div class="legal-subsection">
+                <h3>6.1 Propriété intellectuelle</h3>
+                <p>L'ensemble des éléments de la Plateforme (textes, images, logos, code, etc.) sont protégés par le droit de la propriété intellectuelle et sont la propriété exclusive de Prekar.</p>
+                
+                <p>Toute reproduction, représentation, modification ou exploitation de tout ou partie de la Plateforme ou de son contenu, sans l'autorisation préalable et écrite de Prekar, est strictement interdite.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>6.2 Données personnelles</h3>
+                <p>Prekar collecte et traite les données personnelles des Utilisateurs conformément à sa Politique de Confidentialité, disponible sur la Plateforme. En utilisant la Plateforme, vous acceptez cette Politique de Confidentialité.</p>
+                
+                <p>Conformément à la réglementation applicable en matière de protection des données personnelles, vous disposez d'un droit d'accès, de rectification, d'effacement et de portabilité de vos données, ainsi que d'un droit d'opposition et de limitation du traitement. Pour exercer ces droits, vous pouvez contacter notre Délégué à la Protection des Données à l'adresse : dpo@prekar.com.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">7. Dispositions diverses</h2>
+            
+            <div class="legal-subsection">
+                <h3>7.1 Droit applicable et juridiction compétente</h3>
+                <p>Les présentes CGU sont régies par le droit français. Tout litige relatif à leur interprétation ou à leur exécution relève, à défaut d'accord amiable, de la compétence exclusive des tribunaux français.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>7.2 Nullité partielle</h3>
+                <p>Si une ou plusieurs stipulations des présentes CGU sont tenues pour non valides ou déclarées comme telles en application d'une loi, d'un règlement ou à la suite d'une décision définitive d'une juridiction compétente, les autres stipulations garderont toute leur force et leur portée.</p>
+            </div>
+            
+            <div class="legal-subsection">
+                <h3>7.3 Contact</h3>
+                <p>Pour toute question relative aux présentes CGU ou à la Plateforme, vous pouvez contacter notre service client à l'adresse : support@prekar.com ou par téléphone au +33 1 23 45 67 89 (du lundi au vendredi, de 9h à 18h).</p>
+            </div>
+        </div>
+        
+        <div class="legal-date">
+            <p>Les présentes Conditions Générales d'Utilisation sont en vigueur depuis le 15 mai 2025.</p>
+        </div>
+    </div>
+</div>
+{% endblock %} 

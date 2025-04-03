@@ -1,0 +1,304 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comment ça marche - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .section-title {
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #FF5F6D, #FFC371);
+        margin-top: 10px;
+        border-radius: 2px;
+    }
+    
+    .process-container {
+        padding: 30px 0 60px;
+    }
+    
+    .process-step {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 30px;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .process-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .step-number {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: linear-gradient(135deg, #FF5F6D, #FFC371);
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 800;
+        padding: 15px 25px;
+        border-radius: 0 12px 0 12px;
+        opacity: 0.9;
+    }
+    
+    .step-icon {
+        font-size: 3rem;
+        color: transparent;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        margin-bottom: 20px;
+    }
+    
+    .step-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .step-description {
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    
+    .step-tips {
+        background: rgba(0,123,255,0.05);
+        border-left: 3px solid #0072ff;
+        padding: 15px;
+        border-radius: 0 5px 5px 0;
+        margin-top: 20px;
+    }
+    
+    .step-tips h4 {
+        color: #0072ff;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+    
+    .step-tips p {
+        color: #555;
+        margin-bottom: 5px;
+    }
+    
+    .action-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #FF5F6D, #FFC371);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(255, 95, 109, 0.3);
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(255, 95, 109, 0.4);
+        color: white;
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        padding: 60px 0;
+        text-align: center;
+        color: white;
+        margin-top: 40px;
+        margin-bottom: 60px;
+    }
+    
+    .cta-section h2 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+        max-width: 700px;
+        margin: 0 auto 30px;
+        font-size: 1.1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            padding: 40px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .process-step {
+            padding: 20px;
+        }
+        
+        .step-number {
+            font-size: 1.5rem;
+            padding: 10px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="container">
+        <h1>Comment fonctionne Prekar ?</h1>
+        <p>Découvrez notre processus simple en 4 étapes pour louer ou proposer un véhicule</p>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <h2 class="section-title">Notre processus étape par étape</h2>
+            
+            <div class="process-container">
+                <!-- Étape 1 -->
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="step-title">Créez votre compte</h3>
+                    <p class="step-description">
+                        Commencez par créer votre compte gratuitement sur Prekar. Nous vous demanderons quelques informations de base pour établir votre profil. Pour assurer la sécurité de notre communauté, vous devrez vérifier votre identité et votre permis de conduire.
+                    </p>
+                    <p class="step-description">
+                        La vérification de votre permis est une étape essentielle pour garantir la confiance au sein de la communauté Prekar. Cette démarche ne prend que quelques minutes et est entièrement sécurisée.
+                    </p>
+                    <div class="step-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils</h4>
+                        <p>• Utilisez une adresse email que vous consultez régulièrement</p>
+                        <p>• Préparez une photo lisible de votre permis de conduire</p>
+                        <p>• Complétez entièrement votre profil pour gagner la confiance des autres utilisateurs</p>
+                    </div>
+                    {% if not app.user %}
+                        <a href="{{ path('app_register') }}" class="action-btn">Créer un compte</a>
+                    {% endif %}
+                </div>
+                
+                <!-- Étape 2 -->
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="step-title">Trouvez le véhicule idéal ou publiez votre offre</h3>
+                    <p class="step-description">
+                        <strong>Pour les locataires :</strong> Naviguez parmi les offres disponibles dans votre région. Utilisez nos filtres pour trouver rapidement un véhicule qui correspond à vos besoins : type de véhicule, dates, budget, options spécifiques, etc.
+                    </p>
+                    <p class="step-description">
+                        <strong>Pour les propriétaires :</strong> Publiez une annonce détaillée de votre véhicule en précisant ses caractéristiques, disponibilités, tarifs et conditions de location. Ajoutez des photos de qualité pour mettre en valeur votre véhicule.
+                    </p>
+                    <div class="step-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils</h4>
+                        <p>• Consultez les avis sur les propriétaires avant de réserver</p>
+                        <p>• Vérifiez bien les dates de disponibilité et les conditions spécifiques</p>
+                        <p>• Pour les propriétaires : publiez des photos nettes et sous plusieurs angles</p>
+                    </div>
+                    {% if app.user %}
+                        <a href="{{ path('app_offre_list') }}" class="action-btn">Voir les offres</a>
+                    {% endif %}
+                </div>
+                
+                <!-- Étape 3 -->
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="step-title">Réservez et confirmez</h3>
+                    <p class="step-description">
+                        <strong>Pour les locataires :</strong> Une fois que vous avez trouvé le véhicule qui vous convient, effectuez une demande de réservation en précisant les dates souhaitées. Le propriétaire recevra votre demande et pourra l'accepter ou la refuser.
+                    </p>
+                    <p class="step-description">
+                        <strong>Pour les propriétaires :</strong> Lorsque vous recevez une demande de réservation, vous pouvez échanger avec le locataire via notre messagerie sécurisée avant de prendre votre décision. Une fois la réservation acceptée, les détails du rendez-vous sont automatiquement partagés.
+                    </p>
+                    <div class="step-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils</h4>
+                        <p>• N'hésitez pas à poser toutes vos questions avant de confirmer</p>
+                        <p>• Utilisez notre messagerie interne pour toutes vos communications</p>
+                        <p>• Confirmez bien le lieu et l'heure de rendez-vous pour la remise des clés</p>
+                    </div>
+                </div>
+                
+                <!-- Étape 4 -->
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="step-title">Réalisez l'échange et profitez</h3>
+                    <p class="step-description">
+                        Le jour de la location, le propriétaire et le locataire se rencontrent pour effectuer l'état des lieux du véhicule et la remise des clés. Notre application vous guide à travers ce processus pour vous assurer que tout se passe bien.
+                    </p>
+                    <p class="step-description">
+                        À la fin de la période de location, un nouvel état des lieux est effectué lors de la restitution du véhicule. Les deux parties peuvent ensuite s'évaluer mutuellement, ce qui renforce la confiance au sein de notre communauté.
+                    </p>
+                    <div class="step-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils</h4>
+                        <p>• Vérifiez minutieusement l'état du véhicule avant et après la location</p>
+                        <p>• Prenez des photos lors de l'état des lieux pour éviter tout litige</p>
+                        <p>• Respectez l'heure de retour convenue</p>
+                        <p>• N'oubliez pas de laisser un avis après la location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Prêt à rejoindre l'aventure Prekar ?</h2>
+        <p>Que vous souhaitiez louer un véhicule ou rentabiliser le vôtre, Prekar vous offre une solution simple, économique et sécurisée.</p>
+        {% if not app.user %}
+            <a href="{{ path('app_register') }}" class="action-btn">S'inscrire maintenant</a>
+        {% else %}
+            <a href="{{ path('app_offre_list') }}" class="action-btn">Explorer les offres</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %} 
