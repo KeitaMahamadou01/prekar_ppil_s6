@@ -37,6 +37,9 @@ final class AbonnementController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($user);
+            $entityManager->flush();
+
             // Traitement de l'abonnement
             $typeAbo = $form->get('type');
             $dateToday = new DateTime('today');
@@ -53,11 +56,8 @@ final class AbonnementController extends AbstractController
                 $abonnement.setDateFin((new DateTime("$dateToday +1 year"))->format('Y-m-d'));
             }
 
-            $entityManager->persist($permis);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Votre permis a été soumis pour validation.');
-            return $this->redirectToRoute('app_page_profil_utilisateur');
+            $this->addFlash('success', 'Abonnement validé');
+            return $this->redirectToRoute('app_home_page');
         }
 
         return $this->render('abonnement/index.html.twig', [
