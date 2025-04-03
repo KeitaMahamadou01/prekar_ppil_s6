@@ -26,8 +26,6 @@ final class AbonnementController extends AbstractController
             $this->addFlash('danger', 'Seuls les emprunteurs peuvent souscrire à un abonnement.');
             return $this->redirectToRoute('app_home_page');
         }
-        // Vérifier qu'il n'est pas abonné
-        $aboDepart = $user->getAbonnement();
         $abonnement = new Abonnement();
 
         $form = $this->createForm(AbonnementType::class, $abonnement);
@@ -39,10 +37,13 @@ final class AbonnementController extends AbstractController
 
             // Traitement de l'abonnement
             $typeAbo = $form->get('type');
+            if($typeAbo != null){
+                $this->redirectToRoute('abonnement_paiement');
+            }
             $dateToday = new DateTime('today');
 
             $abonnement.setDateDebut($dateToday->format("Y-m-d"));
-
+            
             if($typeAbo=='journalier'){
                 $abonnement.setDateFin($dateToday->format("Y-m-d"));
             }
@@ -53,7 +54,13 @@ final class AbonnementController extends AbstractController
                 $abonnement.setDateFin((new DateTime("$dateToday +1 year"))->format('Y-m-d'));
             }
 
-            $user.setAbonnement($abonnement);
+            if($typeAbo==null){
+                $user.setAbonnement(null);
+            }
+            else{
+                $user.setAbonnement($abonnement);
+            }
+            
 
             $this->addFlash('success', 'Abonnement validé');
             return $this->redirectToRoute('app_home_page');
