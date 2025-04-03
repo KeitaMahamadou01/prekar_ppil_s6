@@ -1,0 +1,477 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de Cookies - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .legal-container {
+        max-width: 900px;
+        margin: 0 auto 60px;
+        line-height: 1.6;
+        color: #444;
+    }
+    
+    .legal-section {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .legal-section:last-child {
+        border-bottom: none;
+    }
+    
+    .section-title {
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 3px;
+        background: linear-gradient(90deg, #FF5F6D, #FFC371);
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+    
+    .legal-subsection {
+        margin-bottom: 20px;
+    }
+    
+    .legal-subsection h3 {
+        color: #0072ff;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    
+    .legal-list {
+        margin-left: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .legal-list li {
+        margin-bottom: 10px;
+    }
+    
+    .legal-date {
+        font-style: italic;
+        text-align: right;
+        margin-top: 30px;
+        color: #777;
+    }
+    
+    .cookie-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+    
+    .cookie-table th, .cookie-table td {
+        border: 1px solid #e0e0e0;
+        padding: 12px 15px;
+        text-align: left;
+    }
+    
+    .cookie-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .cookie-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    
+    .cookie-table tr:hover {
+        background-color: #f0f7ff;
+    }
+    
+    .cookie-category {
+        margin-top: 30px;
+        padding: 15px;
+        background-color: rgba(0,123,255,0.05);
+        border-left: 3px solid #0072ff;
+        border-radius: 0 5px 5px 0;
+    }
+    
+    .cookie-category h3 {
+        color: #0072ff;
+        margin-bottom: 10px;
+    }
+    
+    .btn-cookie {
+        display: inline-block;
+        padding: 12px 25px;
+        margin: 10px 5px;
+        background: linear-gradient(45deg, #FF5F6D, #FFC371);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(255, 95, 109, 0.3);
+        border: none;
+        cursor: pointer;
+    }
+    
+    .btn-cookie:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(255, 95, 109, 0.4);
+        color: white;
+    }
+    
+    .btn-cookie-outline {
+        background: transparent;
+        border: 2px solid #FF5F6D;
+        color: #FF5F6D;
+    }
+    
+    .btn-cookie-outline:hover {
+        background: rgba(255, 95, 109, 0.1);
+        color: #FF5F6D;
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            padding: 40px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .legal-container {
+            padding: 0 20px;
+        }
+        
+        .cookie-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fonctions pour gérer les cookies
+        function acceptAllCookies() {
+            // Simuler l'acceptation de tous les cookies
+            document.getElementById('cookie-message').innerHTML = '<div class="alert alert-success">Tous les cookies ont été acceptés. Merci!</div>';
+            setTimeout(function() {
+                document.getElementById('cookie-message').innerHTML = '';
+            }, 3000);
+        }
+        
+        function refuseAllCookies() {
+            // Simuler le refus de tous les cookies sauf essentiels
+            document.getElementById('cookie-message').innerHTML = '<div class="alert alert-info">Seuls les cookies essentiels seront utilisés.</div>';
+            setTimeout(function() {
+                document.getElementById('cookie-message').innerHTML = '';
+            }, 3000);
+        }
+        
+        function customizeCookies() {
+            // Afficher les options de personnalisation
+            document.getElementById('cookie-preferences').style.display = 'block';
+            document.getElementById('cookie-main-buttons').style.display = 'none';
+        }
+        
+        function saveCookiePreferences() {
+            // Simuler la sauvegarde des préférences
+            document.getElementById('cookie-preferences').style.display = 'none';
+            document.getElementById('cookie-main-buttons').style.display = 'block';
+            document.getElementById('cookie-message').innerHTML = '<div class="alert alert-success">Vos préférences ont été enregistrées. Merci!</div>';
+            setTimeout(function() {
+                document.getElementById('cookie-message').innerHTML = '';
+            }, 3000);
+        }
+        
+        // Ajouter les écouteurs d'événements aux boutons
+        document.getElementById('accept-all-cookies').addEventListener('click', acceptAllCookies);
+        document.getElementById('refuse-all-cookies').addEventListener('click', refuseAllCookies);
+        document.getElementById('customize-cookies').addEventListener('click', customizeCookies);
+        document.getElementById('save-preferences').addEventListener('click', saveCookiePreferences);
+    });
+</script>
+{% endblock %}
+
+{% block body %}
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="container">
+        <h1>Politique relative aux Cookies</h1>
+        <p>Dernière mise à jour : 1er avril 2025</p>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="container">
+    <div class="legal-container">
+        <div class="legal-section">
+            <h2 class="section-title">1. Qu'est-ce qu'un cookie ?</h2>
+            
+            <div class="legal-subsection">
+                <p>Un cookie est un petit fichier texte qu'un site web sauvegarde sur votre ordinateur ou appareil mobile lorsque vous visitez ce site. Il permet au site web de mémoriser vos actions et préférences (comme l'identifiant de connexion, la langue, la taille des caractères et d'autres paramètres d'affichage) pendant un certain temps, pour que vous n'ayez pas à les indiquer à nouveau lorsque vous revenez sur le site ou naviguez d'une page à une autre.</p>
+                
+                <p>Les cookies sont largement utilisés pour permettre aux sites web de fonctionner, ou de fonctionner plus efficacement, ainsi que pour fournir des informations aux propriétaires du site. Ils peuvent être "persistants" (ils restent sur votre appareil jusqu'à ce que vous les supprimiez) ou "de session" (ils sont supprimés lorsque vous fermez votre navigateur).</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">2. Comment utilisons-nous les cookies ?</h2>
+            
+            <div class="legal-subsection">
+                <p>La plateforme Prekar utilise des cookies pour diverses raisons, notamment pour :</p>
+                <ul class="legal-list">
+                    <li>Assurer le bon fonctionnement de notre plateforme</li>
+                    <li>Mémoriser vos préférences et paramètres</li>
+                    <li>Améliorer votre expérience utilisateur</li>
+                    <li>Analyser l'utilisation de notre plateforme pour l'améliorer</li>
+                    <li>Personnaliser le contenu et les annonces</li>
+                    <li>Vous permettre de partager du contenu sur les réseaux sociaux</li>
+                </ul>
+                
+                <p>Nous utilisons différents types de cookies sur notre plateforme, que nous avons classés dans les catégories suivantes :</p>
+            </div>
+            
+            <div class="cookie-category">
+                <h3>Cookies essentiels</h3>
+                <p>Ces cookies sont nécessaires au fonctionnement de notre plateforme et ne peuvent pas être désactivés dans nos systèmes. Ils sont généralement établis en réponse à des actions que vous effectuez et qui constituent une demande de services, telles que la définition de vos préférences de confidentialité, la connexion ou le remplissage de formulaires. Vous pouvez configurer votre navigateur pour qu'il bloque ou vous avertisse de l'existence de ces cookies, mais certaines parties du site ne fonctionneront pas correctement.</p>
+            </div>
+            
+            <div class="cookie-category">
+                <h3>Cookies d'analyse et de performance</h3>
+                <p>Ces cookies nous permettent de compter les visites et les sources de trafic afin d'évaluer et d'améliorer les performances de notre plateforme. Ils nous aident à savoir quelles pages sont les plus et les moins populaires et à voir comment les visiteurs naviguent sur la plateforme. Toutes les informations collectées par ces cookies sont agrégées et donc anonymes. Si vous n'autorisez pas ces cookies, nous ne saurons pas quand vous avez visité notre plateforme.</p>
+            </div>
+            
+            <div class="cookie-category">
+                <h3>Cookies de fonctionnalité</h3>
+                <p>Ces cookies permettent à la plateforme d'offrir une fonctionnalité et une personnalisation améliorées. Ils peuvent être définis par nous ou par des fournisseurs tiers dont nous avons ajouté les services à nos pages. Si vous n'autorisez pas ces cookies, certains ou tous ces services peuvent ne pas fonctionner correctement.</p>
+            </div>
+            
+            <div class="cookie-category">
+                <h3>Cookies de ciblage et publicitaires</h3>
+                <p>Ces cookies peuvent être définis par nos partenaires publicitaires via notre plateforme. Ils peuvent être utilisés par ces entreprises pour établir un profil de vos intérêts et vous proposer des publicités pertinentes sur d'autres sites web. Ils ne stockent pas directement des informations personnelles, mais sont basés sur l'identification unique de votre navigateur et de votre appareil Internet. Si vous n'autorisez pas ces cookies, vous ferez l'expérience d'une publicité moins ciblée.</p>
+            </div>
+            
+            <div class="cookie-category">
+                <h3>Cookies de réseaux sociaux</h3>
+                <p>Ces cookies sont définis par divers services de réseaux sociaux que nous avons ajoutés à la plateforme pour vous permettre de partager notre contenu avec vos amis et réseaux. Ils peuvent suivre votre navigateur sur d'autres sites et construire un profil de vos intérêts, ce qui peut avoir un impact sur le contenu et les messages que vous voyez sur d'autres sites web que vous visitez. Si vous n'autorisez pas ces cookies, vous ne pourrez peut-être pas utiliser ou voir ces outils de partage.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">3. Liste des cookies utilisés</h2>
+            
+            <div class="legal-subsection">
+                <p>Voici une liste détaillée des cookies que nous utilisons sur notre plateforme :</p>
+                
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Nom du cookie</th>
+                            <th>Catégorie</th>
+                            <th>Finalité</th>
+                            <th>Durée</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PHPSESSID</td>
+                            <td>Essentiel</td>
+                            <td>Maintient la session de l'utilisateur pendant sa navigation sur le site</td>
+                            <td>Session</td>
+                        </tr>
+                        <tr>
+                            <td>prekar_user</td>
+                            <td>Essentiel</td>
+                            <td>Stocke l'identifiant de l'utilisateur connecté</td>
+                            <td>1 an</td>
+                        </tr>
+                        <tr>
+                            <td>prekar_token</td>
+                            <td>Essentiel</td>
+                            <td>Sécurise l'authentification de l'utilisateur</td>
+                            <td>1 jour</td>
+                        </tr>
+                        <tr>
+                            <td>prekar_lang</td>
+                            <td>Fonctionnalité</td>
+                            <td>Mémorise la langue choisie par l'utilisateur</td>
+                            <td>1 an</td>
+                        </tr>
+                        <tr>
+                            <td>prekar_theme</td>
+                            <td>Fonctionnalité</td>
+                            <td>Mémorise les préférences d'affichage de l'utilisateur</td>
+                            <td>1 an</td>
+                        </tr>
+                        <tr>
+                            <td>_ga</td>
+                            <td>Analyse</td>
+                            <td>Utilisé par Google Analytics pour distinguer les utilisateurs</td>
+                            <td>2 ans</td>
+                        </tr>
+                        <tr>
+                            <td>_gid</td>
+                            <td>Analyse</td>
+                            <td>Utilisé par Google Analytics pour distinguer les utilisateurs</td>
+                            <td>24 heures</td>
+                        </tr>
+                        <tr>
+                            <td>_gat</td>
+                            <td>Analyse</td>
+                            <td>Utilisé par Google Analytics pour limiter le taux de demandes</td>
+                            <td>1 minute</td>
+                        </tr>
+                        <tr>
+                            <td>_fbp</td>
+                            <td>Publicitaire</td>
+                            <td>Utilisé par Facebook pour diffuser des publicités pertinentes</td>
+                            <td>3 mois</td>
+                        </tr>
+                        <tr>
+                            <td>fr</td>
+                            <td>Publicitaire</td>
+                            <td>Utilisé par Facebook pour diffuser des publicités pertinentes</td>
+                            <td>3 mois</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p>Cette liste peut être mise à jour périodiquement pour refléter les changements dans notre utilisation des cookies.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">4. Comment gérer vos préférences en matière de cookies</h2>
+            
+            <div class="legal-subsection">
+                <p>Vous pouvez gérer vos préférences en matière de cookies de différentes manières :</p>
+                
+                <h3>4.1 Via notre outil de gestion des cookies</h3>
+                <p>Vous pouvez utiliser notre outil de gestion des cookies pour définir vos préférences. Cet outil vous permet d'accepter ou de refuser certaines catégories de cookies.</p>
+                
+                <div id="cookie-message"></div>
+                
+                <div id="cookie-main-buttons" style="text-align: center; margin: 30px 0;">
+                    <button id="accept-all-cookies" class="btn-cookie">Accepter tous les cookies</button>
+                    <button id="refuse-all-cookies" class="btn-cookie btn-cookie-outline">Refuser les cookies non essentiels</button>
+                    <button id="customize-cookies" class="btn-cookie btn-cookie-outline">Personnaliser mes choix</button>
+                </div>
+                
+                <div id="cookie-preferences" style="display: none; background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="margin-top: 0;">Personnaliser vos préférences</h3>
+                    
+                    <div class="form-check" style="margin: 15px 0;">
+                        <input type="checkbox" id="essential-cookies" checked disabled style="margin-right: 10px;">
+                        <label for="essential-cookies"><strong>Cookies essentiels</strong> (nécessaires au fonctionnement du site)</label>
+                    </div>
+                    
+                    <div class="form-check" style="margin: 15px 0;">
+                        <input type="checkbox" id="analytics-cookies" style="margin-right: 10px;">
+                        <label for="analytics-cookies"><strong>Cookies d'analyse et de performance</strong></label>
+                    </div>
+                    
+                    <div class="form-check" style="margin: 15px 0;">
+                        <input type="checkbox" id="functional-cookies" style="margin-right: 10px;">
+                        <label for="functional-cookies"><strong>Cookies de fonctionnalité</strong></label>
+                    </div>
+                    
+                    <div class="form-check" style="margin: 15px 0;">
+                        <input type="checkbox" id="advertising-cookies" style="margin-right: 10px;">
+                        <label for="advertising-cookies"><strong>Cookies de ciblage et publicitaires</strong></label>
+                    </div>
+                    
+                    <div class="form-check" style="margin: 15px 0;">
+                        <input type="checkbox" id="social-cookies" style="margin-right: 10px;">
+                        <label for="social-cookies"><strong>Cookies de réseaux sociaux</strong></label>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button id="save-preferences" class="btn-cookie">Enregistrer mes préférences</button>
+                    </div>
+                </div>
+                
+                <h3>4.2 Via les paramètres de votre navigateur</h3>
+                <p>La plupart des navigateurs web permettent de gérer vos préférences en matière de cookies. Vous pouvez configurer votre navigateur pour qu'il refuse les cookies ou supprime certains cookies. De manière générale, vous trouverez ces paramètres dans le menu "Options" ou "Préférences" de votre navigateur.</p>
+                
+                <p>Voici les instructions pour gérer les cookies dans les navigateurs les plus courants :</p>
+                <ul class="legal-list">
+                    <li><strong>Chrome</strong> : Menu > Paramètres > Afficher les paramètres avancés > Confidentialité > Paramètres de contenu</li>
+                    <li><strong>Firefox</strong> : Menu > Options > Vie privée > Historique > Paramètres personnalisés</li>
+                    <li><strong>Internet Explorer</strong> : Menu > Options Internet > Confidentialité > Paramètres</li>
+                    <li><strong>Safari</strong> : Préférences > Confidentialité</li>
+                    <li><strong>Edge</strong> : Menu > Paramètres > Confidentialité et sécurité</li>
+                </ul>
+                
+                <p>Veuillez noter que la restriction des cookies peut avoir un impact sur certaines fonctionnalités de notre plateforme.</p>
+                
+                <h3>4.3 Via des plateformes spécialisées</h3>
+                <p>Pour les cookies publicitaires, vous pouvez également définir vos préférences via des plateformes comme :</p>
+                <ul class="legal-list">
+                    <li><a href="http://www.youronlinechoices.com/" target="_blank">Your Online Choices</a></li>
+                    <li><a href="http://optout.networkadvertising.org/" target="_blank">Network Advertising Initiative</a></li>
+                    <li><a href="http://optout.aboutads.info/" target="_blank">Digital Advertising Alliance</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">5. Modifications de notre politique relative aux cookies</h2>
+            
+            <div class="legal-subsection">
+                <p>Nous pouvons modifier cette politique relative aux cookies de temps à autre. Lorsque nous apportons des modifications importantes, nous vous en informerons par une notification visible sur notre plateforme. La date de la dernière mise à jour sera toujours indiquée en haut de cette politique.</p>
+                
+                <p>Nous vous encourageons à consulter régulièrement cette politique pour rester informé de la façon dont nous utilisons les cookies.</p>
+            </div>
+        </div>
+        
+        <div class="legal-section">
+            <h2 class="section-title">6. Contact</h2>
+            
+            <div class="legal-subsection">
+                <p>Si vous avez des questions concernant notre utilisation des cookies, vous pouvez contacter notre Délégué à la Protection des Données :</p>
+                <ul class="legal-list">
+                    <li>Par email : dpo@prekar.com</li>
+                    <li>Par courrier : Prekar SAS - DPO, 123 Avenue de la République, 75011 Paris, France</li>
+                    <li>Par téléphone : +33 1 23 45 67 89 (du lundi au vendredi, de 9h à 18h)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="legal-date">
+            <p>La présente politique relative aux cookies est en vigueur depuis le 15 mai 2025.</p>
+        </div>
+    </div>
+</div>
+{% endblock %} 

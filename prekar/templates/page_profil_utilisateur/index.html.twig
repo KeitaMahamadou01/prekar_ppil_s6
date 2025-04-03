@@ -6,49 +6,73 @@
     <style>
         .profile-wrapper {
             min-height: 100vh;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+            padding: 3rem 1.5rem;
         }
 
         .profile-container {
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.97);
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-            padding: 3rem;
-            position: relative;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
             animation: floatIn 0.8s ease-out;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+            color: white;
+            padding: 2.5rem;
+            position: relative;
+            text-align: center;
         }
 
         .profile-title {
-            color: #203a43;
             font-size: 2.5rem;
             font-weight: 800;
-            text-align: center;
-            margin-bottom: 3rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            background: linear-gradient(to right, #00c6ff, #0072ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
-        .profile-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 5px;
-            background: linear-gradient(to right, #00c6ff, #0072ff);
-            border-radius: 5px;
+        .profile-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #f0f4f8;
+            border: 5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 0 auto;
+            position: relative;
+            top: 30px;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #a0aec0;
+        }
+
+        .profile-body {
+            padding: 3.5rem 2.5rem 2.5rem;
         }
 
         .profile-info {
@@ -61,57 +85,143 @@
         }
 
         .profile-info:hover {
-            transform: scale(1.02);
+            transform: translateY(-5px);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
         }
 
-        .profile-info p {
-            margin: 1rem 0;
-            font-size: 1.2rem;
-            color: #203a43;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #ecf0f3;
-        }
-
-        .profile-info p:last-child {
-            border-bottom: none;
-        }
-
-        .profile-info strong {
+        .profile-section-title {
+            font-size: 1.4rem;
             font-weight: 700;
-            color: #0072ff;
-            min-width: 120px;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .profile-section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #0072ff, #00c6ff);
+            border-radius: 10px;
+        }
+
+        .profile-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .profile-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .profile-item-label {
+            font-weight: 600;
+            color: #718096;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-item-value {
+            font-size: 1.1rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .profile-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .profile-btn-primary {
+            background: linear-gradient(45deg, #0072ff, #00c6ff);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 114, 255, 0.2);
+        }
+
+        .profile-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 114, 255, 0.3);
+            color: white;
+        }
+
+        .profile-btn-secondary {
+            background: transparent;
+            color: #718096;
+            border: 1px solid #cbd5e0;
+        }
+
+        .profile-btn-secondary:hover {
+            background: #f7fafc;
+            color: #4a5568;
+            border-color: #a0aec0;
+        }
+
+        .profile-alerts {
+            margin-bottom: 2rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: rgba(72, 187, 120, 0.1);
+            color: #2f855a;
+            border-left: 4px solid #48bb78;
         }
 
         @keyframes floatIn {
-            from { opacity: 0; transform: translateY(60px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 768px) {
-            .profile-container {
-                margin: 1rem;
-                padding: 2rem;
+            .profile-data {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-avatar {
+                width: 150px;
+                height: 150px;
             }
 
             .profile-title {
                 font-size: 2rem;
             }
 
-            .profile-info p {
-                font-size: 1rem;
+            .profile-actions {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
+                align-items: stretch;
             }
 
-            .profile-info strong {
-                min-width: auto;
+            .profile-btn {
+                margin-left: 0;
+                margin-bottom: 1rem;
+                text-align: center;
+                justify-content: center;
             }
         }
     </style>
@@ -120,12 +230,62 @@
 {% block body %}
     <div class="profile-wrapper">
         <div class="profile-container">
-            <h1 class="profile-title">Profil de {{ utilisateur.nom }}</h1>
-
-            <div class="profile-info">
-                <p><strong>Email:</strong> {{ utilisateur.email }}</p>
-                <p><strong>Téléphone:</strong> {{ utilisateur.telephone }}</p>
-                <p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
+            <div class="profile-header">
+                <h1 class="profile-title">{{ utilisateur.prenom }} {{ utilisateur.nom }}</h1>
+                <p class="profile-subtitle">@{{ utilisateur.nomUtilisateur }}</p>
+                
+                <div class="profile-avatar">
+                    {% if utilisateur.photoProfilFilename %}
+                        <img src="{{ asset('uploads/photos/' ~ utilisateur.photoProfilFilename) }}" alt="Photo de profil">
+                    {% else %}
+                        <div class="placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="profile-body">
+                <div class="profile-alerts">
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="profile-info">
+                    <h2 class="profile-section-title">Informations personnelles</h2>
+                    
+                    <div class="profile-data">
+                        <div class="profile-item">
+                            <span class="profile-item-label">Email</span>
+                            <span class="profile-item-value">{{ utilisateur.email }}</span>
+                        </div>
+                        
+                        <div class="profile-item">
+                            <span class="profile-item-label">Téléphone</span>
+                            <span class="profile-item-value">{{ utilisateur.telephone ?: 'Non renseigné' }}</span>
+                        </div>
+                        
+                        <div class="profile-item">
+                            <span class="profile-item-label">Adresse</span>
+                            <span class="profile-item-value">{{ utilisateur.adresse ?: 'Non renseignée' }}</span>
+                        </div>
+                        
+                        <div class="profile-item">
+                            <span class="profile-item-label">Sexe</span>
+                            <span class="profile-item-value">{{ utilisateur.sexe ? utilisateur.sexe|capitalize : 'Non renseigné' }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <a href="{{ path('app_home_page') }}" class="profile-btn profile-btn-secondary">
+                        <i class="fas fa-arrow-left mr-2"></i> Retour
+                    </a>
+                    <a href="{{ path('app_modification_profil') }}" class="profile-btn profile-btn-primary">
+                        <i class="fas fa-edit mr-2"></i> Modifier mon profil
+                    </a>
+                </div>
             </div>
         </div>
     </div>

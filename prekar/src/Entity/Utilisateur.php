@@ -56,6 +56,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $sexe = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $photoProfilFilename = null;
+
     #[ORM\ManyToOne(inversedBy: 'nom_Utilisateur')]
     private ?Abonnement $abonnement = null;
 
@@ -80,10 +83,38 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?bool $ban = false;
 
+    /**
+     * @var Collection<int, Message>
+     */
+    #[ORM\OneToMany(mappedBy: 'expediteur', targetEntity: Message::class)]
+    private Collection $messagesEnvoyes;
+
+    /**
+     * @var Collection<int, Message>
+     */
+    #[ORM\OneToMany(mappedBy: 'destinataire', targetEntity: Message::class)]
+    private Collection $messagesRecus;
+
+    /**
+     * @var Collection<int, Conversation>
+     */
+    #[ORM\ManyToMany(targetEntity: Conversation::class, mappedBy: 'participants')]
+    private Collection $conversations;
+
+    /**
+     * @var Collection<int, Conversation>
+     */
+    #[ORM\OneToMany(mappedBy: 'createur', targetEntity: Conversation::class)]
+    private Collection $conversationsCreees;
+
     public function __construct()
     {
         $this->nom_Administrateur = new ArrayCollection();
         $this->avis = new ArrayCollection();
+        $this->messagesEnvoyes = new ArrayCollection();
+        $this->messagesRecus = new ArrayCollection();
+        $this->conversations = new ArrayCollection();
+        $this->conversationsCreees = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -233,6 +264,18 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function getPhotoProfilFilename(): ?string
+    {
+        return $this->photoProfilFilename;
+    }
+
+    public function setPhotoProfilFilename(?string $photoProfilFilename): static
+    {
+        $this->photoProfilFilename = $photoProfilFilename;
+
+        return $this;
+    }
+
     public function getAbonnement(): ?Abonnement
     {
         return $this->abonnement;
@@ -341,5 +384,137 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         $this->ban = $ban;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Message>
+     */
+    public function getMessagesEnvoyes(): Collection
+    {
+        return $this->messagesEnvoyes;
+    }
+
+    public function addMessagesEnvoye(Message $messagesEnvoye): static
+    {
+        if (!$this->messagesEnvoyes->contains($messagesEnvoye)) {
+            $this->messagesEnvoyes->add($messagesEnvoye);
+            $messagesEnvoye->setExpediteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMessagesEnvoye(Message $messagesEnvoye): static
+    {
+        if ($this->messagesEnvoyes->removeElement($messagesEnvoye)) {
+            // set the owning side to null (unless already changed)
+            if ($messagesEnvoye->getExpediteur() === $this) {
+                $messagesEnvoye->setExpediteur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Message>
+     */
+    public function getMessagesRecus(): Collection
+    {
+        return $this->messagesRecus;
+    }
+
+    public function addMessagesRecu(Message $messagesRecu): static
+    {
+        if (!$this->messagesRecus->contains($messagesRecu)) {
+            $this->messagesRecus->add($messagesRecu);
+            $messagesRecu->setDestinataire($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMessagesRecu(Message $messagesRecu): static
+    {
+        if ($this->messagesRecus->removeElement($messagesRecu)) {
+            // set the owning side to null (unless already changed)
+            if ($messagesRecu->getDestinataire() === $this) {
+                $messagesRecu->setDestinataire(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Conversation>
+     */
+    public function getConversations(): Collection
+    {
+        return $this->conversations;
+    }
+
+    public function addConversation(Conversation $conversation): static
+    {
+        if (!$this->conversations->contains($conversation)) {
+            $this->conversations->add($conversation);
+            $conversation->addParticipant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeConversation(Conversation $conversation): static
+    {
+        if ($this->conversations->contains($conversation)) {
+            $this->conversations->removeElement($conversation);
+            $conversation->removeParticipant($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Conversation>
+     */
+    public function getConversationsCreees(): Collection
+    {
+        return $this->conversationsCreees;
+    }
+
+    public function addConversationsCreee(Conversation $conversationsCreee): static
+    {
+        if (!$this->conversationsCreees->contains($conversationsCreee)) {
+            $this->conversationsCreees->add($conversationsCreee);
+            $conversationsCreee->setCreateur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeConversationsCreee(Conversation $conversationsCreee): static
+    {
+        if ($this->conversationsCreees->removeElement($conversationsCreee)) {
+            // set the owning side to null (unless already changed)
+            if ($conversationsCreee->getCreateur() === $this) {
+                $conversationsCreee->setCreateur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Retourne le nombre de messages non lus pour l'utilisateur
+     */
+    public function getNombreMessagesNonLus(): int
+    {
+        $count = 0;
+        foreach ($this->messagesRecus as $message) {
+            if (!$message->isLu()) {
+                $count++;
+            }
+        }
+        return $count;
     }
 }

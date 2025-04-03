@@ -33,6 +33,21 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * Trouve un administrateur (avec ROLE_ADMIN ou ROLE_SUPER_ADMIN)
+     */
+    public function findOneByRoleAdmin(): ?Utilisateur
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.roles LIKE :admin OR u.roles LIKE :superadmin')
+            ->setParameter('admin', '%ROLE_ADMIN%')
+            ->setParameter('superadmin', '%ROLE_SUPER_ADMIN%')
+            ->orderBy('u.id', 'ASC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     //    /**
     //     * @return Utilisateur[] Returns an array of Utilisateur objects
     //     */

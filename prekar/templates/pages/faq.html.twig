@@ -1,0 +1,349 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Foire Aux Questions - Prekar{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, rgba(0,123,255,0.9) 0%, rgba(106,90,205,0.9) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .faq-container {
+        max-width: 900px;
+        margin: 0 auto 60px;
+    }
+    
+    .faq-section {
+        margin-bottom: 50px;
+    }
+    
+    .section-title {
+        color: #333;
+        margin-bottom: 30px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #FF5F6D, #FFC371);
+        margin-top: 10px;
+        border-radius: 2px;
+    }
+    
+    .faq-item {
+        margin-bottom: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .faq-item:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+    
+    .faq-question {
+        background: #fff;
+        padding: 20px 25px;
+        cursor: pointer;
+        position: relative;
+        font-weight: 600;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 4px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .faq-question:hover {
+        background: #f8f9fa;
+        border-left-color: #0072ff;
+    }
+    
+    .faq-question.active {
+        border-left-color: #0072ff;
+        background: linear-gradient(90deg, rgba(0,114,255,0.05), rgba(0,0,0,0));
+    }
+    
+    .faq-question i {
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        color: #0072ff;
+    }
+    
+    .faq-question.active i {
+        transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+        background: #fff;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .faq-answer-content {
+        padding: 0 25px 25px;
+        color: #555;
+        line-height: 1.6;
+    }
+    
+    .faq-answer.active {
+        max-height: 1000px;
+        padding: 0;
+    }
+    
+    .contact-box {
+        background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(106,90,205,0.1) 100%);
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 40px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .contact-box h3 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+    
+    .contact-box p {
+        color: #555;
+        margin-bottom: 20px;
+    }
+    
+    .contact-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #FF5F6D, #FFC371);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(255, 95, 109, 0.3);
+    }
+    
+    .contact-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(255, 95, 109, 0.4);
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            padding: 40px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .faq-container {
+            padding: 0 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const questions = document.querySelectorAll('.faq-question');
+        
+        questions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const isActive = this.classList.contains('active');
+                
+                // Fermer toutes les réponses
+                questions.forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // Si la question n'était pas déjà active, l'ouvrir
+                if (!isActive) {
+                    this.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+{% block body %}
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="container">
+        <h1>Foire Aux Questions</h1>
+        <p>Découvrez les réponses aux questions les plus fréquemment posées sur Prekar</p>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="container">
+    <div class="faq-container">
+        <!-- Section inscription et compte -->
+        <div class="faq-section">
+            <h2 class="section-title">Inscription et compte</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment créer un compte sur Prekar ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Pour créer un compte, cliquez sur "Inscription" en haut à droite de la page d'accueil. Remplissez le formulaire avec vos informations personnelles (nom, prénom, email, mot de passe). Vous recevrez ensuite un email de confirmation pour activer votre compte. Une fois votre compte activé, vous devrez compléter votre profil et vérifier votre permis de conduire pour accéder à toutes les fonctionnalités de la plateforme.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Pourquoi dois-je vérifier mon permis de conduire ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        La vérification de votre permis de conduire est une mesure de sécurité essentielle pour notre communauté. Elle permet de s'assurer que tous les conducteurs sur notre plateforme sont légalement autorisés à conduire. Pour les propriétaires, cela garantit que leur véhicule est confié à une personne habilitée. Pour les locataires, c'est l'assurance que le véhicule proposé respecte les normes de sécurité. Cette vérification est entièrement sécurisée et vos données sont protégées conformément à notre politique de confidentialité.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment modifier mes informations personnelles ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Pour modifier vos informations personnelles, connectez-vous à votre compte et accédez à la section "Mon Profil" via le menu en haut de page. Vous pourrez y modifier la plupart de vos informations personnelles, ajouter une photo de profil et mettre à jour vos préférences de notification. Certaines informations, comme celles liées à votre permis de conduire, nécessiteront une nouvelle vérification si vous les modifiez.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section réservations -->
+        <div class="faq-section">
+            <h2 class="section-title">Réservations et locations</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment réserver un véhicule ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Pour réserver un véhicule, commencez par naviguer dans les offres disponibles et choisissez celui qui vous convient. Cliquez sur "Réserver" et sélectionnez les dates et heures souhaitées. Vérifiez le récapitulatif de votre réservation, notamment le prix total incluant les frais et l'assurance. Validez votre demande de réservation, qui sera transmise au propriétaire du véhicule. Celui-ci dispose généralement de 24h pour accepter ou refuser votre demande. Une fois acceptée, vous recevrez une confirmation par email avec tous les détails de la location.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment annuler une réservation ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Pour annuler une réservation, connectez-vous à votre compte et accédez à la section "Mes réservations" dans votre tableau de bord. Sélectionnez la réservation concernée et cliquez sur "Annuler". Les conditions de remboursement dépendent du délai avant le début de la location :<br>
+                        - Plus de 72h avant : remboursement à 100%<br>
+                        - Entre 72h et 24h avant : remboursement à 50%<br>
+                        - Moins de 24h avant : aucun remboursement (sauf cas de force majeure)<br>
+                        Le propriétaire peut également annuler une réservation, auquel cas vous serez intégralement remboursé, quelle que soit la date d'annulation.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Que faire en cas de problème pendant la location ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        En cas de problème pendant la location (panne, accident, retard, etc.), contactez immédiatement le propriétaire via la messagerie Prekar. En cas d'urgence (accident, etc.), suivez la procédure standard (appel des secours si nécessaire, constat) puis informez le propriétaire et le service client Prekar dès que possible. Notre équipe d'assistance est disponible 7j/7 pour vous aider à résoudre tout problème. Nous vous recommandons de documenter la situation (photos, rapports) pour faciliter le traitement de votre dossier.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section paiements -->
+        <div class="faq-section">
+            <h2 class="section-title">Paiements et assurance</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Quels moyens de paiement sont acceptés ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Prekar accepte les paiements par carte bancaire (Visa, MasterCard) et PayPal. Tous les paiements sont sécurisés et cryptés. Le montant de la réservation est débité au moment de la confirmation par le propriétaire. Pour les propriétaires, les paiements sont versés sur leur compte bancaire 48h après la fin de la location, une fois que le locataire a confirmé que tout s'est bien passé. Nous n'acceptons pas les paiements en espèces directement entre utilisateurs pour des raisons de sécurité et de traçabilité.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment fonctionne l'assurance ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Toutes les locations sur Prekar incluent une assurance tous risques et une assistance 24/7. Cette assurance couvre les dommages matériels au véhicule, les dommages causés aux tiers et l'assistance en cas de panne. Une franchise (montant restant à la charge du locataire en cas de sinistre) s'applique et varie selon le type de véhicule. Vous pouvez réduire cette franchise en souscrivant à une option complémentaire lors de votre réservation. Les conditions détaillées de l'assurance sont disponibles lors du processus de réservation et dans votre espace personnel.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment sont calculés les prix des locations ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Le prix d'une location est fixé librement par le propriétaire du véhicule. Il peut définir un tarif journalier, des tarifs spécifiques pour les weekends ou des prix dégressifs pour les locations longue durée. À ce prix s'ajoutent les frais de service Prekar (10% du montant de la location) et le coût de l'assurance, qui varie selon le type de véhicule et les options choisies. Le prix total vous est toujours indiqué clairement avant la validation de votre réservation, sans frais cachés.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Boîte de contact -->
+        <div class="contact-box">
+            <h3>Vous n'avez pas trouvé votre réponse ?</h3>
+            <p>Notre équipe d'assistance est disponible pour répondre à toutes vos questions.</p>
+            <a href="{{ path('app_messagerie_support') }}" class="contact-btn">Contacter le support</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 
