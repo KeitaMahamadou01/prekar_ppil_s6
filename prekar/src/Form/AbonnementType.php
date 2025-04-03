@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Abonnement;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -15,9 +16,10 @@ class AbonnementType extends AbstractType
             ->add('type',ChoiceType::class, [
                 'label' => 'Type',
                 'choices' => [
-                    'Journalier' => 'journalier',
-                    'Mensuel' => 'mensuel',
-                    'Annuel' => 'annuel',
+                    'Journalier (2€/jour)' => 'journalier',
+                    'Mensuel (25€/mois)' => 'mensuel',
+                    'Annuel (250€/mois)' => 'annuel',
+                    'Ne pas s\'abonner' => null
                 ],
                 'expanded' => true,
                 'required' => true,

@@ -27,37 +27,41 @@ final class AbonnementController extends AbstractController
             return $this->redirectToRoute('app_home_page');
         }
         // Vérifier qu'il n'est pas abonné
-        $typeDepart = $user->getType();
-        if ($typeDepart!=null) {
+        $aboDepart = $user->getAbonnement();
+        if ($aboDepart==null) {
             $abonnement = new Abonnement();
-            $abonnement->setNomUtilisateur($user);
+
+            $form = $this->createForm(AbonnementType::class, $abonnement);
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $entityManager->persist($user);
+                $entityManager->flush();
+
+                // Traitement de l'abonnement
+                $typeAbo = $form->get('type');
+                $dateToday = new DateTime('today');
+
+                $abonnement.setDateDebut($dateToday->format("Y-m-d"));
+
+                if($typeAbo=='journalier'){
+                    $abonnement.setDateFin($dateToday->format("Y-m-d"));
+                }
+                if($typeAbo=='mensuel'){
+                    $abonnement.setDateFin((new DateTime("$dateToday +1 mouth"))->format('Y-m-d'));
+                }
+                if($typeAbo=='annuel'){
+                    $abonnement.setDateFin((new DateTime("$dateToday +1 year"))->format('Y-m-d'));
+                }
+
+                $user.setAbonnement($abonnement);
+
+                $this->addFlash('success', 'Abonnement validé');
+                return $this->redirectToRoute('app_home_page');
+            }
         }
-
-        $form = $this->createForm(AbonnementType::class, $abonnement);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            // Traitement de l'abonnement
-            $typeAbo = $form->get('type');
-            $dateToday = new DateTime('today');
-
-            $abonnement.setDateDebut($dateToday->format("Y-m-d"));
-
-            if($typeAbo=='journalier'){
-                $abonnement.setDateFin($dateToday->format("Y-m-d"));
-            }
-            if($typeAbo=='mensuel'){
-                $abonnement.setDateFin((new DateTime("$dateToday +1 mouth"))->format('Y-m-d'));
-            }
-            if($typeAbo=='annuel'){
-                $abonnement.setDateFin((new DateTime("$dateToday +1 year"))->format('Y-m-d'));
-            }
-
-            $this->addFlash('success', 'Abonnement validé');
-            return $this->redirectToRoute('app_home_page');
+        else{
+            $this->addFlash('fail', 'Utilisateur déjà abonné'); // TODO
         }
 
         return $this->render('abonnement/index.html.twig', [
